@@ -1,0 +1,1732 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="A CYPLAN 101 research project examining net housing additions, neighborhood inequality, and zoning capacity in San Francisco. Historical findings cover 2005–2025."
+    />
+    <meta name="theme-color" content="#f8f7fc" />
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    <title>
+      Housing Growth, Neighborhood Inequality, and Zoning Capacity in San
+      Francisco | Group 24
+    </title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!--
+    EDITING GUIDE
+    Content: index.html | Colors, spacing, typography: style.css
+    Existing figures: assets/images/ | Future interactive maps: assets/maps/
+    Search for "TODO:" to find decisions and content intentionally left open.
+    Theme: Lavender Slate. Project links and run instructions follow the supplied README.
+    Historical numbers below are from the November 2, 2026 midterm report.
+    Keep those numbers and the exported figures in sync when updating results.
+  -->
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container nav-shell">
+        <a
+          class="brand"
+          href="#overview"
+          aria-label="SF Housing, back to overview"
+        >
+          <span class="brand-mark" aria-hidden="true">SF</span>
+          <span class="brand-text"
+            >Housing study<span>San Francisco</span></span
+          >
+        </a>
+        <nav class="site-nav" aria-label="Project sections">
+          <ul>
+            <li><a href="#research">Research</a></li>
+            <li><a href="#data">Data</a></li>
+            <li><a href="#methods">Methods</a></li>
+            <li><a href="#findings">Findings</a></li>
+            <li><a href="#land-use">Land use</a></li>
+            <li><a href="#zoning">Zoning</a></li>
+            <li><a href="#discussion">Discussion</a></li>
+            <li><a href="#sources">Resources</a></li>
+          </ul>
+        </nav>
+        <a
+          class="repo-link"
+          href="https://github.com/NihilAkatsuki/sf-housing-growth"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub<span class="visually-hidden"> (opens in a new tab)</span></a
+        >
+      </div>
+    </header>
+
+    <section class="hero" id="overview" aria-labelledby="project-title">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">CYPLAN 101 · Group 24</p>
+            <h1 id="project-title">
+              Housing growth<br /><span>in San Francisco.</span>
+            </h1>
+            <p class="hero-deck">
+              Neighborhood inequality and zoning capacity, through two decades
+              of housing production.
+            </p>
+            <p class="hero-context">
+              We explore where housing was added, how those patterns relate to
+              income and renter share, and where zoning changes may create new
+              opportunities.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#findings"
+                >Explore the findings</a
+              >
+              <a class="button button-secondary" href="#data">Meet the data</a>
+            </div>
+            <p class="hero-authors">
+              <span>Our team</span>Tanushri Pinjala · Luoqi Wang · Colton Gao
+            </p>
+          </div>
+          <figure class="hero-map">
+            <div class="hero-map-top">
+              <span>Housing across the city</span
+              ><span class="map-period">2005–2025</span>
+            </div>
+            <a
+              href="#findings"
+              aria-label="Explore the historical housing map and findings"
+            >
+              <img
+                src="assets/images/historical_net_additions_map.png"
+                width="2557"
+                height="2456"
+                alt="Preview of the tract-level map of net housing additions in San Francisco."
+                fetchpriority="high"
+                decoding="async"
+              />
+            </a>
+            <figcaption>Net housing additions by census tract</figcaption>
+          </figure>
+        </div>
+        <div class="study-summary" aria-label="Historical analysis at a glance">
+          <dl class="stats-row">
+            <div>
+              <dt>Citywide net housing additions</dt>
+              <dd>57,982</dd>
+            </div>
+            <div>
+              <dt>Census tracts in the study</dt>
+              <dd>244</dd>
+            </div>
+            <div>
+              <dt>Tracts in the ACS comparisons</dt>
+              <dd>234</dd>
+            </div>
+          </dl>
+          <p class="summary-note">
+            Midterm results · 57,156 net units are assigned to tracts; 826
+            remain unlocated. <a href="#source-midterm">View the report</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <main id="main-content" class="container" tabindex="-1">
+      <p class="status-note">
+        <strong>Project in progress.</strong> Historical findings below reflect
+        the midterm report. Land-use comparisons, zoning results, and the final
+        synthesis will be added as they are confirmed.
+      </p>
+
+      <section
+        class="report-section"
+        id="research"
+        aria-labelledby="research-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Research problem</p>
+          <h2 id="research-title">
+            Understanding the geography of housing growth.
+          </h2>
+          <p class="section-intro">
+            A citywide total tells only part of the story. This project examines
+            how housing additions are distributed within San Francisco.
+          </p>
+        </div>
+        <div class="prose">
+          <p>
+            We study signed net housing additions across census tracts from 2005
+            to 2025 and compare those additions across groups defined by recent
+            median household income and renter share. A subsequent analysis will
+            examine how the Family Zoning Plan distributes zoning changes and
+            development opportunities.
+          </p>
+        </div>
+        <blockquote class="research-question">
+          How did net housing additions vary across San Francisco census tracts
+          by income and renter share from 2005 to 2025, and how are new zoning
+          opportunities distributed relative to these historical patterns?
+        </blockquote>
+        <ol class="question-list">
+          <li>
+            <h3>Where did housing additions concentrate?</h3>
+            <p>
+              Identify census tracts with larger and smaller absolute net
+              housing additions over the study period.
+            </p>
+          </li>
+          <li>
+            <h3>How do additions vary across neighborhood groups?</h3>
+            <p>
+              Compare historical net additions across low-, middle-, and
+              high-income tracts and across renter-share groups.
+            </p>
+          </li>
+          <li>
+            <h3>How might zoning change development opportunities?</h3>
+            <p>
+              Examine the distribution of changes in height, permitted use, and
+              density regulations. This part of the project is in progress.
+            </p>
+          </li>
+        </ol>
+        <aside class="callout callout-highlight">
+          <h3 class="callout-title">Our measure: absolute net additions</h3>
+          <p>
+            The proposal originally called for percentage housing growth rates.
+            The available Land Use data do not provide a reliable 2005
+            housing-stock baseline, so the analysis now measures
+            <strong>absolute net housing additions</strong>, including both
+            positive additions and negative changes. Census tracts provide a
+            consistent unit for neighborhood-scale comparison.
+          </p>
+        </aside>
+        <!-- TODO: Confirm the final wording and placement of any additional land-use research question. -->
+      </section>
+
+      <section class="report-section" id="data" aria-labelledby="data-title">
+        <div class="section-heading">
+          <p class="eyebrow">Data descriptions</p>
+          <h2 id="data-title">
+            Connecting housing records to neighborhood characteristics.
+          </h2>
+          <p class="section-intro">
+            Six inputs support the historical analysis. Each plays a different
+            role in measuring, locating, or contextualizing housing additions.
+          </p>
+        </div>
+        <div class="data-access">
+          <div>
+            <h3>Get the project data</h3>
+            <p>
+              The README links to a ZIP of the original datasets. Extract the
+              files into <code>data/raw/</code> to run the analysis.
+            </p>
+          </div>
+          <div class="resource-links">
+            <a
+              href="https://pub-7accb6becb5d446e8d98976537649e3e.r2.dev/raw_data.zip"
+              >Download raw data (ZIP)</a
+            >
+            <a
+              href="https://github.com/NihilAkatsuki/sf-housing-growth/tree/main/data/processed"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Browse processed data<span class="visually-hidden">
+                (opens in a new tab)</span
+              ></a
+            >
+          </div>
+        </div>
+        <div class="data-grid">
+          <article class="dataset">
+            <span class="dataset-kind">Housing outcomes</span>
+            <h3>Housing Production</h3>
+            <p>
+              Completion records provide the signed change in housing units. We
+              retain records whose first completion date falls within 2005–2025.
+            </p>
+            <dl class="metadata">
+              <div>
+                <dt>Key fields</dt>
+                <dd>
+                  Completion date, <code>BPA</code>, <code>BlockLot</code>, Net
+                  Units Completed
+                </dd>
+              </div>
+              <div>
+                <dt>Cleaned sample</dt>
+                <dd>5,981 records; 57,982 net units</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="dataset">
+            <span class="dataset-kind">Parcel locations</span>
+            <h3>San Francisco Land Use</h3>
+            <p>
+              Parcel identifiers and centroid coordinates locate housing
+              records. Residential-unit counts are retained during cleaning but
+              are not used as a historical stock baseline.
+            </p>
+            <dl class="metadata">
+              <div>
+                <dt>Key fields</dt>
+                <dd>
+                  <code>mapblklot</code>, centroid coordinates, residential
+                  units, geography type
+                </dd>
+              </div>
+              <div>
+                <dt>Cleaned sample</dt>
+                <dd>153,754 records</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="dataset">
+            <span class="dataset-kind">Location recovery</span>
+            <h3>DBI Locations</h3>
+            <p>
+              Department of Building Inspection permit locations supply
+              coordinates for records still unmatched after the Land Use joins.
+            </p>
+            <dl class="metadata">
+              <div>
+                <dt>Key fields</dt>
+                <dd>
+                  <code>permit_number</code>, primary-address flag, longitude,
+                  latitude
+                </dd>
+              </div>
+              <div>
+                <dt>Usable lookup</dt>
+                <dd>5,955 primary-address records with coordinates</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="dataset">
+            <span class="dataset-kind">Geographic framework</span>
+            <h3>2020 Census Tract Boundaries</h3>
+            <p>
+              Tract polygons provide the shared geography for spatial
+              aggregation and for joining housing outcomes to ACS
+              characteristics.
+            </p>
+            <dl class="metadata">
+              <div>
+                <dt>Join key</dt>
+                <dd>11-digit <code>GEOID</code></dd>
+              </div>
+              <div>
+                <dt>Study area</dt>
+                <dd>244 San Francisco census tracts</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="dataset">
+            <span class="dataset-kind">ACS 2020–2024 · B19013</span>
+            <h3>Median Household Income</h3>
+            <p>
+              Tract-level income estimates define low-, middle-, and high-income
+              groups for the descriptive comparisons.
+            </p>
+            <dl class="metadata">
+              <div>
+                <dt>Estimate field</dt>
+                <dd><code>B19013_001E</code></dd>
+              </div>
+              <div>
+                <dt>Valid estimates</dt>
+                <dd>234 of 244 tracts</dd>
+              </div>
+            </dl>
+          </article>
+          <article class="dataset">
+            <span class="dataset-kind">ACS 2020–2024 · B25003</span>
+            <h3>Housing Tenure</h3>
+            <p>
+              Renter-occupied units divided by total occupied units produce the
+              renter share used to classify tracts.
+            </p>
+            <dl class="metadata">
+              <div>
+                <dt>Estimate fields</dt>
+                <dd><code>B25003_003E</code> / <code>B25003_001E</code></dd>
+              </div>
+              <div>
+                <dt>Valid renter shares</dt>
+                <dd>240 of 244 tracts</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+        <aside class="callout">
+          <h3 class="callout-title">A shared sample for group comparisons</h3>
+          <p>
+            The income and renter-share comparisons both use the
+            <strong>234 tracts with valid values for both measures</strong>.
+            Each variable is divided separately into three equal-sized groups of
+            78 tracts. Tracts without valid socioeconomic data remain in the
+            overall housing analysis.
+          </p>
+        </aside>
+        <p class="source-note">
+          The cleaning rules and sample sizes are described in our
+          <a href="#source-midterm">midterm report</a>. The README provides the
+          raw-data download and <a href="#project-outputs">output file list</a>;
+          original publisher links and extraction dates are still to be added.
+        </p>
+
+        <div class="subsection-heading" id="cleaning">
+          <p class="eyebrow">Data cleaning</p>
+          <h3>From raw records to consistent inputs.</h3>
+          <p>
+            Open a dataset below to see its cleaning rules and retained
+            observations.
+          </p>
+        </div>
+        <details class="cleaning-item">
+          <summary>
+            <span>Housing Production</span
+            ><span class="detail-label">5,981 records retained</span>
+          </summary>
+          <div class="detail-body">
+            <ol>
+              <li>
+                Convert the first completion date to a datetime value and keep
+                records from 2005 through 2025.
+              </li>
+              <li>
+                Exclude missing net changes, whose contribution is unknown, and
+                zero net changes, which contribute no additions or losses.
+              </li>
+              <li>
+                Retain negative changes so housing removals remain part of the
+                net total.
+              </li>
+              <li>
+                Rename six columns for consistency, including
+                <code>bpa</code> to <code>BPA</code> and
+                <code>blocklot</code> to <code>BlockLot</code>.
+              </li>
+            </ol>
+            <p>
+              Output: <code>housing_production_filtered.csv</code>, containing
+              5,981 records and 57,982 total net units completed.
+            </p>
+          </div>
+        </details>
+        <details class="cleaning-item">
+          <summary>
+            <span>San Francisco Land Use</span
+            ><span class="detail-label">153,754 records retained</span>
+          </summary>
+          <div class="detail-body">
+            <ol>
+              <li>
+                Preserve <code>mapblklot</code> as text to retain leading zeros;
+                convert residential-unit values to numeric format.
+              </li>
+              <li>
+                Review missing parcel identifiers and resolve duplicate or
+                conflicting records using the previously audited
+                residential-unit values.
+              </li>
+              <li>
+                Retain parcel identifiers, centroid coordinates,
+                residential-unit counts, and geography types for matching.
+              </li>
+            </ol>
+            <p>
+              The audited cleaning reduces 153,765 raw records to 153,754,
+              removing 11 entries. Centroids are used to locate housing records;
+              current residential-unit counts are not substituted for a 2005
+              baseline.
+            </p>
+          </div>
+        </details>
+        <details class="cleaning-item">
+          <summary>
+            <span>DBI Locations</span
+            ><span class="detail-label">2,005 housing records recovered</span>
+          </summary>
+          <div class="detail-body">
+            <ol>
+              <li>
+                Keep records with <code>primary_address_flag = "Y"</code> and
+                usable longitude and latitude: 5,955 of 7,421 raw DBI records.
+              </li>
+              <li>
+                Remove identical permit-coordinate records and reject permits
+                with multiple distinct locations. These two checks remove no
+                additional candidates in this dataset.
+              </li>
+              <li>
+                Join the remaining lookup to still-unlocated Housing Production
+                records using <code>BPA</code> and <code>permit_number</code>.
+              </li>
+              <li>
+                Preserve existing Land Use coordinates; fill only previously
+                missing locations.
+              </li>
+            </ol>
+            <p>
+              The 1,466 excluded DBI records are removed from the
+              <strong>location lookup</strong>, not from the Housing Production
+              sample. DBI matching recovers 2,005 housing records, leaving 22
+              records representing 826 signed net units without coordinates.
+            </p>
+          </div>
+        </details>
+        <details class="cleaning-item">
+          <summary>
+            <span>ACS Median Household Income</span
+            ><span class="detail-label">234 valid tracts</span>
+          </summary>
+          <div class="detail-body">
+            <ol>
+              <li>
+                Skip the descriptive second CSV row and retain
+                <code>GEO_ID</code> values beginning with
+                <code>1400000US06075</code>.
+              </li>
+              <li>
+                Extract the last 11 characters as <code>GEOID</code> and remove
+                duplicate tract identifiers.
+              </li>
+              <li>
+                Remove commas and plus signs from <code>B19013_001E</code>, then
+                convert the field to numeric values. Invalid estimates become
+                missing.
+              </li>
+              <li>
+                Treat <code>250000+</code> as a lower bound for classification,
+                not an exact income estimate.
+              </li>
+            </ol>
+            <p>
+              234 tracts have valid income estimates. The other 10 remain
+              unclassified, and their 1,571 net housing additions are retained
+              in the overall totals.
+            </p>
+          </div>
+        </details>
+        <details class="cleaning-item">
+          <summary>
+            <span>ACS Housing Tenure</span
+            ><span class="detail-label">240 valid renter shares</span>
+          </summary>
+          <div class="detail-body">
+            <ol>
+              <li>
+                Apply the same descriptive-row, San Francisco tract,
+                <code>GEOID</code>, and duplicate checks as the income table.
+              </li>
+              <li>
+                Use <code>B25003_001E</code> for total occupied housing units
+                and <code>B25003_003E</code> for renter-occupied units.
+              </li>
+              <li>
+                Require a positive occupied-unit denominator and renter counts
+                between zero and total occupied units.
+              </li>
+              <li>
+                Calculate renter share, merge with the income table, and retain
+                the common 234-tract sample for classification.
+              </li>
+            </ol>
+            <p>
+              Four tracts are excluded from the renter-share calculation,
+              leaving 240 valid values before the common-sample restriction.
+              Income and renter-share groups are each created using
+              <code>pd.qcut()</code>.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section
+        class="report-section"
+        id="methods"
+        aria-labelledby="methods-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Methodology</p>
+          <h2 id="methods-title">Locate. Aggregate. Compare.</h2>
+          <p class="section-intro">
+            The analysis preserves the housing-record sample while improving its
+            geographic coverage, then aggregates signed net units to a common
+            tract geography.
+          </p>
+        </div>
+        <ol class="pipeline">
+          <li>
+            <h3>Clean the inputs</h3>
+            <p>
+              Standardize identifiers, dates, and numeric fields using the
+              dataset-specific rules above.
+            </p>
+          </li>
+          <li>
+            <h3>Locate housing records</h3>
+            <p>
+              Match individual Land Use parcels first, then complete and
+              unambiguous multi-parcel lists, then unique DBI primary-address
+              locations for still-unmatched records.
+            </p>
+          </li>
+          <li>
+            <h3>Assign census tracts</h3>
+            <p>
+              Convert coordinates into points. Use GeoPandas
+              <code>sjoin()</code> with the <code>within</code> predicate to
+              assign the containing 2020 tract. Points and polygons use WGS84,
+              <code>EPSG:4326</code>.
+            </p>
+          </li>
+          <li>
+            <h3>Aggregate signed housing changes</h3>
+            <p>
+              Group by <code>GEOID</code> and sum Net Units Completed. Preserve
+              all 244 tracts; also retain separate addition, loss, and
+              record-count summaries.
+            </p>
+          </li>
+          <li>
+            <h3>Classify and compare tracts</h3>
+            <p>
+              Use the common 234-tract ACS sample to form three income groups
+              and three renter-share groups. Compare each group's total net
+              additions and share of the citywide total.
+            </p>
+          </li>
+        </ol>
+        <div
+          class="table-wrap"
+          tabindex="0"
+          role="region"
+          aria-label="Housing record location audit; scroll horizontally if needed"
+        >
+          <table class="data-table">
+            <caption>
+              Geographic matching audit
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Matching stage</th>
+                <th scope="col" class="numeric">Housing records</th>
+                <th scope="col">Treatment</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Individual-parcel Land Use match</th>
+                <td class="numeric">3,938</td>
+                <td>Match <code>BlockLot</code> to <code>mapblklot</code>.</td>
+              </tr>
+              <tr>
+                <th scope="row">Additional multi-parcel match</th>
+                <td class="numeric">16</td>
+                <td>
+                  Use shared centroids from complete, unambiguous parcel lists.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Additional DBI recovery</th>
+                <td class="numeric">2,005</td>
+                <td>
+                  Fill missing coordinates with a unique primary-address
+                  location.
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">Still unlocated</th>
+                <td class="numeric">22</td>
+                <td>Retain records with missing <code>GEOID</code>.</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">All cleaned housing records</th>
+                <td class="numeric">5,981</td>
+                <td>5,959 assigned to tracts, without duplication.</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <div
+          class="formula"
+          aria-label="Group share equals group net housing units divided by 57,982, times 100 percent"
+        >
+          <span>Share of citywide net additions</span>
+          <strong>(Group net units ÷ 57,982) × 100%</strong>
+        </div>
+        <p class="source-note">
+          The denominator includes all cleaned citywide net additions, including
+          units in unclassified tracts and units without a tract assignment. A
+          zero on the tract map indicates no net additions assigned to that
+          tract in this analysis; it should not be read as proof that no housing
+          activity occurred.
+        </p>
+        <div class="resource-links">
+          <a
+            href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/notebooks/SF_Housing_Analysis_TrackB.ipynb"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Analysis notebook<span class="visually-hidden">
+              (opens in a new tab)</span
+            ></a
+          >
+          <a
+            href="https://github.com/NihilAkatsuki/sf-housing-growth/tree/main/analysis"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Processing functions<span class="visually-hidden">
+              (opens in a new tab)</span
+            ></a
+          >
+        </div>
+      </section>
+
+      <section
+        class="report-section"
+        id="findings"
+        aria-labelledby="findings-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Historical housing production</p>
+          <h2 id="findings-title">
+            Housing additions are unevenly distributed.
+          </h2>
+          <p class="section-intro">
+            The midterm findings describe geographic concentration and
+            differences across recent socioeconomic groups. These are
+            descriptive comparisons of absolute net additions.
+          </p>
+        </div>
+
+        <article class="finding-block">
+          <div class="finding-heading">
+            <p class="eyebrow">The spatial pattern</p>
+            <h3>A concentration in eastern San Francisco.</h3>
+            <p>
+              The tract map shows larger net additions in parts of eastern San
+              Francisco, while many western and central tracts record relatively
+              small net additions.
+            </p>
+          </div>
+          <figure class="figure figure-map">
+            <a
+              class="figure-link"
+              href="assets/images/historical_net_additions_map.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open the net housing additions map at full resolution in a new tab"
+            >
+              <img
+                src="assets/images/historical_net_additions_map.png"
+                width="2557"
+                height="2456"
+                alt="Choropleth of San Francisco census tracts showing net housing additions from 2005 to 2025, with larger additions concentrated in the east."
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Net housing additions by census tract, 2005–2025.</span
+              >
+              The map represents 57,156 geographically assigned net units.
+              Another 826 net units cannot be assigned to a tract.
+              <small
+                >Source: Group 24 historical analysis. Select the image to open
+                it at full resolution.</small
+              >
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="finding-block">
+          <div class="finding-heading">
+            <p class="eyebrow">Neighborhood comparisons</p>
+            <h3>The renter-share comparison shows a wider gap.</h3>
+            <p>
+              High-income tracts account for 22,495 net additions, or 38.8% of
+              the citywide total. High-renter-share tracts account for 27,660
+              net additions, or 47.7%, compared with 7,669 net additions in
+              low-renter-share tracts.
+            </p>
+          </div>
+          <figure class="figure">
+            <a
+              class="figure-link"
+              href="assets/images/housing_additions_by_acs_groups.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open income and renter-share comparison charts at full resolution in a new tab"
+            >
+              <img
+                src="assets/images/housing_additions_by_acs_groups.png"
+                width="3867"
+                height="1814"
+                alt="Bar charts comparing housing additions across income and renter-share groups. High-income tracts have 22,495 net additions; high-renter-share tracts have 27,660."
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Net additions by ACS 2020–2024 neighborhood groups.</span
+              >
+              Each classification uses 234 tracts, with 78 in each group. Income
+              and renter share are grouped separately.
+              <small
+                >Percentages use all 57,982 citywide net additions as the
+                denominator. The three groups exclude 1,571 net additions in
+                unclassified tracts and 826 net additions without a tract
+                assignment.</small
+              >
+            </figcaption>
+          </figure>
+          <details class="detail-table">
+            <summary>View the exact group totals and shares</summary>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Group comparison data; scroll horizontally if needed"
+            >
+              <table class="data-table">
+                <caption>
+                  Two separate classifications of the same 234 tracts
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Classification</th>
+                    <th scope="col">Group</th>
+                    <th scope="col" class="numeric">Net additions</th>
+                    <th scope="col" class="numeric">Citywide share</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Income</th>
+                    <td>Low</td>
+                    <td class="numeric">15,562</td>
+                    <td class="numeric">26.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Income</th>
+                    <td>Middle</td>
+                    <td class="numeric">17,528</td>
+                    <td class="numeric">30.2%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Income</th>
+                    <td>High</td>
+                    <td class="numeric">22,495</td>
+                    <td class="numeric">38.8%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Renter share</th>
+                    <td>Low</td>
+                    <td class="numeric">7,669</td>
+                    <td class="numeric">13.2%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Renter share</th>
+                    <td>Middle</td>
+                    <td class="numeric">20,256</td>
+                    <td class="numeric">34.9%</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Renter share</th>
+                    <td>High</td>
+                    <td class="numeric">27,660</td>
+                    <td class="numeric">47.7%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="source-note">
+              Each set of three groups contains 55,585 net additions.
+              Differences from the citywide total reflect the unclassified and
+              unlocated observations, with percentages rounded to one decimal
+              place.
+            </p>
+          </details>
+          <aside class="key-finding">
+            <strong>Production records are not housing units.</strong>
+            <p>
+              High-renter-share tracts have 1,416 production records and 27,660
+              net additions; low-renter-share tracts have 2,431 records and
+              7,669 net additions. This difference suggests that the number of
+              units represented by a production record varies substantially
+              across groups. Larger developments are one possible explanation,
+              not a causal finding.
+            </p>
+          </aside>
+        </article>
+
+        <article class="finding-block">
+          <div class="finding-heading">
+            <p class="eyebrow">The distribution</p>
+            <h3>A small number of tracts contribute much larger totals.</h3>
+            <p>
+              The distribution is strongly right-skewed: most tracts have
+              relatively modest net additions, while a small number account for
+              substantially larger increases.
+            </p>
+          </div>
+          <figure class="figure">
+            <a
+              class="figure-link"
+              href="assets/images/net_housing_additions_distribution.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open the distribution of net housing additions at full resolution in a new tab"
+            >
+              <img
+                src="assets/images/net_housing_additions_distribution.png"
+                width="2954"
+                height="1874"
+                alt="Histogram of tract-level net housing additions, with many tracts at lower values and a long tail toward higher additions."
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Distribution of tract-level net housing additions.</span
+              >
+              The distribution summarizes absolute net additions rather than
+              rates relative to the initial housing stock.
+              <small>Source: Group 24 historical analysis, 2005–2025.</small>
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="finding-block">
+          <div class="finding-heading">
+            <p class="eyebrow">The largest tract totals</p>
+            <h3>The highest tract records 4,251 net additions.</h3>
+            <p>
+              Census Tract <code>06075060701</code> has the largest total in the
+              midterm analysis. The ranking below provides a closer look at the
+              ten tracts with the greatest absolute net additions.
+            </p>
+          </div>
+          <figure class="figure">
+            <a
+              class="figure-link"
+              href="assets/images/top_10_net_housing_additions_tracts.png"
+              target="_blank"
+              rel="noopener"
+              aria-label="Open the ten tracts with the largest housing additions at full resolution in a new tab"
+            >
+              <img
+                src="assets/images/top_10_net_housing_additions_tracts.png"
+                width="3316"
+                height="1886"
+                alt="Ranked bar chart of the ten San Francisco tracts with the most net additions. Tract 06075060701 leads with 4,251 net units."
+                loading="lazy"
+                decoding="async"
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Ten tracts with the largest net housing additions,
+                2005–2025.</span
+              >
+              Tract identifiers are retained to keep the ranking consistent with
+              the analysis geography.
+              <small>Source: Group 24 historical analysis.</small>
+            </figcaption>
+          </figure>
+        </article>
+        <aside class="callout">
+          <h3 class="callout-title">Accounting for the full citywide total</h3>
+          <dl class="reconciliation">
+            <div>
+              <dt>In classified tracts</dt>
+              <dd>55,585</dd>
+            </div>
+            <div>
+              <dt>In unclassified tracts</dt>
+              <dd>1,571</dd>
+            </div>
+            <div>
+              <dt>Without a tract assignment</dt>
+              <dd>826</dd>
+            </div>
+            <div>
+              <dt>Total net housing additions</dt>
+              <dd>57,982</dd>
+            </div>
+          </dl>
+        </aside>
+        <p class="source-note">
+          All historical results and figure interpretations in this section come
+          from the <a href="#source-midterm">Group 24 Midterm Report</a> and its
+          repository outputs.
+        </p>
+      </section>
+
+      <section
+        class="report-section section-pending"
+        id="land-use"
+        aria-labelledby="land-use-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Land-use analysis · In progress</p>
+          <h2 id="land-use-title">Land-use patterns and housing change.</h2>
+        </div>
+        <!-- TODO: Confirm comparison years, source versions, category definitions,
+           parcel matching rules, and how housing production is linked to categories.
+           Do not reuse the 153,754 location-lookup count as a category-comparison count. -->
+        <div class="pending-panel" data-placeholder="land-use-methods">
+          <p class="pending-label">Reserved for the final analysis</p>
+          <h3>Data, comparison years, and methods</h3>
+          <div
+            class="blank-slot"
+            aria-label="Land-use data and methods have not yet been added"
+          >
+            <p></p>
+          </div>
+        </div>
+        <!-- TODO: Add team-confirmed land-use findings, a figure with caption, and limitations. -->
+        <div class="pending-panel" data-placeholder="land-use-results">
+          <h3>Findings and visualizations</h3>
+          <div
+            class="blank-slot"
+            aria-label="Land-use results have not yet been added"
+          >
+            <p></p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="report-section section-pending"
+        id="zoning"
+        aria-labelledby="zoning-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Family Zoning Plan · In progress</p>
+          <h2 id="zoning-title">Where do development opportunities change?</h2>
+          <p class="section-intro">
+            The midterm plan identifies height controls, zoning-use districts,
+            and base-density regulations as inputs for the next stage. Final
+            comparisons and capacity estimates are pending.
+          </p>
+        </div>
+        <!-- TODO: Verify official policy dates and adopted policy/source versions.
+           Specify old/new controls, joins, unmatched coverage, and aggregation rules.
+           Changes in controls do not by themselves measure additional housing units. -->
+        <div class="pending-panel" data-placeholder="zoning-results">
+          <p class="pending-label">Reserved for the final analysis</p>
+          <h3>Zoning changes and neighborhood comparisons</h3>
+          <div
+            class="blank-slot"
+            aria-label="Zoning analysis results have not yet been added"
+          >
+            <p></p>
+          </div>
+        </div>
+        <div class="pending-panel" data-placeholder="interactive-map">
+          <h3>Interactive map</h3>
+          <div
+            class="blank-slot blank-slot-map"
+            aria-label="An interactive zoning map has not yet been added"
+          >
+            <p></p>
+          </div>
+          <p class="placeholder-caption">
+            The map will appear here when the final visualization is available.
+          </p>
+          <!-- TODO: When the actual Plotly HTML is ready, place it in assets/maps/.
+             Replace the blank slot above with a figure and an iframe, for example:
+             <iframe class="interactive-map" src="assets/maps/CONFIRMED_FILE.html"
+               title="CONFIRMED descriptive map title" loading="lazy"></iframe>
+             Add an accessible text summary, data source, legend explanation,
+             and a normal link to open that same HTML in a separate tab.
+             Do not uncomment the example until the referenced file exists. -->
+        </div>
+      </section>
+
+      <section
+        class="report-section"
+        id="discussion"
+        aria-labelledby="discussion-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Discussion &amp; limitations</p>
+          <h2 id="discussion-title">
+            What the historical results can tell us.
+          </h2>
+          <p class="section-intro">
+            The midterm findings establish that net additions are unevenly
+            distributed. Several limits matter when interpreting that pattern.
+          </p>
+        </div>
+        <div class="limitations">
+          <article>
+            <h3>Absolute totals and the missing baseline</h3>
+            <p>
+              Without a reliable 2005 housing-stock denominator, the comparisons
+              cannot establish percentage growth rates. Tract size and existing
+              development patterns may help explain differences in absolute
+              additions.
+            </p>
+          </article>
+          <article>
+            <h3>Recent characteristics, a longer study period</h3>
+            <p>
+              ACS 2020–2024 income and tenure estimates describe recent
+              neighborhood conditions, while the housing records span 2005–2025.
+              The comparisons do not assume these characteristics remained
+              constant or establish that they caused housing production.
+            </p>
+          </article>
+          <article>
+            <h3>Geographic coverage and classification</h3>
+            <p>
+              22 housing records, representing 826 net units, remain unlocated.
+              Another 1,571 net units fall in tracts without a complete ACS
+              classification. These observations remain in the citywide
+              denominator.
+            </p>
+          </article>
+          <article>
+            <h3>Geographic units and record units</h3>
+            <p>
+              Census tracts are the units of analysis, rather than named
+              neighborhood boundaries. Production records, housing units, and
+              development projects are different quantities and should not be
+              interpreted interchangeably.
+            </p>
+          </article>
+          <article>
+            <h3>Zoning controls and realized housing</h3>
+            <p>
+              Changes in height, use, or density rules describe development
+              opportunities. Estimating additional unit capacity requires
+              explicit assumptions; attributing completed construction to a
+              policy requires a separate analysis.
+            </p>
+          </article>
+          <article>
+            <h3>Incomplete zoning coverage</h3>
+            <p>
+              Some zoning layers may not cover every parcel. The final analysis
+              should report unmatched parcels and avoid treating missing
+              observations as unchanged zoning.
+            </p>
+          </article>
+        </div>
+        <!-- TODO: Add the team-approved synthesis across historical production,
+           land use, and zoning. Include policy implications only when supported. -->
+        <div class="pending-panel" data-placeholder="final-discussion">
+          <p class="pending-label">Final synthesis · To be added</p>
+          <h3>Connecting the three analyses</h3>
+          <div
+            class="blank-slot"
+            aria-label="The final discussion has not yet been added"
+          >
+            <p></p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="report-section section-pending"
+        id="conclusion"
+        aria-labelledby="conclusion-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Conclusion · To be added</p>
+          <h2 id="conclusion-title">Bringing the evidence together.</h2>
+        </div>
+        <!-- TODO: Add the final answer to the research questions and any supported recommendations. -->
+        <div class="pending-panel" data-placeholder="conclusion">
+          <div
+            class="blank-slot"
+            aria-label="The final conclusion has not yet been added"
+          >
+            <p></p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="report-section"
+        id="sources"
+        aria-labelledby="sources-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">Project resources</p>
+          <h2 id="sources-title">The report, data, and code.</h2>
+          <p class="section-intro">
+            Everything used for the historical analysis, with setup instructions
+            from our GitHub README.
+          </p>
+        </div>
+        <div class="resource-grid">
+          <article class="resource-card" id="source-midterm">
+            <span class="resource-type">Report</span>
+            <h3>Midterm report</h3>
+            <p>
+              Our midterm write-up covering the research question, data
+              cleaning, methods, and early results.
+            </p>
+            <div class="resource-links">
+              <a
+                href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/Group_24_Midterm.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View report<span class="visually-hidden">
+                  (opens in a new tab)</span
+                ></a
+              >
+            </div>
+          </article>
+          <article class="resource-card">
+            <span class="resource-type">Code</span>
+            <h3>Analysis notebook and functions</h3>
+            <p>
+              The notebook runs the historical analysis, using reusable
+              functions for data processing, comparisons, and visualizations.
+            </p>
+            <div class="resource-links">
+              <a
+                href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/notebooks/SF_Housing_Analysis_TrackB.ipynb"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open notebook<span class="visually-hidden">
+                  (opens in a new tab)</span
+                ></a
+              >
+              <a
+                href="https://github.com/NihilAkatsuki/sf-housing-growth/tree/main/analysis"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Browse functions<span class="visually-hidden">
+                  (opens in a new tab)</span
+                ></a
+              >
+            </div>
+          </article>
+          <article class="resource-card">
+            <span class="resource-type">Data</span>
+            <h3>Raw datasets</h3>
+            <p>
+              The original datasets used in the analysis. Download the ZIP and
+              place the extracted data files in <code>data/raw/</code>.
+            </p>
+            <div class="resource-links">
+              <a
+                href="https://pub-7accb6becb5d446e8d98976537649e3e.r2.dev/raw_data.zip"
+                >Download raw data (ZIP)</a
+              >
+            </div>
+          </article>
+          <article class="resource-card">
+            <span class="resource-type">Outputs</span>
+            <h3>Processed data and figures</h3>
+            <p>
+              Cleaned and joined datasets, tract-level summaries, and the
+              figures used in the report.
+            </p>
+            <div class="resource-links">
+              <a
+                href="https://github.com/NihilAkatsuki/sf-housing-growth/tree/main/data/processed"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Browse data<span class="visually-hidden">
+                  (opens in a new tab)</span
+                ></a
+              >
+              <a
+                href="https://github.com/NihilAkatsuki/sf-housing-growth/tree/main/visualizations"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Browse figures<span class="visually-hidden">
+                  (opens in a new tab)</span
+                ></a
+              >
+            </div>
+          </article>
+        </div>
+
+        <details class="run-guide">
+          <summary>Run the analysis</summary>
+          <div class="detail-body">
+            <ol class="run-steps">
+              <li>
+                <h4>Clone the repository and install dependencies</h4>
+                <pre><code>git clone https://github.com/NihilAkatsuki/sf-housing-growth.git
+cd sf-housing-growth
+pip install -r requirements.txt</code></pre>
+              </li>
+              <li>
+                <h4>Add the raw data</h4>
+                <p>
+                  Download the raw-data ZIP above. Make sure the extracted
+                  dataset files are in the repository's
+                  <code>data/raw/</code> directory.
+                </p>
+              </li>
+              <li>
+                <h4>Open the notebook and run all cells</h4>
+                <pre><code>cd notebooks
+jupyter notebook</code></pre>
+                <p>
+                  Open <code>SF_Housing_Analysis_TrackB.ipynb</code> and choose
+                  <strong>Kernel → Restart &amp; Run All</strong>. The first
+                  cell uses <code>%cd ..</code> to return to the repository root
+                  so that data paths and module imports resolve correctly.
+                </p>
+                <p>
+                  Processed datasets are written to
+                  <code>data/processed/</code>, and figures are saved in
+                  <code>visualizations/</code>.
+                </p>
+              </li>
+            </ol>
+            <p class="source-note">
+              Based on the project
+              <a
+                href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                >README<span class="visually-hidden">
+                  (opens in a new tab)</span
+                ></a
+              >.
+            </p>
+          </div>
+        </details>
+
+        <details class="project-files" id="project-outputs">
+          <summary>Project files and outputs</summary>
+          <div class="detail-body">
+            <p>Official sources for the datasets used in our analysis.</p>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Analysis modules; scroll horizontally if needed"
+            >
+              <table class="data-table">
+                <capti>
+                  Original data sources
+                </capti                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                
+                <thead>
+                  <tr>
+                    <th scope="col">File in <code>analysis/</code></th>
+                    <th scope="col">Purpose</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/analysis/data_processing.py"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>data_processing.py</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>Data cleaning and processing.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/analysis/visualize.py"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>visualize.py</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>Maps, charts, and other visualizations.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/analysis/comparisons.py"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>comparisons.py</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>
+                      Housing-production summaries and comparisons across income
+                      and renter-share groups.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Processed output files; scroll horizontally if needed"
+            >
+              <table class="data-table">
+                <caption>
+                  Processed datasets in
+                  <code>data/processed/</code>
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Output file</th>
+                    <th scope="col">Content</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/data/processed/housing_production_filtered.csv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>housing_production_filtered.csv</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>Housing records filtered to the study period.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/data/processed/sf_land_use_clean.csv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>sf_land_use_clean.csv</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>Cleaned Land Use records.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/data/processed/housing_production_located_recovered.csv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>housing_production_located_recovered.csv</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>
+                      Housing records after location matching and DBI recovery.
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/data/processed/housing_production_with_tract.csv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>housing_production_with_tract.csv</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>Housing records with tract assignments.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/data/processed/tract_housing_production.csv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>tract_housing_production.csv</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>Tract-level housing-production totals.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/data/processed/tract_acs_groups.csv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>tract_acs_groups.csv</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>Tract-level ACS measures and group classifications.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">
+                      <a
+                        href="https://github.com/NihilAkatsuki/sf-housing-growth/blob/main/data/processed/group_housing_comparisons.csv"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        ><code>group_housing_comparisons.csv</code
+                        ><span class="visually-hidden">
+                          (opens in a new tab)</span
+                        ></a
+                      >
+                    </th>
+                    <td>
+                      Housing comparisons across the income and renter-share
+                      groups.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <details class="source-details" id="source-register">
+          <summary>Original dataset references</summary>
+          <div class="detail-body">
+            <p>
+              The raw-data ZIP is available above. Individual publisher links,
+              dataset versions, and extraction dates will be added here.
+            </p>
+
+            <div
+              class="table-wrap"
+              tabindex="0"
+              role="region"
+              aria-label="Dataset source register; scroll horizontally if needed"
+            >
+              <table class="data-table source-register">
+                <caption>
+                  Original data references to complete before final submission
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Dataset</th>
+                    <th scope="col">Original source URL</th>
+                    <th scope="col">Version / extracted</th>
+                  </tr>
+                </thead>
+                <tbody>
+  <tr>
+    <th scope="row">Housing Production</th>
+    <td>
+      <a
+        href="https://data.sf.gov/Housing-and-Buildings/Housing-Production-2005-present/xdht-4php"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        DataSF
+      </a>
+    </td>
+    <td>2005–2025 (study period)</td>
+  </tr>
+  <tr>
+    <th scope="row">San Francisco Land Use (location lookup)</th>
+    <td>
+      <a
+        href="https://data.sf.gov/Geographic-Locations-and-Boundaries/San-Francisco-Land-Use/c5ge-t6pj"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        DataSF
+      </a>
+    </td>
+    <td>Parcel-level land use data</td>
+  </tr>
+  <tr>
+    <th scope="row">DBI Locations</th>
+    <td>
+      <a
+        href="https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        DataSF
+      </a>
+    </td>
+    <td>Building permit location records</td>
+  </tr>
+  <tr>
+    <th scope="row">2020 Census Tract Boundaries</th>
+    <td>
+      <a
+        href="https://data.sf.gov/Geographic-Locations-and-Boundaries/Census-2020-Tracts-for-San-Francisco/tmph-tgz9"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        DataSF
+      </a>
+    </td>
+    <td>2020 Census</td>
+  </tr>
+  <tr>
+    <th scope="row">ACS 2020–2024 B19013</th>
+    <td>
+      <a
+        href="https://data.census.gov/table/ACSDT5Y2024.B19013"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        U.S. Census Bureau
+      </a>
+    </td>
+    <td>2020–2024 ACS 5-Year Estimates</td>
+  </tr>
+  <tr>
+    <th scope="row">ACS 2020–2024 B25003</th>
+    <td>
+      <a
+        href="https://data.census.gov/table/ACSDT5Y2024.B25003"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        U.S. Census Bureau
+      </a>
+    </td>
+    <td>2020–2024 ACS 5-Year Estimates</td>
+  </tr>
+  <tr>
+    <th scope="row">Family Zoning Plan layers</th>
+    <td>
+      <a
+        href="https://experience.arcgis.com/experience/6e0e399f9c82456dbda233eacebc433d/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        SF Planning (ArcGIS)
+      </a>
+      ·
+      <a
+        href="https://data.sf.gov/Geographic-Locations-and-Boundaries/Family-Zoning-Plan/pv75-mtbm"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        DataSF
+      </a>
+    </td>
+    <td>Adopted December 2025</td>
+  </tr>
+</tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+        <!-- TODO: Add the final report URL, final update date, and confirmed author contributions.
+           Do not add an active download button until the final PDF exists. -->
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <p class="footer-title">SF Housing Study</p>
+          <p>CYPLAN 101 · Group 24 · Fall 2026</p>
+        </div>
+        <a class="back-to-top" href="#overview">Back to top</a>
+      </div>
+    </footer>
+
+    <script>
+      /* Progressive enhancements only. Content, navigation, and accordions also work without JavaScript. */
+      (() => {
+        const header = document.querySelector(".site-header");
+        const links = Array.from(
+          document.querySelectorAll('.site-nav a[href^="#"]'),
+        );
+        const sections = links
+          .map((link) => document.getElementById(link.hash.slice(1)))
+          .filter(Boolean);
+        let queued = false;
+
+        function updateNavigation() {
+          const offset = header.getBoundingClientRect().height + 64;
+          let active = "";
+          sections.forEach((section) => {
+            if (section.getBoundingClientRect().top <= offset)
+              active = section.id;
+          });
+          links.forEach((link) => {
+            if (link.hash === "#" + active)
+              link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+          queued = false;
+        }
+
+        function queueNavigationUpdate() {
+          if (queued) return;
+          queued = true;
+          requestAnimationFrame(updateNavigation);
+        }
+
+        function updateHeaderHeight() {
+          document.documentElement.style.setProperty(
+            "--header-height",
+            header.offsetHeight + "px",
+          );
+          queueNavigationUpdate();
+        }
+
+        window.addEventListener("scroll", queueNavigationUpdate, {
+          passive: true,
+        });
+        window.addEventListener("resize", updateHeaderHeight);
+        window.addEventListener("load", updateHeaderHeight);
+        if ("ResizeObserver" in window)
+          new ResizeObserver(updateHeaderHeight).observe(header);
+        updateHeaderHeight();
+
+        /* Links to a file list or a reference table also reveal its disclosure. */
+        function revealAnchor() {
+          let target = document.getElementById(location.hash.slice(1));
+          while (target) {
+            if (target.tagName === "DETAILS") target.open = true;
+            target = target.parentElement;
+          }
+        }
+        window.addEventListener("hashchange", revealAnchor);
+        revealAnchor();
+
+        /* Include the cleaning text in printed/PDF copies, then restore the on-screen state. */
+        let previouslyClosed = [];
+        window.addEventListener("beforeprint", () => {
+          previouslyClosed = Array.from(
+            document.querySelectorAll("details:not([open])"),
+          );
+          previouslyClosed.forEach((detail) => {
+            detail.open = true;
+          });
+        });
+        window.addEventListener("afterprint", () => {
+          previouslyClosed.forEach((detail) => {
+            detail.open = false;
+          });
+          previouslyClosed = [];
+        });
+      })();
+    </script>
+  </body>
+</html>
