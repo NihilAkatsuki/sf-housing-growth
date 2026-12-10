@@ -25,7 +25,8 @@ def annual_group_comparison(detailed, master, group_column):
     records[group_column] = records[group_column].fillna("unassigned_to_tract")
 
     # Keep every year and all categories, including those not shown in the chart.
-    annual = records.groupby(["year", group_column])["Net Units Completed"].sum().unstack(fill_value=0)
+    yearly_totals = records.groupby(["year", group_column])["Net Units Completed"].sum()
+    annual = yearly_totals.unstack(fill_value=0)
     annual = annual.reindex(range(2005, 2026), fill_value=0)
     annual.index.name = "year"
     assert annual.sum().sum() == records["Net Units Completed"].sum()
@@ -42,6 +43,88 @@ def area_normalization(df, housing_column, area_column, result_column):
     return df
 
 
+# Family Zoning Plan: area-based policy measures by historical production group.
+
+def fzp_area_by_tract(parts):
+    # Dissolve the EPSG:3310 fragments to count each part of the footprint once.
+    if parts.empty:
+        return pd.Series(dtype=float)
+    footprints = parts.dissolve(by="GEOID")
+    return footprints.geometry.area / 1000000
+
+
+def normalize_fzp_policy(df):
+    df = df.copy()
+    valid = df["land_area_km2"] > 0
+    area_columns = {"affected_area_km2": "affected_pct", "base_gain_area_km2": "base_gain_pct",
+                    "local_gain_area_km2": "local_gain_pct", "unknown_height_area_km2": "unknown_height_pct",
+                    "base_loss_area_km2": "base_loss_pct"}
+    for area, result in area_columns.items():
+        df[result] = np.nan
+        df.loc[valid, result] = df.loc[valid, area] / df.loc[valid, "land_area_km2"] * 100
+
+    # (ft * km2) / km2: positive mapped height gain, averaged across all tract/group land.
+    for scenario in ["base", "local"]:
+        df = area_normalization(df, f"{scenario}_added_ft_km2", "land_area_km2", f"{scenario}_height_intensity_ft")
+        df = area_normalization(df, f"{scenario}_signed_ft_km2", "land_area_km2", f"{scenario}_net_height_intensity_ft")
+        df = area_normalization(df, f"{scenario}_added_ft_km2", f"{scenario}_gain_area_km2", f"{scenario}_mean_positive_gain_ft")
+    return df
+
+
+def summarize_fzp_policy(tracts, parts):
+    # Area and height gain are calculated using the same tract polygons as historical production.
+    tracts = tracts.copy()
+    parts = parts.copy()
+    area_sets = {"affected_area_km2": parts,
+                 "base_gain_area_km2": parts[parts["base_change_ft"] > 0],
+                 "local_gain_area_km2": parts[parts["local_change_ft"] > 0],
+                 "unknown_height_area_km2": parts[parts["local_change_ft"].isna()],
+                 "base_loss_area_km2": parts[parts["base_change_ft"] < 0]}
+    for name, subset in area_sets.items():
+        tracts[name] = tracts["GEOID"].map(fzp_area_by_tract(subset)).fillna(0)
+
+    # Weight each known height delta by its actual parcel/tract intersection area.
+    # Unknown codes do not contribute to confirmed gains and their area is reported separately.
+    for scenario in ["base", "local"]:
+        change = parts[f"{scenario}_change_ft"]
+        parts[f"{scenario}_added_ft_km2"] = change.clip(lower=0) * parts["area_km2"]
+        parts[f"{scenario}_signed_ft_km2"] = change * parts["area_km2"]
+        for column in [f"{scenario}_added_ft_km2", f"{scenario}_signed_ft_km2"]:
+            sums = parts.groupby("GEOID")[column].sum()
+            tracts[column] = tracts["GEOID"].map(sums).fillna(0)
+
+    parcel_sums = parts.groupby("GEOID")["area_km2"].sum()
+    parcel_area = tracts["GEOID"].map(parcel_sums).fillna(0)
+    overlap_area = parcel_area - tracts["affected_area_km2"]
+    tracts["parcel_overlap_km2"] = overlap_area.clip(lower=0)
+    return normalize_fzp_policy(tracts)
+
+
+def compare_fzp_by_production_group(tracts):
+    # Aggregate numerators and denominators first, never take a mean of individual tract percentages.
+    totals = ["land_area_km2", "net_units_added_2005_2025", "affected_area_km2", "base_gain_area_km2",
+              "local_gain_area_km2", "unknown_height_area_km2", "base_loss_area_km2",
+              "base_added_ft_km2", "local_added_ft_km2", "base_signed_ft_km2", "local_signed_ft_km2",
+              "parcel_overlap_km2"]
+    summary = tracts.groupby("production_group")[totals].sum()
+    summary["tracts"] = tracts.groupby("production_group").size()
+    order = ["Low", "Middle", "High", "Zero", "Net loss", "No land"]
+    summary = summary.reindex(order).dropna(subset=["tracts"]).reset_index()
+    return normalize_fzp_policy(summary)
+
+
+def classify_fzp_height_gain(tracts):
+    # Fixed bins for the confirmed Local Program area-weighted added-height index.
+    height = tracts["local_height_intensity_ft"]
+    groups = pd.Series("No land", index=tracts.index, dtype=object)
+    groups.loc[height == 0] = "0"
+    positive = height > 0
+    bins = [0, 2, 5, 10, np.inf]
+    labels = [">0–2", ">2–5", ">5–10", ">10"]
+    groups.loc[positive] = pd.cut(height[positive], bins=bins, labels=labels).astype(str)
+    return groups
+
+
 def population_normalization(df, housing_column, population_column, result_column):
     # Housing units per 1,000 residents.
     df = df.copy()
@@ -51,16 +134,39 @@ def population_normalization(df, housing_column, population_column, result_colum
     return df
 
 
+def normalize_historical_production(tract_production, census_2020):
+    # Fixed 2020 Census geography, official land area and reference population.
+    reference = census_2020[["GEOID", "land_area_km2", "population"]].rename(columns={"population": "population_2020"})
+    tracts = tract_production.merge(reference, on="GEOID", how="left", validate="one_to_one")
+    tracts = area_normalization(tracts, "net_units_added_2005_2025", "land_area_km2", "net_additions_per_km2")
+    tracts = population_normalization(tracts, "net_units_added_2005_2025", "population_2020", "net_additions_per_1000_residents")
+    return tracts
+
+
+def summarize_normalized_production(master, group_column, dimension):
+    # Use a common set of tracts in each metric's numerator and denominator.
+    summary = master.groupby(group_column, as_index=False).agg(
+        tracts=("GEOID", "size"), net_units=("net_units_added_2005_2025", "sum"))
+    for denominator, label in [("land_area_km2", "area"), ("population_2020", "population")]:
+        valid = master[(master[denominator] > 0) & np.isfinite(master[denominator])]
+        totals = valid.groupby(group_column, as_index=False).agg(
+            valid_tracts=("GEOID", "size"), valid_net_units=("net_units_added_2005_2025", "sum"),
+            denominator=(denominator, "sum"))
+        totals = totals.rename(columns={"valid_tracts": f"{label}_valid_tracts",
+                                        "valid_net_units": f"{label}_valid_net_units", "denominator": denominator})
+        summary = summary.merge(totals, on=group_column, how="left", validate="one_to_one")
+        columns = [f"{label}_valid_tracts", f"{label}_valid_net_units", denominator]
+        summary[columns] = summary[columns].fillna(0)
+    summary = area_normalization(summary, "area_valid_net_units", "land_area_km2", "net_additions_per_km2")
+    summary = population_normalization(summary, "population_valid_net_units", "population_2020", "net_additions_per_1000_residents")
+    summary = summary.rename(columns={group_column: "group"})
+    summary["dimension"] = dimension
+    return summary
+
+
 def net_housing_change(housing_2010, housing_2020):
     # Net change in the original housing counts.
     return housing_2020 - housing_2010
-
-
-def net_housing_growth_rate(housing_2010, housing_2020):
-    # Percentage change relative to the initial housing stock.
-    if housing_2010 <= 0:
-        return np.nan
-    return (net_housing_change(housing_2010, housing_2020) / housing_2010) * 100
 
 
 def calculate_original_growth(df):
@@ -86,33 +192,10 @@ def calculate_housing_growth(df):
     df = population_normalization(df, "housing_2020", "population_2020", "housing_per_1000_2020")
     df["housing_per_1000_growth_rate"] = np.nan
     valid = df["housing_per_1000_2010"] > 0
-    df.loc[valid, "housing_per_1000_growth_rate"] = (df.loc[valid, "housing_per_1000_2020"] - df.loc[valid, "housing_per_1000_2010"]) / df.loc[valid, "housing_per_1000_2010"] * 100
+    before = df.loc[valid, "housing_per_1000_2010"]
+    after = df.loc[valid, "housing_per_1000_2020"]
+    df.loc[valid, "housing_per_1000_growth_rate"] = (after - before) / before * 100
     return df
-
-
-def compare_housing_growth(df, group_column):
-    # Keep 2010 groups fixed; aggregate counts before computing ratios.
-    summary = df.groupby(group_column, as_index=False).agg(
-        tracts_2010=("GEOID_2010", "size"),
-        tracts_2020=("tracts_2020", "sum"),
-        housing_2010=("housing_2010", "sum"),
-        housing_2020=("housing_2020", "sum"),
-        population_2010=("population_2010", "sum"),
-        population_2020=("population_2020", "sum"),
-        land_area_2010_km2=("land_area_2010_km2", "sum"))
-    return calculate_housing_growth(summary)
-
-
-def compare_snapshot_groups(df, group_column, year):
-    # Describe each year's own tract groups. Membership may change over time.
-    summary = df.groupby(group_column, as_index=False).agg(
-        tracts=("GEOID", "size"),
-        housing_units=("housing_units", "sum"),
-        population=("population", "sum"),
-        land_area_km2=("land_area_km2", "sum"))
-    summary["year"] = year
-    summary = area_normalization(summary, "housing_units", "land_area_km2", "housing_units_per_km2")
-    return population_normalization(summary, "housing_units", "population", "housing_units_per_1000")
 
 
 def compare_citywide(tracts_2010, tracts_2020):
@@ -140,15 +223,6 @@ def summarize_coverage(master, tracts_2010, tracts_2020):
     return summary
 
 
-def rank_tracts(df, column, n=10):
-    # Return the largest and smallest valid values, without separate rank columns.
-    columns = ["GEOID_2010", "tract_name", "housing_2010", "housing_2020", "net_housing_change", column]
-    valid = df[df[column].notna()]
-    top = valid.nlargest(n, column)[columns]
-    bottom = valid.nsmallest(n, column)[columns]
-    return top, bottom
-
-
 def explain_map_comparison(tracts_2010, tracts_2020, column, denominator, label):
     # County ratios use total counts; invalid tract ratios are reported separately.
     for year, tracts in [(2010, tracts_2010), (2020, tracts_2020)]:
@@ -171,26 +245,6 @@ def explain_growth_map(master, column, label):
     print(f"Positive: {(valid[column] > 0).sum()}; negative: {(valid[column] < 0).sum()}; "
           f"zero: {(valid[column] == 0).sum()}; undefined: {master[column].isna().sum()}.")
 
-
-def explain_group_comparison(summary, group_column):
-    # Identify the groups with the largest and smallest observed changes.
-    groups = summary[summary[group_column] != "unclassified"]
-    for column, label, suffix in [("net_housing_change", "net change", " units"),
-                                  ("housing_growth_rate", "growth rate", "%")]:
-        valid = groups.dropna(subset=[column])
-        high = valid.loc[valid[column].idxmax()]
-        low = valid.loc[valid[column].idxmin()]
-        print(f"{label.capitalize()}: highest = {high[group_column]} ({high[column]:,.2f}{suffix}); "
-              f"lowest = {low[group_column]} ({low[column]:,.2f}{suffix}).")
-
-
-def explain_snapshot_comparison(summary, group_column):
-    # These are separate cross-sections; group members can change between years.
-    for year, table in summary.groupby("year"):
-        table = table[table[group_column] != "unclassified"]
-        highest = table.loc[table["housing_units"].idxmax()]
-        print(f"{year}: {highest[group_column]} has the largest housing stock "
-              f"({highest['housing_units']:,.0f} units).")
 
 # RQ4: same-period land-use comparisons
 
@@ -228,10 +282,12 @@ def compare_full_period(housing, matched_2004, matched_2023):
     """
     paired = housing[[
         "housing_row_id", "BPA", "BlockLot", "First Completion Date", "Net Units Completed"
-    ]].merge(
+    ]]
+    paired = paired.merge(
         matched_2004[["housing_row_id", "landuse_2004_category"]],
         on="housing_row_id", validate="one_to_one",
-    ).merge(
+    )
+    paired = paired.merge(
         matched_2023[["housing_row_id", "landuse_2023_category"]],
         on="housing_row_id", validate="one_to_one",
     )
@@ -267,9 +323,9 @@ def compare_full_period(housing, matched_2004, matched_2023):
         tmp["negative_net_units_abs"] = -tmp["net_units"].clip(upper=0)
         blocks.append(tmp)
 
-    summary = pd.concat(blocks, ignore_index=True).groupby(
-        ["period", "snapshot", "category"], as_index=False
-    ).agg(
+    all_records = pd.concat(blocks, ignore_index=True)
+    groups = all_records.groupby(["period", "snapshot", "category"], as_index=False)
+    summary = groups.agg(
         records=("net_units", "size"),
         positive_net_units=("positive_net_units", "sum"),
         negative_net_units_abs=("negative_net_units_abs", "sum"),
@@ -277,8 +333,12 @@ def compare_full_period(housing, matched_2004, matched_2023):
     )
     common_net = paired["Net Units Completed"].sum()
     city_net = housing["Net Units Completed"].sum()
-    summary["share_common_sample_pct"] = (summary["net_units"] / (common_net if common_net != 0 else np.nan) * 100).round(2)
-    summary["share_citywide_pct"] = (summary["net_units"] / (city_net if city_net != 0 else np.nan) * 100).round(2)
+    summary["share_common_sample_pct"] = np.nan
+    if common_net != 0:
+        summary["share_common_sample_pct"] = (summary["net_units"] / common_net * 100).round(2)
+    summary["share_citywide_pct"] = np.nan
+    if city_net != 0:
+        summary["share_citywide_pct"] = (summary["net_units"] / city_net * 100).round(2)
 
     for year in (2004, 2023):
         rows = summary.loc[summary["snapshot"] == year]
@@ -289,8 +349,25 @@ def compare_full_period(housing, matched_2004, matched_2023):
 
 
 def landuse_coverage(housing, matched_2004, matched_2023, common):
+    known_2004 = matched_2004.loc[~matched_2004["landuse_2004_category"].isin(EXCLUDED)]
+    known_2023 = matched_2023.loc[~matched_2023["landuse_2023_category"].isin(EXCLUDED)]
+    total_records = len(housing)
+    total_units = housing["Net Units Completed"].sum()
     rows = []
-    for label, subset in [("2004", matched_2004.loc[~matched_2004["landuse_2004_category"].isin(EXCLUDED)]), ("2023", matched_2023.loc[~matched_2023["landuse_2023_category"].isin(EXCLUDED)]), ("Both", common)]:
-        net = subset["Net Units Completed"].sum()
-        rows.append({"sample": label, "records": len(subset), "record_coverage_pct": len(subset)/len(housing)*100 if len(housing) else np.nan, "net_units": net, "net_unit_coverage_pct": net/housing["Net Units Completed"].sum()*100 if housing["Net Units Completed"].sum() else np.nan})
+    for label, subset in [("2004", known_2004), ("2023", known_2023), ("Both", common)]:
+        records = len(subset)
+        units = subset["Net Units Completed"].sum()
+        record_share = np.nan
+        unit_share = np.nan
+        if total_records > 0:
+            record_share = records / total_records * 100
+        if total_units != 0:
+            unit_share = units / total_units * 100
+        rows.append({
+            "sample": label,
+            "records": records,
+            "record_coverage_pct": record_share,
+            "net_units": units,
+            "net_unit_coverage_pct": unit_share,
+        })
     return pd.DataFrame(rows)
