@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>San Francisco Family Zoning Plan · Parcel Heights</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #e8eef0; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #dfe5e6; }
+    #map { position: absolute; inset: 0; }
+    .panel {
+      position: absolute; z-index: 1; background: #172129f2; border: 1px solid #5d6c74;
+      border-radius: 10px; box-shadow: 0 4px 20px #15253238; padding: 12px 14px;
+    }
+    .info { top: 14px; left: 14px; width: min(326px, calc(100% - 66px)); }
+    h1 { margin: 0 0 5px; font-size: 19px; line-height: 1.2; letter-spacing: -.02em; }
+    p { margin: 5px 0; font-size: 12px; line-height: 1.38; }
+    .notice { color: #ffda9c; font-weight: 650; }
+    .hint { font-size: 11px; color: #bac8cd; }
+    .legend { bottom: 26px; left: 14px; font-size: 11px; }
+    .legend summary { cursor: pointer; font-weight: 700; }
+    .legend ul { padding: 0; margin: 8px 0 0; list-style: none; }
+    .legend li { display: flex; align-items: center; gap: 7px; margin: 3px 0; }
+    .swatch { width: 11px; height: 11px; border: 1px solid #fff5; border-radius: 2px; }
+    .popup-details { color: #202b33; line-height: 1.55; }
+    #status:empty { display: none; }
+    @media (max-width: 610px), (max-height: 560px) {
+      .info { top: 8px; left: 8px; padding: 9px 11px; }
+      .legend { left: 8px; bottom: 28px; padding: 8px 11px; }
+      h1 { font-size: 16px; }
+      #how-to { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map" aria-label="Three-dimensional zoning map of San Francisco"></div>
+  <section class="panel info" aria-label="Map controls">
+    <h1>FZP · Parcel Height Limits</h1>
+    <p class="notice">FZP limits show how tall future buildings could be under the zoning plan.</p>
+    <p class="hint">FZP shows Local Program limits where listed. Eligibility rules apply.</p>
+    <p class="hint" id="how-to">Right-drag to tilt or rotate · Click a parcel for details</p>
+    <p class="hint" id="status" role="status">Loading map…</p>
+  </section>
+  <details class="panel legend" open>
+    <summary>FZP mapped height change</summary>
+    <ul id="legend-items"></ul>
+    <p class="hint">Parcels with a 0 ft change are hidden.</p>
+  </details>
+  <script id="parcel-data" type="application/octet-stream">__FZP_PARCELS__</script>
+  <script type="module">
+    const key = [
+      ["+1-20 ft", "#ffe18a", ">0–20 ft"],
+      ["+21-45 ft", "#f5a957", ">20–45 ft"],
+      ["+46-100 ft", "#e26845", ">45–100 ft"],
+      [">+100 ft", "#b22c43", ">100 ft"],
+      ["Split / complex", "#746688", "Complex / unresolved · shown flat"],
+    ];
+    const status = document.getElementById("status");
+    const legend = document.getElementById("legend-items");
+    const colors = ["match", ["get", "height_change_group"]];
+    for (const [group, color, label] of key) {
+      colors.push(group, color);
+      const item = document.createElement("li");
+      const swatch = document.createElement("span");
+      swatch.className = "swatch";
+      swatch.style.backgroundColor = color;
+      item.append(swatch, label);
+      legend.append(item);
+    }
+    colors.push("#746688");
+
+    async function readParcels() {
+      const encoded = document.getElementById("parcel-data").textContent;
+      const bytes = Uint8Array.from(atob(encoded), char => char.charCodeAt(0));
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const parcels = await new Response(stream).json();
+      parcels.features = parcels.features.filter(parcel => parcel.properties.height_change_ft !== 0);
+      return parcels;
+    }
+
+    async function loadBasemap() {
+      const fallback = {
+        version: 8,
+        sources: {},
+        layers: [
+          { id: "background", type: "background", paint: { "background-color": "#dfe6e9" } },
+        ],
+      };
+      try {
+        const response = await fetch("https://tiles.openfreemap.org/styles/liberty", {
+          signal: AbortSignal.timeout(8000),
+        });
+        if (!response.ok) return { style: fallback, available: false };
+        const style = await response.json();
+        // Keep streets and labels but remove basemap buildings that compete with the parcels.
+        style.layers = style.layers.filter(layer =>
+          layer.type !== "fill-extrusion" && layer["source-layer"] !== "building"
+        );
+        return { style, available: true };
+      } catch {
+        return { style: fallback, available: false };
+      }
+    }
+
+    function makePopup(properties) {
+      const details = document.createElement("div");
+      details.className = "popup-details";
+      const title = document.createElement("strong");
+      title.textContent = "Parcel " + properties.mapblklot;
+      details.append(title);
+      const ft = value => value == null ? "Unresolved" : value + " ft";
+      const rows = [
+        ["Previous mapped limit", ft(properties.height_before_ft)],
+        ["FZP base limit", ft(properties.base_height_after_ft)],
+        ["FZP comparison limit", ft(properties.comparison_height_after_ft)],
+        ["Mapped change", ft(properties.height_change_ft)],
+      ];
+      if (properties.GEOID) rows.unshift(["Census tract", properties.GEOID]);
+      if (properties.height_change_ft == null) {
+        rows.push(["Display", "Flat because the height code is unresolved"]);
+      }
+      for (const [label, value] of rows) {
+        const row = document.createElement("div");
+        row.textContent = label + ": " + value;
+        details.append(row);
+      }
+      return details;
+    }
+
+    try {
+      const [data, maplibre, basemap] = await Promise.all([
+        readParcels(),
+        import("https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs"),
+        loadBasemap(),
+      ]);
+      const map = new maplibre.Map({
+        container: "map",
+        style: basemap.style,
+        center: [-122.4230, 37.7889],
+        zoom: 15.8,
+        pitch: 60,
+        bearing: -17,
+        maxPitch: 72,
+        canvasContextAttributes: { antialias: true },
+      });
+      map.addControl(new maplibre.NavigationControl({ visualizePitch: true }), "top-right");
+      map.on("error", () => {
+        if (!map.getLayer("fzp-parcels")) {
+          status.textContent = "Map loading failed. Check your connection and reload.";
+        }
+      });
+      map.on("load", () => {
+        map.addSource("fzp", { type: "geojson", data, maxzoom: 17, tolerance: 0.15 });
+        map.addLayer({
+          id: "fzp-parcels",
+          type: "fill-extrusion",
+          source: "fzp",
+          paint: {
+            "fill-extrusion-color": colors,
+            // Convert the FZP limit in feet to meters for MapLibre.
+            "fill-extrusion-height": ["*", ["to-number", ["get", "fzp_ft"], 0], 0.3048],
+            "fill-extrusion-opacity": 1,
+          },
+        });
+        status.textContent = basemap.available ? "" : "Street basemap unavailable. FZP parcels are still shown.";
+        const popup = new maplibre.Popup({ maxWidth: "330px" });
+        map.on("mouseenter", "fzp-parcels", () => { map.getCanvas().style.cursor = "pointer"; });
+        map.on("mouseleave", "fzp-parcels", () => { map.getCanvas().style.cursor = ""; });
+        map.on("click", "fzp-parcels", event => {
+          const parcel = event.features[0];
+          popup.setLngLat(event.lngLat).setDOMContent(makePopup(parcel.properties)).addTo(map);
+        });
+      });
+    } catch {
+      status.textContent = "Could not load the 3D map. Check your connection and WebGL support, then reload.";
+    }
+  </script>
+</body>
+</html>
