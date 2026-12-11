@@ -113,18 +113,6 @@ def compare_fzp_by_production_group(tracts):
     return normalize_fzp_policy(summary)
 
 
-def classify_fzp_height_gain(tracts):
-    # Fixed bins for the confirmed Local Program area-weighted added-height index.
-    height = tracts["local_height_intensity_ft"]
-    groups = pd.Series("No land", index=tracts.index, dtype=object)
-    groups.loc[height == 0] = "0"
-    positive = height > 0
-    bins = [0, 2, 5, 10, np.inf]
-    labels = [">0–2", ">2–5", ">5–10", ">10"]
-    groups.loc[positive] = pd.cut(height[positive], bins=bins, labels=labels).astype(str)
-    return groups
-
-
 def population_normalization(df, housing_column, population_column, result_column):
     # Housing units per 1,000 residents.
     df = df.copy()
