@@ -251,112 +251,40 @@ def plot_fzp_group_metrics(summary, columns, labels, ylabel, title, filename):
     plt.show()
 
 
-def plot_fzp_interactive_map(display_tracts, policy_tracts, low_break, high_break, figures):
-    """Show 3D FZP height-gain intensity and export the interactive map."""
-    from IPython.display import HTML, display
-    from ipywidgets import Checkbox, VBox, jslink
-    from lonboard import Map, PolygonLayer
+def plot_fzp_parcel_3d_map(fzp, filename):
+    """Export the mapped zoning heights for individual FZP parcels."""
+    from base64 import b64encode
+    from gzip import compress
+    from pathlib import Path
 
-    fields = [
-        "GEOID", "tract_name", "production_group", "net_units_per_km2",
-        "base_height_intensity_ft", "local_height_intensity_ft",
+    columns = [
+        "mapblklot", "height_before_ft", "base_height_after_ft",
+        "comparison_height_after_ft", "height_change_ft", "height_change_group",
+        "geometry",
     ]
-    tracts = display_tracts[["GEOID", "geometry"]].merge(
-        policy_tracts[fields], on="GEOID", validate="one_to_one"
-    )
-    tracts = tracts.to_crs(epsg=4326)
+    if "GEOID" in fzp.columns:
+        columns.insert(1, "GEOID")
+    parcels = fzp[columns].copy().to_crs(epsg=4326)
 
-    history_colors = {
-        "Low": [250, 220, 148],
-        "Middle": [232, 143, 65],
-        "High": [151, 43, 46],
-        "Zero": [220, 220, 220],
-        "Net loss": [120, 163, 203],
-        "No land": [170, 170, 170],
-    }
-    height_colors = {
-        "0": [220, 220, 220],
-        ">0–2": [204, 225, 242],
-        ">2–5": [137, 188, 222],
-        ">5–10": [65, 137, 189],
-        ">10": [25, 65, 120],
-        "No land": [170, 170, 170],
-    }
+    # Missing or complex height codes are drawn flat and called out in the key.
+    comparable = parcels["height_change_ft"].notna()
+    raised = parcels["height_change_ft"] > 0
+    parcels["fzp_ft"] = parcels["comparison_height_after_ft"].where(comparable, 0)
+    parcels["paris_ft"] = parcels["fzp_ft"]
+    parcels["miami_ft"] = parcels["fzp_ft"]
+    parcels.loc[raised, "paris_ft"] = 121
+    parcels.loc[raised, "miami_ft"] = 641
 
-    history_groups = tracts["production_group"]
-    height_groups = classify_fzp_height_gain(tracts)
-    history_rgb = np.array(history_groups.map(history_colors).tolist(), dtype="uint8")
-    height_rgb = np.array(height_groups.map(height_colors).tolist(), dtype="uint8")
-
-    # Scale the index for display and cap the tallest shapes.
-    display_scale = 35
-    max_display_height = 700
-    height_index = tracts["local_height_intensity_ft"].fillna(0)
-    display_height = (height_index * display_scale).clip(upper=max_display_height).to_numpy()
-
-    # Round the tooltip text only, after calculating colors and display heights.
-    for column in ["net_units_per_km2", "base_height_intensity_ft", "local_height_intensity_ft"]:
-        tracts[column] = tracts[column].map("{:.2f}".format, na_action="ignore").fillna("N/A")
-
-    tracts = tracts.drop(columns="GEOID")
-    tracts = tracts.rename(columns={
-        "tract_name": "Census Tract",
-        "production_group": "Historical group",
-        "net_units_per_km2": "Net additions / km²",
-        "base_height_intensity_ft": "Base height gain (ft-equiv.)",
-        "local_height_intensity_ft": "Local Program gain (ft-equiv.)",
-    })
-
-    history_layer = PolygonLayer.from_geopandas(
-        tracts,
-        get_fill_color=history_rgb,
-        get_line_color=[65, 65, 65, 155],
-        line_width_min_pixels=0.7,
-        opacity=0.85,
-        pickable=True,
-        auto_highlight=True,
-    )
-    height_layer = PolygonLayer.from_geopandas(
-        tracts,
-        get_fill_color=height_rgb,
-        extruded=True,
-        get_elevation=display_height,
-        visible=True,
-        pickable=True,
-        auto_highlight=True,
-    )
-
-    map_object = Map(
-        [history_layer, height_layer],
-        view_state={
-            "longitude": -122.456,
-            "latitude": 37.765,
-            "zoom": 11.6,
-            "pitch": 50,
-            "bearing": -15,
-        },
-        height=620,
-        show_tooltip=True,
-    )
-
-    show_height = Checkbox(value=True, description="Show 3D FZP height gains", indent=False)
-    jslink((show_height, "value"), (height_layer, "visible"))
-    controls = VBox([show_height])
-    controls.add_class("fzp-layer-controls")
-    controls.add_class("fzp-policy-color-toggle")
-
-    legend = historical_group_legend(
-        history_colors, history_groups.value_counts(), low_break, high_break,
-        height_colors, height_groups.value_counts(),
-    )
-    legend += (
-        f"<small>3D display: {display_scale} m per ft-equivalent, capped at "
-        f"{max_display_height} m. Extrusion represents the policy index, not building height.</small>"
-    )
-
-    display(HTML(legend), controls, map_object)
-    save_family_zoning_map(map_object, legend, controls, figures)
-    return map_object
+    template_path = Path(__file__).with_name("fzp_parcel_3d_template.html")
+    template = template_path.read_text(encoding="utf-8")
+    # Compress the parcel data so the map can travel as one smaller HTML file.
+    geojson = parcels.to_json(drop_id=True, separators=(",", ":"))
+    encoded = b64encode(compress(geojson.encode("utf-8"), compresslevel=5)).decode("ascii")
+    html = template.replace("__FZP_PARCELS__", encoded)
+    filename = Path(filename)
+    filename.write_text(html, encoding="utf-8")
+    print(f"Saved 3D map: {filename}")
+    return filename
 
 
 def historical_group_legend(colors, counts, low_break, high_break, height_colors, height_counts):
