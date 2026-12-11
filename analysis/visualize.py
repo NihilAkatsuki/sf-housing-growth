@@ -268,12 +268,7 @@ def plot_fzp_parcel_3d_map(fzp, filename):
 
     # Missing or complex height codes are drawn flat and called out in the key.
     comparable = parcels["height_change_ft"].notna()
-    raised = parcels["height_change_ft"] > 0
     parcels["fzp_ft"] = parcels["comparison_height_after_ft"].where(comparable, 0)
-    parcels["paris_ft"] = parcels["fzp_ft"]
-    parcels["miami_ft"] = parcels["fzp_ft"]
-    parcels.loc[raised, "paris_ft"] = 121
-    parcels.loc[raised, "miami_ft"] = 641
 
     template_path = Path(__file__).with_name("fzp_parcel_3d_template.html")
     template = template_path.read_text(encoding="utf-8")
@@ -285,6 +280,7 @@ def plot_fzp_parcel_3d_map(fzp, filename):
     filename.write_text(html, encoding="utf-8")
     print(f"Saved 3D map: {filename}")
     return filename
+
 
 
 def historical_group_legend(colors, counts, low_break, high_break, height_colors, height_counts):
