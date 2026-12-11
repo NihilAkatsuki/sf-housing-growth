@@ -8,7 +8,6 @@ from matplotlib.colors import BoundaryNorm
 from matplotlib.patches import Patch
 from matplotlib.ticker import StrMethodFormatter
 from shapely.geometry import box
-from .comparisons import classify_fzp_height_gain
 from .data_processing import ANALYSIS_CRS
 
 
