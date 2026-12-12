@@ -3,10 +3,13 @@
 import pandas as pd
 import numpy as np
 import geopandas as gpd
+import folium
+import math
 import matplotlib.pyplot as plt
 from matplotlib.colors import BoundaryNorm
 from matplotlib.patches import Patch
 from matplotlib.ticker import StrMethodFormatter
+from branca.element import Element
 from shapely.geometry import box
 from .data_processing import ANALYSIS_CRS
 
@@ -280,3 +283,183 @@ def plot_fzp_parcel_3d_map(fzp, filename):
     print(f"Saved 3D map: {filename}")
     return filename
 
+def plot_animated_census_housing_map(
+   tracts_2010, tracts_2020, column, label,
+   filename="san_francisco_housing_2010_2020.html",
+   title="San Francisco housing density: 2010 vs. 2020",
+   tract_name_column="NAME",
+):
+   """Create an interactive Folium map with a 2010 / 2020 toggle."""
+   years = [(2010, tracts_2010), (2020, tracts_2020)]
+
+
+   all_values = pd.concat(
+       [pd.to_numeric(gdf[column], errors="coerce") for _, gdf in years],
+       ignore_index=True,
+   ).dropna()
+   positive = all_values[all_values > 0]
+   if positive.empty:
+       raise ValueError(f"No positive values found in {column!r}.")
+
+
+   breaks = sorted(set(
+       [0.0] + positive.quantile([.2, .4, .6, .8, 1.0]).astype(float).tolist()
+   ))
+   if len(breaks) < 2:
+       breaks = [0.0, float(positive.max()) or 1.0]
+
+
+   palette = ["#fff7ec", "#fee8c8", "#fdbb84", "#e34a33", "#b30000"]
+   colors = [
+       palette[round(i * (len(palette) - 1) / max(1, len(breaks) - 2))]
+       for i in range(len(breaks) - 1)
+   ]
+
+
+   def color_for(value):
+       if value is None or not math.isfinite(value):
+           return "#d9d9d9"
+       idx = int(np.searchsorted(breaks, value, side="right") - 1)
+       return colors[max(0, min(idx, len(colors) - 1))]
+
+
+   geojson_by_year = {}
+   for year, source in years:
+       gdf = source.copy()
+       if gdf.crs is not None and str(gdf.crs).upper() not in ("EPSG:4326", "OGC:CRS84"):
+           gdf = gdf.to_crs("EPSG:4326")
+       if "GEOID" not in gdf.columns or column not in gdf.columns:
+           raise KeyError(f"{year} data must contain GEOID and {column!r}.")
+
+
+       features = []
+       for _, row in gdf.iterrows():
+           geom = row.geometry
+           if geom is None or geom.is_empty:
+               continue
+           raw = pd.to_numeric(pd.Series([row[column]]), errors="coerce").iloc[0]
+           value = None if pd.isna(raw) else float(raw)
+           geoid = str(row["GEOID"])
+           name = (
+               str(row[tract_name_column])
+               if tract_name_column in gdf.columns and pd.notna(row[tract_name_column])
+               else f"Census Tract {geoid}"
+           )
+           features.append({
+               "type": "Feature",
+               "geometry": geom.__geo_interface__,
+               "properties": {
+                   "GEOID": geoid,
+                   "tract_name": name,
+                   "value": value,
+                   "display_value": "No data" if value is None else f"{value:,.1f}",
+               },
+           })
+       geojson_by_year[year] = {"type": "FeatureCollection", "features": features}
+
+
+   m = folium.Map(
+       location=[37.76, -122.43],
+       zoom_start=12,
+       tiles="OpenStreetMap",
+   )
+
+
+   def style(feature):
+       return {
+           "fillColor": color_for(feature["properties"]["value"]),
+           "color": "#777777", "weight": 0.45, "fillOpacity": 0.78,
+       }
+
+
+   def highlight(_feature):
+       return {"color": "#111111", "weight": 2, "fillOpacity": 0.9}
+
+
+   layer_vars = {}
+   for year in (2010, 2020):
+       layer = folium.GeoJson(
+           geojson_by_year[year],
+           name=str(year),
+           style_function=style,
+           highlight_function=highlight,
+           show=(year == 2010),
+           tooltip=folium.GeoJsonTooltip(
+               fields=["tract_name", "GEOID", "display_value"],
+               aliases=["Tract:", "GEOID:", f"{label}:"],
+               sticky=False,
+           ),
+       ).add_to(m)
+       layer_vars[year] = layer.get_name()
+
+
+   # ---- Legend ----
+   legend = "".join(
+       f'<div style="display:flex;align-items:center;margin:3px 0;">'
+       f'<span style="display:inline-block;width:17px;height:12px;'
+       f'background:{colors[i]};border:1px solid #999;margin-right:7px;"></span>'
+       f'{breaks[i]:,.0f} – {breaks[i+1]:,.0f}</div>'
+       for i in range(len(colors))
+   )
+   legend_html = (
+       '<div style="position:fixed;bottom:25px;left:18px;z-index:9999;'
+       'background:white;padding:10px 12px;border:1px solid #aaa;'
+       'border-radius:4px;font:12px Arial;box-shadow:0 1px 4px #999;">'
+       f'<b>{label}</b>{legend}<div style="color:#666;margin-top:5px;">'
+       'Gray = no valid value</div></div>'
+   )
+   m.get_root().html.add_child(Element(legend_html))
+
+
+   # ---- Compact 2010 / 2020 toggle (top-right) ----
+   controls = f"""
+   <div style="position:fixed;top:10px;right:10px;z-index:9999;
+     background:white;padding:6px 8px;border:1px solid #aaa;
+     border-radius:5px;width:150px;box-shadow:0 1px 4px #999;font:11px Arial;">
+     <div style="font-weight:bold;text-align:center;margin-bottom:5px;
+       line-height:1.2;">{title}</div>
+     <div style="display:flex;border:1px solid #2b6cb0;border-radius:4px;overflow:hidden;">
+       <button type="button" class="year-btn" data-year="2010"
+         style="flex:1;padding:3px 0;border:0;cursor:pointer;font:bold 12px Arial;">2010</button>
+       <button type="button" class="year-btn" data-year="2020"
+         style="flex:1;padding:3px 0;border:0;border-left:1px solid #2b6cb0;
+         cursor:pointer;font:bold 12px Arial;">2020</button>
+     </div>
+   </div>
+   """
+   m.get_root().html.add_child(Element(controls))
+
+
+   script = f"""
+   <script>
+   document.addEventListener('DOMContentLoaded', function() {{
+     var mapObject = {m.get_name()};
+     var layers = {{ "2010": {layer_vars[2010]}, "2020": {layer_vars[2020]} }};
+     var buttons = document.querySelectorAll('.year-btn');
+
+
+     function showYear(year) {{
+       Object.keys(layers).forEach(function(y) {{
+         if (mapObject.hasLayer(layers[y])) mapObject.removeLayer(layers[y]);
+       }});
+       layers[year].addTo(mapObject);
+       buttons.forEach(function(b) {{
+         var active = b.dataset.year === String(year);
+         b.style.background = active ? '#2b6cb0' : '#ffffff';
+         b.style.color = active ? '#ffffff' : '#2b6cb0';
+       }});
+     }}
+
+
+     buttons.forEach(function(b) {{
+       b.addEventListener('click', function() {{ showYear(b.dataset.year); }});
+     }});
+     showYear("2010");
+   }});
+   </script>
+   """
+   m.get_root().html.add_child(Element(script))
+
+
+   m.fit_bounds([[37.70, -122.52], [37.82, -122.35]])
+   return m
