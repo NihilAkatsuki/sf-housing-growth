@@ -88,26 +88,18 @@
               <span>Our team</span>Tanushri Pinjala · Luoqi Wang · Colton Gao
             </p>
           </div>
-          <figure class="hero-map">
-            <div class="hero-map-top">
-              <span>Housing across the city</span
-              ><span class="map-period">2005–2025</span>
-            </div>
-            <a
-              href="#results"
-              aria-label="Explore the historical housing map and results"
-            >
-              <img
-                src="assets/images/historical_net_additions_map.png"
-                width="2557"
-                height="2456"
-                alt="Preview of the tract-level map of net housing additions in San Francisco."
-                fetchpriority="high"
-                decoding="async"
-              />
-            </a>
-            <figcaption>Net housing additions by census tract</figcaption>
-          </figure>
+          
+        <aside class="hero-map">
+          <div class="hero-map-top">
+            <span>Housing across the city</span>
+            <span class="map-period">2005–2025</span>
+          </div>
+          <p>Net housing additions per 1,000 residents, mapped by Census tract.</p>
+          <a class="button button-secondary" href="#historical-production-map">
+            View the housing production map
+          </a>
+        </aside>
+          
         </div>
         <div class="study-summary" aria-label="Historical analysis at a glance">
           <dl class="stats-row">
@@ -1181,53 +1173,25 @@
         </div>
 
         <!-- Part A: Historical Housing Production -->
-        <article class="finding-block">
-          <div class="finding-heading">
-            <p class="eyebrow">Part A · Spatial pattern</p>
-            <h3>A concentration in eastern San Francisco.</h3>
-            <p>
-              Figure 1 shows larger net additions in parts of eastern San
-              Francisco, while many western and central tracts record relatively
-              small net additions.
-            </p>
-          </div>
-          <figure class="figure figure-map">
-            <a
-              class="figure-link"
-              href="assets/images/historical_net_additions_map.png"
-              target="_blank"
-              rel="noopener"
-              aria-label="Open Figure 1 net housing additions map at full resolution in a new tab"
-            >
-              <img
-                src="assets/images/historical_net_additions_map.png"
-                width="2557"
-                height="2456"
-                alt="Choropleth of San Francisco census tracts showing net housing additions from 2005 to 2025, with larger additions concentrated in the east."
-                loading="lazy"
-                decoding="async"
-              />
-            </a>
-            <figcaption>
-              <span class="caption-label"
-                >Figure 1. Net housing additions by census tract,
-                2005–2025.</span
-              >
-              The map represents 57,156 geographically assigned net units across
-              244 tracts (826 net units cannot be assigned to a tract).
-              <small
-                >Source: Group 24 analysis of DataSF Housing Production &amp;
-                2020 Census Tracts. Select the image to open at full
-                resolution.</small
-              >
-              <span class="figure-justification"
-                ><strong>Justification:</strong> Included to establish the
-                citywide spatial distribution of signed net housing additions at
-                the census-tract scale.</span
-              >
-            </figcaption>
-          </figure>
-        </article>
+      <article class="finding-block">
+        <div class="finding-heading">
+          <p class="eyebrow">Part A · Historical housing production</p>
+          <h3>Where were housing additions highest relative to population?</h3>
+        </div>
+        <figure class="figure figure-map" id="historical-production-map">
+          <a class="figure-link" href="assets/images/historical_normalized_net_additions_map.png"
+            target="_blank" rel="noopener">
+            <img src="assets/images/historical_normalized_net_additions_map.png"
+              width="1186" height="1655" loading="lazy" decoding="async"
+              alt="Map of net housing additions per 1,000 residents by San Francisco Census tract." />
+          </a>
+          <figcaption>
+            <span class="caption-label">Figure 1. Net housing additions per 1,000 residents, 2005–2025.</span>
+            Rates use Census tract boundaries and population from 2020. Blue indicates net housing loss.
+            <small>Source: DataSF Housing Production and the 2020 Census.</small>
+          </figcaption>
+        </figure>
+      </article>
 
         <article class="finding-block">
           <div class="finding-heading">
