@@ -1470,65 +1470,164 @@
           </dl>
         </aside>
 
-        <!-- Part B (RQ4): Land-Use Composition & Transitions (Reserved / Empty) -->
-        <article class="finding-block">
-          <div class="finding-heading">
-            <p class="eyebrow">Part B · Land-use transitions (RQ4)</p>
-            <h3>Land-use patterns and housing change (2004 vs. 2023).</h3>
-          </div>
-          <!-- TODO: Add RQ4 land-use composition, transition results, and numbered figures with justifications. -->
-          <div class="pending-panel" data-placeholder="land-use-results">
-            <p class="pending-label">
-              Reserved for final Results · Land-use composition &amp; housing
-              by category
-            </p>
-            <h3>Findings and visualizations (2004 &amp; 2023 snapshots)</h3>
-            <div
-              class="blank-slot"
-              aria-label="Land-use results and figures have not yet been added"
-            >
-              <p></p>
-            </div>
-          </div>
-        </article>
+<article class="finding-block">
+  <div class="finding-heading">
+    <p class="eyebrow">Part A · Housing additions relative to population</p>
+    <h3>Net housing additions per 1,000 residents</h3>
+  </div>
+  <figure class="figure figure-map">
+    <a class="figure-link" href="assets/images/historical_normalized_net_additions_map.png"
+       target="_blank" rel="noopener">
+      <img src="assets/images/historical_normalized_net_additions_map.png"
+           width="1186" height="1655" loading="lazy"
+           alt="Map of 2005–2025 net housing additions per 1,000 residents by Census tract." />
+    </a>
+    <figcaption>
+      <span class="caption-label">Figure 5. Net housing additions per 1,000 residents, 2005–2025.</span>
+      Rates use 2020 Census tract boundaries and population.
+      <small>Source: DataSF Housing Production and the 2020 Census.</small>
+    </figcaption>
+  </figure>
+</article>
 
-        <!-- Part C: Family Zoning Plan & Interactive Maps (Reserved / Empty) -->
-        <article class="finding-block">
-          <div class="finding-heading">
-            <p class="eyebrow">Part C · Family Zoning Plan &amp; interactive maps</p>
-            <h3>Where do development opportunities change?</h3>
-          </div>
-          <!-- TODO: Add Family Zoning Plan findings and embed 2+ standalone interactive/animated HTML maps from assets/maps/. -->
-          <div class="pending-panel" data-placeholder="zoning-results">
-            <p class="pending-label">
-              Reserved for final Results · Zoning changes &amp; neighborhood
-              comparisons
-            </p>
-            <h3>Family Zoning Plan findings and statistical summaries</h3>
-            <div
-              class="blank-slot"
-              aria-label="Zoning analysis results have not yet been added"
-            >
-              <p></p>
-            </div>
-          </div>
+<article class="finding-block">
+  <div class="finding-heading">
+    <p class="eyebrow">Part B · Census housing stock change</p>
+    <h3>How did housing stock change from 2010 to 2020?</h3>
+  </div>
+  <figure class="figure figure-map">
+    <a class="figure-link" href="assets/images/population_normalized_housing_change.png"
+       target="_blank" rel="noopener">
+      <img src="assets/images/population_normalized_housing_change.png"
+           width="1444" height="1448" loading="lazy"
+           alt="Map of net housing stock change across comparable 2010 Census areas." />
+    </a>
+    <figcaption>
+      <span class="caption-label">Figure 6. Net change in housing stock per 1,000 initial residents, 2010–2020.</span>
+      Rates use the 2010 population. The comparison covers 168 comparable areas
+      and their 211 successor tracts in 2020.
+      <small>Source: 2010 and 2020 decennial Censuses and the Census tract relationship file.</small>
+    </figcaption>
+  </figure>
+</article>
 
-          <figure class="figure" id="interactive-maps">
-              <iframe
-                class="interactive-map"
-                src="assets/fzp_parcel_3d_no_key.html"
-                title="3D interactive map of Family Zoning Plan height limits"
-                loading="lazy"
-              ></iframe>
-          <figcaption>
-          <strong>Map 1. Family Zoning Plan parcel height limits.</strong>
-            The 3D shapes show permitted heights. Colors show how much
-            each parcel’s mapped height limit increased.
-            <a href="assets/fzp_parcel_3d_no_key.html">Open full map</a>
-          </figcaption>
-        </figure>
-        </article>
+<article class="finding-block">
+  <div class="finding-heading">
+    <p class="eyebrow">Part C · Subaspect 4 · Land use</p>
+    <h3>How did parcel land use differ between 2004 and 2023?</h3>
+  </div>
+  <figure class="figure">
+    <a class="figure-link" href="assets/images/landuse_composition.png"
+       target="_blank" rel="noopener">
+      <img src="assets/images/landuse_composition.png"
+           width="2400" height="1000" loading="lazy"
+           alt="Bar chart comparing parcel land-use composition in 2004 and 2023." />
+    </a>
+    <figcaption>
+      <span class="caption-label">Figure 7. Parcel land-use composition, 2004 and 2023.</span>
+      Each bar shows the share of that year’s parcel IDs in a land-use category.
+      <small>Source: San Francisco parcel land-use datasets for 2004 and 2023.</small>
+    </figcaption>
+  </figure>
+</article>
 
+<article class="finding-block">
+  <div class="finding-heading">
+    <p class="eyebrow">Part D · Family Zoning Plan</p>
+    <h3>Where does the plan increase mapped height limits?</h3>
+  </div>
+  <figure class="figure">
+    <a class="figure-link" href="assets/images/fzp_coverage_by_history.png"
+       target="_blank" rel="noopener">
+      <img src="assets/images/fzp_coverage_by_history.png"
+           width="1511" height="850" loading="lazy"
+           alt="Family Zoning Plan coverage by historical housing production group." />
+    </a>
+    <figcaption>
+      <span class="caption-label">Figure 8. Family Zoning Plan coverage by historical housing production group.</span>
+      The bars show the share of each group’s land in the plan footprint and
+      the share with mapped height gains under the base and Local Program limits.
+      <small>Source: DataSF Family Zoning Plan and Housing Production datasets and the 2020 Census.</small>
+    </figcaption>
+  </figure>
+
+  <figure class="figure">
+    <a class="figure-link" href="assets/images/fzp_height_gain_by_history.png"
+       target="_blank" rel="noopener">
+      <img src="assets/images/fzp_height_gain_by_history.png"
+           width="1512" height="850" loading="lazy"
+           alt="Area-weighted base and Local Program height gains by historical housing production group." />
+    </a>
+    <figcaption>
+      <span class="caption-label">Figure 9. Area-weighted mapped height gains by historical housing production group.</span>
+      Confirmed positive gains are weighted by parcel-fragment area and divided
+      by each group’s total land area. Values are in feet-equivalent.
+      <small>Source: DataSF Family Zoning Plan and Housing Production datasets and the 2020 Census.</small>
+    </figcaption>
+  </figure>
+
+  <figure class="figure" id="interactive-maps">
+    <iframe class="interactive-map"
+            src="assets/fzp_parcel_3d_no_key.html"
+            title="3D interactive map of Family Zoning Plan height limits"
+            loading="lazy"></iframe>
+    <figcaption>
+      <strong>Map 1. Family Zoning Plan parcel height limits.</strong>
+      The 3D shapes show mapped zoning limits for future development.
+      Colors show the mapped change in each parcel’s height limit.
+      <a href="assets/fzp_parcel_3d_no_key.html">Open full map</a>
+    </figcaption>
+  </figure>
+</article>
+
+<article class="finding-block">
+  <div class="finding-heading">
+    <p class="eyebrow">Part D · Family Zoning Plan</p>
+    <h3>Where does the plan increase mapped height limits?</h3>
+  </div>
+  <figure class="figure">
+    <a class="figure-link" href="assets/images/fzp_coverage_by_history.png"
+       target="_blank" rel="noopener">
+      <img src="assets/images/fzp_coverage_by_history.png"
+           width="1511" height="850" loading="lazy"
+           alt="Family Zoning Plan coverage by historical housing production group." />
+    </a>
+    <figcaption>
+      <span class="caption-label">Figure 8. Family Zoning Plan coverage by historical housing production group.</span>
+      The bars show the share of each group’s land in the plan footprint and
+      the share with mapped height gains under the base and Local Program limits.
+      <small>Source: DataSF Family Zoning Plan and Housing Production datasets and the 2020 Census.</small>
+    </figcaption>
+  </figure>
+
+  <figure class="figure">
+    <a class="figure-link" href="assets/images/fzp_height_gain_by_history.png"
+       target="_blank" rel="noopener">
+      <img src="assets/images/fzp_height_gain_by_history.png"
+           width="1512" height="850" loading="lazy"
+           alt="Area-weighted base and Local Program height gains by historical housing production group." />
+    </a>
+    <figcaption>
+      <span class="caption-label">Figure 9. Area-weighted mapped height gains by historical housing production group.</span>
+      Confirmed positive gains are weighted by parcel-fragment area and divided
+      by each group’s total land area. Values are in feet-equivalent.
+      <small>Source: DataSF Family Zoning Plan and Housing Production datasets and the 2020 Census.</small>
+    </figcaption>
+  </figure>
+
+  <figure class="figure" id="interactive-maps">
+    <iframe class="interactive-map"
+            src="assets/fzp_parcel_3d_no_key.html"
+            title="3D interactive map of Family Zoning Plan height limits"
+            loading="lazy"></iframe>
+    <figcaption>
+      <strong>Map 1. Family Zoning Plan parcel height limits.</strong>
+      The 3D shapes show mapped zoning limits for future development.
+      Colors show the mapped change in each parcel’s height limit.
+      <a href="assets/fzp_parcel_3d_no_key.html">Open full map</a>
+    </figcaption>
+  </figure>
+</article>
         <!-- Synthesis & Key Takeaways (Reserved / Empty) -->
         <div class="pending-panel" data-placeholder="results-synthesis">
           <p class="pending-label">Reserved for final Results · Synthesis</p>
