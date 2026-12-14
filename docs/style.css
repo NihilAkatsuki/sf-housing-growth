@@ -1251,6 +1251,18 @@ details[open] > summary {
   font-size: 0.875rem;
 }
 
+.section-heading,
+.section-heading h2,
+.section-intro,
+.prose,
+.source-note,
+.research-question,
+.callout p,
+.finding-heading,
+.key-finding p {
+  max-width: none;
+}
+
 @media (max-width: 1120px) {
   .nav-shell {
     gap: 17px;
