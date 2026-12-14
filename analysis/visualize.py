@@ -125,8 +125,9 @@ def plot_landuse_composition(summary, filename):
     shares = summary[["share_2004", "share_2023"]].rename(
         columns={"share_2004": "2004", "share_2023": "2023"}
     )
-    ax = shares.plot.bar(figsize=(12, 5), rot=30)
-    ax.set(ylabel="Share of parcel IDs (%)", xlabel="Land-use category", title="Land-use composition: 2004 vs. 2023")
+    ax = shares.plot.barh(figsize=(8, 8), rot=0)
+    ax.set(xlabel="Share of parcel IDs (%)", ylabel="Land-use category", title="Land-use composition: 2004 vs. 2023")
+    ax.invert_yaxis()
     ax.figure.tight_layout()
     ax.figure.savefig(filename, dpi=200)
     plt.show()
