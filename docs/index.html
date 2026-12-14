@@ -1183,7 +1183,7 @@
       <!-- =========================================================
            4. RESULTS
            ========================================================= -->
-      <section
+       <section
         class="report-section"
         id="results"
         aria-labelledby="results-title"
@@ -1191,22 +1191,19 @@
         <div class="section-heading">
           <p class="eyebrow">Results</p>
           <h2 id="results-title">
-            Where San Francisco added homes and where it could build higher
+            San Francisco added nearly 58,000 homes. Where will the next ones go?
           </h2>
-          <p class="section-intro">
-            San Francisco added a net 57,982 homes between 2005 and 2025. Just
-            78 of the city’s 244 census tracts accounted for 49,931 of them, or
-            87% of the gains that could be mapped.
-          </p>
         </div>
 
-        <article class="finding-block">
+        <article class="finding-block result-part">
           <div class="finding-heading">
-            <p class="eyebrow">Part A · Historical housing production</p>
-            <h3>
-              Where were housing additions highest relative to population?
-            </h3>
+            <h3><span>Part A ·</span> Where San Francisco built</h3>
           </div>
+          <p>
+            San Francisco recorded a net gain of 57,982 homes over two decades. We
+            could trace 57,156 of them to a census tract.
+          </p>
+
           <!-- Figure 1 · historical_normalized_net_additions_map.png -->
           <figure class="figure figure-map" id="historical-production-map">
             <a
@@ -1225,55 +1222,66 @@
               />
             </a>
             <figcaption>
-              <div class="caption-label">
-                Figure 1. Net housing additions across San Francisco, 2005–2025.
-              </div>
-              <div>
-                The map shows cumulative net housing additions per 1,000
-                residents in each 2020 Census tract, using the 2020 population
-                as a fixed reference. Darker reds indicate larger gains, blue
-                indicates a net loss, and gray indicates no net change.
+              <h4 class="caption-label">
+                Figure 1. Net housing additions across San Francisco, 2005–2025
+              </h4>
+              <div class="figure-caption">
+                <strong>Caption</strong>
+                The map shows net housing additions from 2005 to 2025 per 1,000
+                residents counted in each San Francisco census tract in 2020.
               </div>
               <div class="figure-justification">
-                <strong>Justification.</strong>
-                We used a map to show where neighboring tracts had similar
-                levels of housing production. Measuring additions per 1,000
-                residents accounts for differences in population size. Grouping
-                positive values into five quantiles keeps a few unusually high
-                values from obscuring variation elsewhere.
+                <strong>Justification</strong>
+                A map makes it easy to see where neighboring tracts share a pattern.
+                Dividing positive rates into five quantiles keeps a few exceptionally
+                high values from obscuring differences elsewhere. Additionally, the
+                blue areas mark the losses and the gray areas mark no change.
               </div>
               <small>
-                Source and scope. San Francisco Housing Production records and
-                2020 Census population. Of 57,982 net additions, 57,156 could be
-                assigned to tracts. The map has valid population ratios for 241
-                tracts.
+                <strong>Source</strong>
+                DataSF Housing Production and the 2020 US Census. Population and
+                boundaries are fixed at 2020, with valid rates for 241 tracts.
               </small>
             </figcaption>
           </figure>
 
           <aside class="key-finding" aria-labelledby="findings-figure-1">
-            <strong id="findings-figure-1"
-              >Findings · Housing gains clustered along the bay</strong
-            >
+            <strong id="findings-figure-1">
+              Findings · Growth clustered along the bay
+            </strong>
             <p>
-              On the Pacific side of San Francisco, pockets of rapid
-              homebuilding are scattered. On the bay side, they run together in
-              a band of dark red.
+              On the Pacific side of San Francisco, pockets of rapid homebuilding are
+              scattered. On the bay side, they run together. Several adjoining
+              eastern tracts added roughly 75 homes or more per 1,000 residents. Many
+              western and southwestern tracts added 8.3 or fewer.
             </p>
-            <p style="margin-top: 0.8em">
-              The divide holds even after adjusting for population. Several
-              adjoining eastern tracts added about 75 homes or more per 1,000
-              residents over two decades. Many tracts in the west and southwest
-              added 8.3 or fewer.
+            <p>
+              Changing the denominator from people to land reveals how concentrated
+              that growth was. The 78 tracts with the highest net additions per
+              square kilometer accounted for <strong>87.4% of mapped gains on 20.3%
+              of the city’s land</strong>. Together they added 49,931 homes, compared
+              with 5,780 in the middle group and 1,481 in the lowest positive group.
+            </p>
+            <p>
+              The Mission Bay census tract 607.01 led in total additions. Tract
+              615.05 in the Financial District/South Beach area led in intensity,
+              fitting 651 net additions into just 0.021 square kilometers.
             </p>
           </aside>
-        </article>
 
-        <article class="finding-block">
-          <div class="finding-heading">
-            <p class="eyebrow">Part A · Neighborhood comparisons</p>
-            <h3>How did housing gains vary with income and renter share?</h3>
-          </div>
+          <p class="follow-up">
+            <span>Follow-up Question:</span> A small tract can rank high on this measure even if it adds fewer homes
+            overall. Would the same neighborhoods lead if we counted only land
+            available for residential development?
+          </p>
+
+          <h4>Income and renter share</h4>
+          <p>
+            <strong>Figure 2</strong> ranks the 234 tracts with complete survey data
+            twice, once by median household income and once by renter share, to see
+            which comparison reveals a wider gap.
+          </p>
+
           <!-- Figure 2 · net_housing_additions_by_acs_groups.png -->
           <figure class="figure">
             <a
@@ -1292,167 +1300,65 @@
               />
             </a>
             <figcaption>
-              <div class="caption-label">
-                Figure 2. Net housing additions by income and renter share,
-                2005–2025.
-              </div>
-              <div>
-                The panels show net housing additions in San Francisco from 2005
-                to 2025 by tract median household income and by the share of
-                occupied homes with renters. We used 2020–2024 American
-                Community Survey (ACS) estimates to rank 234 tracts separately
-                on each measure and divide them into thirds of 78 tracts each.
+              <h4 class="caption-label">
+                Figure 2. Net housing additions by income and renter share, 2005–2025
+              </h4>
+              <div class="figure-caption">
+                <strong>Caption</strong>
+                The two panels show total net additions in San Francisco from 2005 to
+                2025 across low, middle and high divisions of tract income and renter
+                share, with unclassified tracts shown separately.
               </div>
               <div class="figure-justification">
-                <strong>Justification.</strong>
-                Both panels use the same records and vertical scale, so readers
-                can compare the high-to-low gaps directly. A separate bar keeps
-                the 1,571 net additions in the ten unclassified tracts visible.
+                <strong>Justification</strong>
+                Both panels start at zero and use the same scale, so the distance
+                between the highest and lowest groups is directly comparable. Each
+                group contains 78 tracts.
               </div>
               <small>
-                Source and scope. San Francisco Housing Production records and
-                2020–2024 ACS tables B19013 and B25003. Each panel includes
-                57,156 net additions assigned to tracts.
+                <strong>Source</strong>
+                DataSF Housing Production and the 2020–2024 American Community
+                Survey, tables B19013 and B25003. Each panel counts the same 57,156
+                mapped net additions.
               </small>
             </figcaption>
           </figure>
 
           <aside class="key-finding" aria-labelledby="findings-figure-2">
-            <strong id="findings-figure-2"
-              >Findings · The gap was nearly three times as wide by renter share
-              as by income</strong
-            >
+            <strong id="findings-figure-2">
+              Findings · Renter share divided neighborhoods more sharply than income
+            </strong>
             <p>
-              Rank San Francisco’s census tracts by the share of households that
-              rent, and a striking split emerges. The top third added 27,660
-              homes, nearly matching the 27,925 added by the other two thirds
-              combined.
+              The third of tracts with the highest renter shares gained 27,660 homes,
+              almost as many as the other two thirds combined. The gap between the
+              highest and lowest thirds was <strong>19,991 homes by renter share and
+              6,933 by income</strong>.
             </p>
-            <p style="margin-top: 0.8em">
-              Nearly 20,000 homes separated the top and bottom thirds. Sorting
-              the same tracts by median household income narrowed that gap to
-              6,933.
-            </p>
-            <p style="margin-top: 0.8em">
-              The rankings reflect who lived in each tract in 2020–2024, late in
-              the study period. They can’t tell us who moved into the new homes.
+            <p>
+              The time period complicates what we can conclude. For example, an
+              apartment building completed in 2012 could itself have helped put a
+              tract in the high-renter group a decade later. The figures tell us
+              where housing was added, but they cannot tell us who moved in or
+              whether longtime renters benefited.
             </p>
           </aside>
 
-          <details class="detail-table">
-            <summary>View the exact group totals and shares</summary>
-            <div
-              class="table-wrap"
-              tabindex="0"
-              role="region"
-              aria-label="Group comparison data; scroll horizontally if needed"
-            >
-              <table class="data-table">
-                <caption>
-                  Two separate classifications of the same 234 tracts
-                </caption>
-                <thead>
-                  <tr>
-                    <th scope="col">Classification</th>
-                    <th scope="col">Group</th>
-                    <th scope="col" class="numeric">Net additions</th>
-                    <th scope="col" class="numeric">Citywide share</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Income</th>
-                    <td>Low</td>
-                    <td class="numeric">15,562</td>
-                    <td class="numeric">26.8%</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Income</th>
-                    <td>Middle</td>
-                    <td class="numeric">17,528</td>
-                    <td class="numeric">30.2%</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Income</th>
-                    <td>High</td>
-                    <td class="numeric">22,495</td>
-                    <td class="numeric">38.8%</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Renter share</th>
-                    <td>Low</td>
-                    <td class="numeric">7,669</td>
-                    <td class="numeric">13.2%</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Renter share</th>
-                    <td>Middle</td>
-                    <td class="numeric">20,256</td>
-                    <td class="numeric">34.9%</td>
-                  </tr>
-                  <tr>
-                    <th scope="row">Renter share</th>
-                    <td>High</td>
-                    <td class="numeric">27,660</td>
-                    <td class="numeric">47.7%</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="source-note">
-              Each set of three groups contains 55,585 net additions.
-              Differences from the citywide total reflect the unclassified and
-              unlocated observations, with percentages rounded to one decimal
-              place.
-            </p>
-          </details>
-
-          <aside class="callout">
-            <h4>Why the number of records can be misleading</h4>
-            <p>
-              High-renter-share tracts have 1,416 production records and 27,660
-              net additions; low-renter-share tracts have 2,431 records and
-              7,669 net additions. This difference suggests that the number of
-              units represented by a production record varies substantially
-              across groups. Larger developments are one possible explanation,
-              not a causal finding (and tract-level patterns should not be
-              interpreted as individual-level outcomes, avoiding the ecological
-              fallacy).
-            </p>
-          </aside>
+          <p class="follow-up">
+            <span>Follow-up Question:</span> Would the renter-share gap have been as wide if we had ranked
+            neighborhoods before the building period began?
+          </p>
         </article>
 
-        <aside class="callout">
-          <h3 class="callout-title">Accounting for the full citywide total</h3>
-          <p>
-            A small number of tracts accounted for much larger absolute gains.
-            Census Tract <code>06075060701</code> led with 4,251 net additions.
-          </p>
-          <dl class="reconciliation">
-            <div>
-              <dt>In classified tracts</dt>
-              <dd>55,585</dd>
-            </div>
-            <div>
-              <dt>In unclassified tracts</dt>
-              <dd>1,571</dd>
-            </div>
-            <div>
-              <dt>Without a tract assignment</dt>
-              <dd>826</dd>
-            </div>
-            <div>
-              <dt>Total net housing additions</dt>
-              <dd>57,982</dd>
-            </div>
-          </dl>
-        </aside>
-
-        <article class="finding-block">
+        <article class="finding-block result-part">
           <div class="finding-heading">
-            <p class="eyebrow">Part B · Census housing stock change</p>
-            <h3>How did housing stock change from 2010 to 2020?</h3>
+            <h3><span>Part B ·</span> Did housing keep up with increasing population?</h3>
           </div>
+          <p>
+            Measuring growth as a percentage of existing homes requires a reliable
+            starting count. We lack one for 2005, so <strong>Figure 3</strong> uses
+            the 2010 and 2020 censuses for a separate decade-long comparison.
+          </p>
+
           <!-- Figure 3 · population_normalized_housing_change.png -->
           <figure class="figure figure-map">
             <a
@@ -1471,51 +1377,56 @@
               />
             </a>
             <figcaption>
-              <div class="caption-label">
+              <h4 class="caption-label">
                 Figure 3. Change in housing stock per 1,000 initial residents,
-                2010–2020.
-              </div>
-              <div>
-                For each comparable San Francisco area, the map shows the
-                difference between the 2020 and 2010 Census housing counts per
-                1,000 residents in 2010. Red indicates gains, blue indicates
-                losses, white indicates no change, and gray marks areas without
-                a valid comparison. The 168 comparable areas correspond to 211
-                tracts in 2020.
+                2010–2020
+              </h4>
+              <div class="figure-caption">
+                <strong>Caption</strong>
+                The map shows the change in San Francisco’s housing count from 2010
+                to 2020 per 1,000 people living in each comparable area in 2010.
               </div>
               <div class="figure-justification">
-                <strong>Justification.</strong>
-                Using the initial population as a fixed denominator shows how
-                much housing each area gained relative to its starting size.
-                Matching whole tracts across years using a 99% land-overlap rule
-                reduces the risk of interpreting a boundary change as a housing
-                gain or loss.
+                <strong>Justification</strong>
+                Mapping positive changes in five quantiles keeps the modest gains
+                visible alongside outliers. Separate colors distinguish losses, zero
+                change, and areas without a valid comparison.
               </div>
               <small>
-                Source and scope. 2010 and 2020 Decennial Census and Census
-                tract relationship file. The 168 comparable areas cover 88.60%
-                of 2010 housing units and 87.84% of 2020 housing units.
+                <strong>Source</strong>
+                2010 and 2020 US Decennial Censuses and the Census tract relationship
+                file. A 99% land-overlap rule in both directions matched 168 areas to
+                211 successor tracts. One area had no initial residents.
               </small>
             </figcaption>
           </figure>
 
           <aside class="key-finding" aria-labelledby="findings-figure-3">
-            <strong id="findings-figure-3"
-              >Findings · Four in five areas gained homes</strong
-            >
+            <strong id="findings-figure-3">
+              Findings · Four in five comparable areas gained homes
+            </strong>
             <p>
-              In 135 of the 167 areas with a measurable rate, San Francisco
-              ended the decade with more homes. Thirty areas lost housing and
-              two saw no change.
+              Of 167 areas with a measurable rate, 135 gained homes, 30 lost them and
+              two held steady. Tract 9806 in the Bayview Hunters Point area gained
+              1,109 homes per 1,000 initial residents. The Tenderloin tract 123.01
+              lost 76 per 1,000.
             </p>
-            <p style="margin-top: 0.8em">
-              Some of the sharpest contrasts were in the west. Several areas
-              just south of Golden Gate Park lost homes. Farther down the coast,
-              one area in the city’s southwestern corner gained more than 60
-              homes for every 1,000 people who lived there in 2010. That put it
-              in the same bracket as several tracts along the bay.
+            <p>
+              Using the initial housing stock as the denominator tells us how quickly
+              those areas changed. Tract 9806 went from 163 homes to 681, up 318%.
+              Tract 123.01 lost 209 of its 1,786 homes, down 11.7%. The steepest
+              percentage decline came in tract 9804.01, where the housing count fell
+              from one to zero. A single home can dominate a ranking when the
+              starting count is that small.
             </p>
           </aside>
+
+          <p class="follow-up">
+            <span>Follow-up Question:</span> The Census records the change in stock but cannot explain the losses. How
+            many homes in each of the census tracts were demolished, combined or
+            converted to other uses?
+          </p>
+
 
           <!-- Map 1 · san_francisco_housing_2010_2020_lonboard.html -->
           <figure
@@ -1530,60 +1441,74 @@
               allowfullscreen
             ></iframe>
             <figcaption>
-              <div class="caption-label">
-                Map 1. Housing units per 1,000 residents in 2010 and 2020.
-              </div>
-              <div>
-                The interactive map shows occupied and vacant housing units per
-                1,000 residents in San Francisco. The 2010 and 2020 tabs use
-                each Census year’s population and tract boundaries. Hovering
-                over a tract reveals its value.
+              <h4 class="caption-label">
+                Map 1. Housing units per 1,000 residents in 2010 and 2020
+              </h4>
+              <div class="figure-caption">
+                <strong>Caption</strong>
+                The interactive map compares occupied and vacant homes per 1,000 San
+                Francisco residents in 2010 and 2020 using each year’s population and
+                tract boundaries.
               </div>
               <div class="figure-justification">
-                <strong>Justification.</strong>
-                Both tabs use the same color thresholds, so the same shade
-                represents the same range in either year. The tabs show how
-                housing supply compared with population at each date. A separate
-                comparison of matched areas accounts for changes in tract
-                boundaries.
+                <strong>Justification</strong>
+                We pooled positive rates from both years into five quantiles so that
+                the same shade represents the same range in both views. Changes in
+                tract boundaries make direct comparisons of individual tracts less
+                reliable.
               </div>
               <small>
-                Source and scope. 2010 and 2020 Decennial Census. Citywide
-                ratios use total units and total population across all tracts in
-                each year. The estimate of 2,500 extra homes applies the 2010
-                ratio to the 2020 population.
+                <strong>Source</strong>
+                2010 and 2020 US Decennial Censuses. Citywide ratios use total homes
+                and total population across all tracts in each year.
               </small>
               <a
+                class="map-expand"
                 href="assets/san_francisco_housing_2010_2020_lonboard.html"
                 target="_blank"
                 rel="noopener"
-                >Open full map</a
+                aria-label="Open full map in a new tab"
+                title="Open full map"
               >
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 3h7v7m0-7L10 14M9 5H4v15h15v-5" />
+                </svg>
+              </a>
             </figcaption>
           </figure>
 
           <aside class="key-finding" aria-labelledby="findings-map-1">
-            <strong id="findings-map-1"
-              >Findings · Nearly 30,000 more homes, yet fewer per person</strong
-            >
+            <strong id="findings-map-1">
+              Findings · Nearly 30,000 more homes, yet fewer per person
+            </strong>
             <p>
-              Between the 2010 and 2020 censuses, San Francisco gained 29,686
-              homes and 68,730 residents. The population grew 8.5%, just ahead
-              of the 7.9% increase in housing. For every 1,000 residents, the
-              city had 465.3 homes in 2020, down from 468.1 a decade earlier.
+              San Francisco gained 29,686 homes and 68,730 residents. Population grew
+              8.5%, just ahead of the 7.9% increase in housing. The city ended the
+              decade with 465.3 homes per 1,000 residents, down from 468.1.
             </p>
-            <p style="margin-top: 0.8em">
-              It would have taken about 2,500 more homes by 2020 just to keep
-              the ratio where it started.
+            <p>
+              It would have taken about <strong>2,500 additional homes</strong> in
+              2020 just to hold the 2010 ratio steady.
             </p>
           </aside>
+
+          <p class="follow-up">
+            <span>Follow-up Question:</span> The benchmark above includes vacant units and says little about whether a
+            family could find an affordable home. How did the supply of affordable
+            two- and three-bedroom homes change over the same decade?
+          </p>
         </article>
 
-        <article class="finding-block">
+        <article class="finding-block result-part">
           <div class="finding-heading">
-            <p class="eyebrow">Part C · Subaspect 4 · Land use</p>
-            <h3>How did parcel land use differ between 2004 and 2023?</h3>
+            <h3><span>Part C ·</span> How was the land being used, and how did land use shift over time?</h3>
           </div>
+          <p>
+            <strong>Figure 4</strong> compares two city inventories to see how
+            land-use classifications shifted. We then trace housing additions back to
+            those categories to see where the city accommodated new homes.
+          </p>
+
           <!-- Figure 4 · landuse_composition.png -->
           <figure class="figure">
             <a
@@ -1602,58 +1527,142 @@
               />
             </a>
             <figcaption>
-              <div class="caption-label">
-                Figure 4. Land use across San Francisco parcels in 2004 and
-                2023.
-              </div>
-              <div>
-                The paired bars show the percentage of unique San Francisco
-                parcel IDs in each land-use category in 2004 and 2023. Each
-                parcel counts once, regardless of its size or the number of
-                homes on it.
+              <h4 class="caption-label">
+                Figure 4. Land use across San Francisco parcels in 2004 and 2023
+              </h4>
+              <div class="figure-caption">
+                <strong>Caption</strong>
+                The paired horizontal bars show the percentage of San Francisco
+                parcel IDs in each land-use category in 2004 and 2023.
               </div>
               <div class="figure-justification">
-                <strong>Justification.</strong>
-                The two inventories contain different numbers of parcel IDs.
-                Percentages make the category distributions comparable, and
-                paired bars show which categories gained or lost share. Keeping
-                “Unknown” visible shows how much of the 2023 inventory lacked a
-                clear classification.
+                <strong>Justification</strong>
+                Percentages account for the different inventory sizes. The horizontal
+                bars keep category names readable and make it easy to compare the two
+                years, including the share with unknown uses.
               </div>
               <small>
-                Source and scope. San Francisco Land Use inventories for 2004
-                and 2023. The transition counts come from the separate
-                comparison of 136,121 parcel IDs with known categories in both
-                years.
+                <strong>Source</strong>
+                San Francisco Land Use inventories, with 149,549 unique parcel IDs in
+                2004 and 154,475 in 2023. The separate housing comparison links
+                DataSF Housing Production records to both inventories.
               </small>
             </figcaption>
           </figure>
 
           <aside class="key-finding" aria-labelledby="findings-figure-4">
-            <strong id="findings-figure-4"
-              >Findings · Mixed residential parcels more than doubled their
-              share</strong
-            >
+            <strong id="findings-figure-4">
+              Findings · More than three-quarters of matched gains were on sites once
+              listed as nonresidential or vacant
+            </strong>
             <p>
-              In 2004, San Francisco classified 84.5% of its parcels as
-              Residential. By 2023, that share had slipped to 69.7%. Over the
-              same period, the share classified as Mixed Residential climbed
-              from about one in 18 parcels to one in seven.
+              The share of parcels classified as Residential fell from 84.46% to
+              69.74%, while Mixed Residential rose from 5.45% to 14.53%. Among
+              136,121 parcels with known uses in both years, 16,440 moved from
+              Residential to Mixed Residential and only 4,005 went the other way.
             </p>
-            <p style="margin-top: 0.8em">
-              Tracking the same parcels over time reveals a four-to-one split.
-              Some 16,440 went from Residential to Mixed Residential, while
-              4,005 went the other way. Both categories can include homes, so a
-              parcel can change labels without losing a single housing unit.
+            <p>
+              Counting homes provides a different view of the land. We could match
+              47,262 net additions to both inventories, or 81.5% of the citywide
+              total. Under the 2004 labels, nonresidential or vacant sites accounted
+              for <strong>36,609 of those gains, or 77.5%</strong>. Under the 2023
+              labels, residential and mixed residential sites accounted for 64.4% of
+              the same gains.
             </p>
           </aside>
+
+          <p class="follow-up">
+            <span>Follow-up Question:</span> The two inventories cannot establish when a site changed use, and some
+            homes were completed after 2023. How many new homes came from adapting
+            existing buildings, and how many required entirely new construction?
+          </p>
         </article>
 
-        <article class="finding-block">
+        <article class="finding-block result-part">
           <div class="finding-heading">
-            <p class="eyebrow">Part D · Family Zoning Plan</p>
-            <h3>Where does the plan increase mapped height limits?</h3>
+            <h3><span>Part D ·</span> Where the Family Zoning Plan makes room to build higher</h3>
           </div>
+          <p>
+            To test whether the plan directs new opportunities toward places that
+            added relatively little housing, <strong>Figure 5</strong> compares the
+            land inside the plan with the land where height limits actually rise.
+          </p>
+
+          <h4>What do Low, Middle and High mean?</h4>
+          <p>
+            We returned to the measure of housing growth per square kilometer
+            from Part A. We ranked the 234 tracts with net housing gains from
+            2005 to 2025. Figure 2 also included 234 tracts, but it selected
+            them based on the availability of income and renter data.
+            Measuring growth per square kilometer makes it possible to compare
+            tracts of different sizes.
+          </p>
+          <p>
+            In Figures 5 and 6, <strong>Low</strong> identifies the 78 tracts
+            that added the fewest homes per square kilometer. <strong>High</strong>
+            identifies the 78 that added the most. The remaining 78 make up
+            the <strong>Middle</strong> group.
+          </p>
+          <details class="detail-table">
+            <summary>See land area and housing totals for each group</summary>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Historical housing totals by group">
+              <table class="data-table">
+                <caption>Net housing additions in San Francisco, 2005–2025</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Group</th>
+                    <th scope="col" class="numeric">Tracts</th>
+                    <th scope="col" class="numeric">Land (km²)</th>
+                    <th scope="col" class="numeric">Net homes added</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Low</th><td class="numeric">78</td><td class="numeric">56.66</td><td class="numeric">1,481</td></tr>
+                  <tr><th scope="row">Middle</th><td class="numeric">78</td><td class="numeric">32.08</td><td class="numeric">5,780</td></tr>
+                  <tr><th scope="row">High</th><td class="numeric">78</td><td class="numeric">24.67</td><td class="numeric">49,931</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="detail-body">
+              <p>
+                The table includes only tracts with net gains. The citywide
+                total of 57,156 mapped additions also includes a net loss of 36
+                homes in four other tracts.
+              </p>
+            </div>
+          </details>
+
+          <h4>Where do height limits change?</h4>
+          <p>
+            A parcel is a single plot of land. It can fall inside the plan and keep its previous height limit.
+            Read each set of bars in Figure 5 from left to right.
+          </p>
+          <ul>
+            <li>The <strong>gray bar</strong> shows all land covered by the Family Zoning Plan (FZP).</li>
+            <li>The <strong>blue bar</strong> shows where the base rules raise the standard height limit.</li>
+            <li>The <strong>orange bar</strong> shows where limits rise if eligible projects use the optional Local Program.</li>
+          </ul>
+          <p>
+            Each percentage refers to <strong>all the land in that group</strong>,
+            including land outside the plan. Blue and orange each compare the new rules with the previous limits.
+            A parcel can appear in both bars, so adding them would count some land twice.
+          </p>
+
+          <details class="detail-table">
+            <summary>Why can one parcel appear in more than one bar?</summary>
+            <div class="detail-body">
+              <p>
+                Imagine three parcels inside the plan, each with a previous
+                limit of 40 feet. All three count toward the gray bar.
+              </p>
+              <ul>
+                <li><strong>Parcel A</strong> stays at 40 feet under both sets of rules. It counts only toward the gray bar.</li>
+                <li><strong>Parcel B</strong> rises to 55 feet under the base rules and 70 feet under the Local Program. It counts toward all three bars.</li>
+                <li><strong>Parcel C</strong> stays at 40 feet under the base rules but rises to 65 feet under the Local Program. It counts toward the gray and orange bars.</li>
+              </ul>
+            </div>
+          </details>
+
           <!-- Figure 5 · fzp_coverage_by_history.png -->
           <figure class="figure">
             <a
@@ -1668,57 +1677,73 @@
                 height="850"
                 loading="lazy"
                 decoding="async"
-                alt="Family Zoning Plan coverage by historical housing production group."
+                alt="The plan covers 30.88% of the Low group and 10.37% of the High group. Higher base limits apply to 2.23% and 2.20% of their land, respectively."
               />
             </a>
             <figcaption>
-              <div class="caption-label">
-                Figure 5. Family Zoning Plan coverage by historical housing
-                production.
-              </div>
-              <div>
-                The bars compare the share of each group’s total land within the
-                Family Zoning Plan (FZP) with the shares receiving higher base
-                or optional Local Program height limits. We grouped tracts by
-                positive net housing additions per square kilometer of land in
-                2005–2025, with 78 tracts in each group.
+              <div class="caption-label">Figure 5. Plan coverage and higher height limits by past housing growth</div>
+              <div class="figure-caption">
+                <strong>Caption</strong>
+                Each set of bars compares the share of land in the plan with the
+                share eligible for taller buildings under each set of rules.
               </div>
               <div class="figure-justification">
-                <strong>Justification.</strong>
-                The plan includes parcels whose height limits stayed the same.
-                Placing the three bars side by side shows how much of the plan’s
-                footprint received a confirmed increase. Percentages account for
-                differences in land area across groups.
+                <strong>Justification</strong>
+                The Low group covers more than twice as much land as the High
+                group. Percentages make the groups comparable, and adjacent bars
+                show the gap between plan coverage and a change in height limits.
               </div>
               <small>
-                Source and scope. San Francisco Family Zoning Plan parcel data
-                and 2005–2025 Housing Production records. Tracts with zero or
-                negative net production are reported separately. Base and Local
-                Program figures are separate comparisons with the previous
-                limits.
+                <strong>Source</strong>
+                San Francisco Family Zoning Plan parcel data,
+                DataSF Housing Production (2005–2025) and 2020 U.S. Census tract land
+                areas. We measured the area of each parcel within each tract.
               </small>
             </figcaption>
           </figure>
 
           <aside class="key-finding" aria-labelledby="findings-figure-5">
-            <strong id="findings-figure-5"
-              >Findings · A threefold gap in coverage all but disappears</strong
-            >
+            <strong id="findings-figure-5">Findings · Base limits rise on about 2.2% of the land in both the Low and High groups</strong>
             <p>
-              For every 100 acres in the low-production group, the Family Zoning
-              Plan covers about 31. In the high-production group, it covers just
-              10.
+              The plan covers <strong>30.88%</strong> of the Low group’s land and
+              <strong>10.37%</strong> of the High group’s. Given that nearly
+              threefold difference, we expected higher base limits to apply to
+              a much larger share of land in the Low group.
             </p>
-            <p style="margin-top: 0.8em">
-              How much land gets a higher base height limit? In both groups,
-              just over two of the original 100 acres.
+            <p>
+              The shares were nearly identical, at <strong>2.23%</strong> for
+              Low and <strong>2.20%</strong> for High. Of the Low group’s 56.66 km²,
+              about 17.50 km² falls inside the plan, but only about 1.26 km² gets
+              a higher base limit.
             </p>
-            <p style="margin-top: 0.8em">
-              The middle group leads under either set of rules, with higher
-              limits on 3.5% of its land under base zoning and 9.5% under the
-              optional Local Program.
+            <p>
+              The Middle group has the largest share under both sets of rules,
+              rising from 3.52% under the base rules to 9.54% under the Local
+              Program. Under the Local Program, the High group follows at 5.51%
+              and the Low group at 4.57%.
             </p>
           </aside>
+          <p class="follow-up">
+            <strong>Follow-up Question</strong>
+            Height is only one zoning rule. Where height limits stayed the same,
+            did the plan allow more homes per lot or permit housing on sites
+            previously reserved for other uses?
+          </p>
+
+          <h4>How much higher can buildings go?</h4>
+          <p>
+            Imagine two lots of the same size. One gets a 10-foot increase and
+            the other a 100-foot increase. They count equally in Figure 5 because
+            they cover the same area. <strong>Figure 6</strong> also accounts for
+            the size of each increase.
+          </p>
+          <p>
+            Suppose 10% of a group’s land gets a 30-foot increase and the rest
+            sees no change. Averaged over the whole group, the increase is
+            <strong>10% × 30 feet = 3 equivalent feet</strong>. The affected
+            parcels still get the full 30 feet. The 3 feet describe the group
+            as a whole.
+          </p>
 
           <!-- Figure 6 · fzp_height_gain_by_history.png -->
           <figure class="figure">
@@ -1734,57 +1759,93 @@
                 height="850"
                 loading="lazy"
                 decoding="async"
-                alt="Area-weighted base and Local Program height gains by historical housing production group."
+                alt="Area-weighted increases in equivalent feet for Low, Middle and High are 0.27, 0.45 and 0.57 under base rules, and 1.46, 2.90 and 4.02 under the Local Program."
               />
             </a>
             <figcaption>
-              <div class="caption-label">
-                Figure 6. Area-weighted increases in permitted height.
-              </div>
-              <div>
-                The bars compare increases in permitted height under base zoning
-                and the optional Local Program across tracts grouped by
-                2005–2025 net housing additions per square kilometer. We
-                multiplied each positive increase by the area it affects and
-                divided the sum by all land in the group. The result is
-                expressed in feet equivalent.
+              <div class="caption-label">Figure 6. Average increase in permitted height across each group’s land</div>
+              <div class="figure-caption">
+                <strong>Caption</strong>
+                The bars show height increases in equivalent feet across all land
+                in each group of San Francisco tracts under the base rules and the optional
+                Local Program.
               </div>
               <div class="figure-justification">
-                <strong>Justification.</strong>
-                Coverage treats a 10-foot increase and a 100-foot increase
-                alike. Weighting by both land area and added height reveals
-                whether larger changes on a smaller share of land can outweigh
-                smaller changes spread more widely.
+                <strong>Justification</strong>
+                Weighting by land area lets us compare a large increase on a few
+                small sites with a modest increase across a much wider area.
+                Paired bars show whether the groups rank in the same order under
+                both sets of rules.
               </div>
               <small>
-                Source and scope. San Francisco Family Zoning Plan parcel data
-                and 2005–2025 Housing Production records. Both scenarios compare
-                mapped limits with prior limits. These values measure zoning
-                allowances and cannot predict completed housing units.
+                <strong>Source</strong>
+                San Francisco Family Zoning Plan parcel data,
+                DataSF Housing Production (2005–2025) and 2020 U.S. Census tract land
+                areas. We multiplied each positive change from the previous limit
+                by the area it affected, added the results and divided by the group’s
+                total land area. Decreases do not offset increases.
               </small>
             </figcaption>
           </figure>
 
           <aside class="key-finding" aria-labelledby="findings-figure-6">
-            <strong id="findings-figure-6"
-              >Findings · Bigger height increases on a smaller share of
-              land</strong
-            >
+            <strong id="findings-figure-6">Findings · The High group gets larger increases on a smaller share of land</strong>
             <p>
-              The optional Local Program allows taller buildings on 5.5% of the
-              land in high-production tracts, compared with 9.5% in the middle
-              group. But where limits rise, they jump by an average of 73 feet
-              in high-production tracts, more than double the 30 feet in the
-              middle group.
+              Under the Local Program, the Middle group gets higher limits on
+              9.54% of its land. Across that land, the limit rises by about
+              <strong>30 feet</strong> on average. In the High group, the change
+              covers only 5.51% of the land, but averages <strong>73 feet</strong>
+              where it applies.
             </p>
-            <p style="margin-top: 0.8em">
-              That difference flips the ranking. Spread evenly across all the
-              land in each group, the increases would amount to 4.02 feet in
-              high-production tracts, 2.90 feet in the middle and 1.46 feet in
-              low-production tracts. The base rules produce the same order, with
-              smaller gains.
+            <p>
+              That larger increase more than makes up for the smaller area share.
+              Across all land, the High group averages <strong>4.02 equivalent
+              feet</strong>, followed by the Middle group at 2.90 and the Low
+              group at 1.46. Under the base rules, the averages
+              follow the same order at 0.57, 0.45 and 0.27 equivalent feet.
             </p>
           </aside>
+
+          <details class="detail-table">
+            <summary>How did we calculate 4.02 and 2.90 equivalent feet?</summary>
+            <div class="detail-body">
+              <p>
+                For each group, multiply the share of land with higher limits
+                by the average increase on that land. Using more precise values
+                for the Local Program gives these estimates.
+              </p>
+              <ul>
+                <li><strong>High group</strong> · 5.51% × 72.97 feet ≈ 4.02 equivalent feet</li>
+                <li><strong>Middle group</strong> · 9.54% × 30.37 feet ≈ 2.90 equivalent feet</li>
+              </ul>
+            </div>
+          </details>
+
+          <p>
+            The areas that added the most homes per square kilometer also receive
+            the largest average increase in permitted height. Whether developers
+            use that extra height depends on construction costs, financing and
+            program eligibility.
+          </p>
+          <p class="follow-up">
+            <strong>Follow-up Question</strong>
+            Will the Low group account for a larger share
+            of completed homes in the coming years?
+          </p>
+
+          <h4>What changes on an individual parcel?</h4>
+          <p>
+            Group averages can hide large differences between nearby properties.
+            <strong>Map 2</strong> lets you click a parcel to compare its previous
+            and new height limits. Each column shows how tall a building could be
+            under the plan. Its color shows how much the limit rose.
+          </p>
+          <p>
+            For example, imagine two parcels that now allow 100-foot buildings.
+            If one previously allowed 80 feet and the other 40 feet, the columns
+            will be equally tall. Their colors will differ because one parcel
+            gained 20 feet and the other gained 60.
+          </p>
 
           <!-- Map 2 · fzp_parcel_3d_no_key.html -->
           <figure class="figure figure-interactive" id="interactive-maps">
@@ -1795,56 +1856,87 @@
               loading="lazy"
             ></iframe>
             <figcaption>
-              <div class="caption-label">
-                Map 2. Parcel-level height limits under the Family Zoning Plan.
-              </div>
-              <div>
-                Column height shows how tall a building could be under the plan,
-                using the optional Local Program limit where listed. Color shows
-                the change from the previous limit. Click a parcel to compare
-                the two limits.
+              <div class="caption-label">Map 2. Building height limits by parcel under the Family Zoning Plan</div>
+              <div class="figure-caption">
+                <strong>Caption</strong>
+                The 3D map shows the permitted height on San Francisco parcels
+                and the increase in feet over each parcel’s previous limit.
               </div>
               <div class="figure-justification">
-                <strong>Justification.</strong>
-                Showing the final limit and the size of the increase separately
-                helps readers distinguish a tall permitted building from a large
-                zoning change. Clicking a parcel reveals its previous and new
-                limits so readers can check how the change was calculated.
+                <strong>Justification</strong>
+                Showing the new limit and the increase separately helps readers
+                identify places where tall buildings were already allowed.
+                Fixed color bands make it possible to compare increases across
+                the city at any zoom level.
               </div>
               <small>
-                Source and scope. San Francisco Family Zoning Plan parcel data.
-                Local Program eligibility conditions apply. Column heights
-                represent permitted limits, and the map does not estimate future
-                construction.
+                <strong>Source</strong>
+                San Francisco Family Zoning Plan parcel data.
+                The map uses Local Program limits where listed, subject to eligibility.
+                Colors mark increases of 1–20, 21–45, 46–100 and over 100 feet.
+                Parcels with unchanged limits are hidden. Flat purple parcels have
+                height codes we could not interpret.
               </small>
-              <a
-                href="assets/fzp_parcel_3d_no_key.html"
-                target="_blank"
-                rel="noopener"
-                >Open full map</a
-              >
+              <a href="assets/fzp_parcel_3d_no_key.html" target="_blank" rel="noopener">Open full map</a>
             </figcaption>
           </figure>
 
           <aside class="key-finding" aria-labelledby="findings-map-2">
-            <strong id="findings-map-2"
-              >Findings · Only 442 parcels get more than 100 feet of extra
-              height</strong
-            >
+            <strong id="findings-map-2">Findings · Nearly four in five parcels keep their previous height limits</strong>
             <p>
-              On nearly four in five parcels, the height limit stays the same.
-              That’s 71,684 of the 92,188 parcels in the plan, even after
-              accounting for the optional Local Program. Another 161 parcels
-              have height codes that could not be resolved.
+              The map hides 71,684 of the plan’s 92,188 parcels because their
+              limits stayed the same. We confirmed increases on 20,343 parcels
+              (22.1%) and could not determine the change on the remaining 161.
+              Here we count each parcel once, regardless of its size. Figure 5
+              measures land area, so a large parcel counts more there.
             </p>
-            <p style="margin-top: 0.8em">
-              Of the 20,343 parcels with a confirmed increase, 12,494 gain
-              between 21 and 45 feet. Increases of more than 100 feet apply to
-              fewer than one in 200 parcels in the plan. Even on those sites,
-              the columns show how high a building could go. Whether anyone
-              builds to that height is another question.
+            <p>
+              Among the parcels with confirmed increases, 12,494 (61.4%) gained
+              21 to 45 feet. Only 442 parcels gained more than 100 feet.
+              Those increases stand out on the map but apply to fewer than
+              0.5% of all parcels in the plan.
             </p>
           </aside>
+
+          <details class="detail-table">
+            <summary>How many parcels fall into each color band?</summary>
+            <div class="table-wrap" role="region" tabindex="0" aria-label="Parcel counts by height increase">
+              <table class="data-table">
+                <caption>San Francisco parcels with a confirmed increase in permitted height</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Increase (feet)</th>
+                    <th scope="col" class="numeric">Parcels</th>
+                    <th scope="col" class="numeric">Share of 20,343 parcels</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">1–20</th><td class="numeric">6,648</td><td class="numeric">32.68%</td></tr>
+                  <tr><th scope="row">21–45</th><td class="numeric">12,494</td><td class="numeric">61.42%</td></tr>
+                  <tr><th scope="row">46–100</th><td class="numeric">759</td><td class="numeric">3.73%</td></tr>
+                  <tr><th scope="row">Over 100</th><td class="numeric">442</td><td class="numeric">2.17%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <h4>What does this mean for families?</h4>
+          <p>
+            The plan covers nearly a third of the land in the Low group, yet
+            this group receives the smallest average height increase under both
+            sets of rules. We cannot tell from zoning alone whether more families
+            will be able to find homes in these areas.
+          </p>
+          <p>
+            A builder could use the same floor space for studios or for larger
+            apartments. To assess affordability, we would need bedroom counts
+            for completed homes and data on rents, sale prices and household incomes.
+          </p>
+          <p class="follow-up">
+            <strong>Follow-up Question</strong>
+            How many new two- and three-bedroom homes will families already living
+            in San Francisco be able to afford?
+          </p>
         </article>
 
         <article class="finding-block">
