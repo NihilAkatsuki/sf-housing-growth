@@ -126,30 +126,8 @@ def normalize_historical_production(tract_production, census_2020):
     # Fixed 2020 Census geography, official land area and reference population.
     reference = census_2020[["GEOID", "land_area_km2", "population"]].rename(columns={"population": "population_2020"})
     tracts = tract_production.merge(reference, on="GEOID", how="left", validate="one_to_one")
-    tracts = area_normalization(tracts, "net_units_added_2005_2025", "land_area_km2", "net_additions_per_km2")
     tracts = population_normalization(tracts, "net_units_added_2005_2025", "population_2020", "net_additions_per_1000_residents")
     return tracts
-
-
-def summarize_normalized_production(master, group_column, dimension):
-    # Use a common set of tracts in each metric's numerator and denominator.
-    summary = master.groupby(group_column, as_index=False).agg(
-        tracts=("GEOID", "size"), net_units=("net_units_added_2005_2025", "sum"))
-    for denominator, label in [("land_area_km2", "area"), ("population_2020", "population")]:
-        valid = master[(master[denominator] > 0) & np.isfinite(master[denominator])]
-        totals = valid.groupby(group_column, as_index=False).agg(
-            valid_tracts=("GEOID", "size"), valid_net_units=("net_units_added_2005_2025", "sum"),
-            denominator=(denominator, "sum"))
-        totals = totals.rename(columns={"valid_tracts": f"{label}_valid_tracts",
-                                        "valid_net_units": f"{label}_valid_net_units", "denominator": denominator})
-        summary = summary.merge(totals, on=group_column, how="left", validate="one_to_one")
-        columns = [f"{label}_valid_tracts", f"{label}_valid_net_units", denominator]
-        summary[columns] = summary[columns].fillna(0)
-    summary = area_normalization(summary, "area_valid_net_units", "land_area_km2", "net_additions_per_km2")
-    summary = population_normalization(summary, "population_valid_net_units", "population_2020", "net_additions_per_1000_residents")
-    summary = summary.rename(columns={group_column: "group"})
-    summary["dimension"] = dimension
-    return summary
 
 
 def net_housing_change(housing_2010, housing_2020):
@@ -171,8 +149,7 @@ def calculate_housing_growth(df):
     # Compare housing stock at the two dates, keeping signed changes.
     df = calculate_original_growth(df)
 
-    # The 2010 land area and population are reference denominators for growth.
-    df = area_normalization(df, "net_housing_change", "land_area_2010_km2", "net_units_per_km2")
+    # Use 2010 population as the denominator for net housing change.
     df = population_normalization(df, "net_housing_change", "population_2010", "net_units_per_1000_initial_residents")
 
     # Housing availability per resident at each date uses that year's population.

@@ -103,7 +103,7 @@ def clean_income_data(income):
 
 def load_census_tracts(path):
     """Read the tract geometry and counts for one Census year."""
-    tracts = gpd.read_file(path)
+    tracts = gpd.read_file(path).to_crs(epsg=ANALYSIS_CRS)
     tracts = tracts.rename(columns={
         "NAME": "tract_name",
         "POP100": "population",
@@ -123,13 +123,13 @@ def load_census_tracts(path):
     if (tracts[counts] < 0).any().any():
         raise ValueError("Negative values in Census stock or area data.")
     tracts["land_area_km2"] = tracts["land_area_m2"] / 1000000
-    return tracts.to_crs(epsg=4326)
+    return tracts
 
 
 def attach_display_geometry(tracts, path):
     # Use the same year's shoreline-clipped cartographic shapes for maps only.
-    shapes = gpd.read_file(path)
-    display_tracts = shapes[["GEOID", "geometry"]].to_crs(epsg=4326)
+    shapes = gpd.read_file(path).to_crs(epsg=ANALYSIS_CRS)
+    display_tracts = shapes[["GEOID", "geometry"]]
     return display_tracts.merge(tracts.drop(columns="geometry"), on="GEOID", how="left", validate="one_to_one")
 
 
@@ -242,7 +242,7 @@ def prepare_polygons(raw, parcel_col, use_col):
         polygons.loc[bad, "geometry"] = polygons.loc[bad, "geometry"].apply(make_valid)
     if not polygons.geometry.is_valid.all():
         raise ValueError("Polygon geometry repair failed")
-    return polygons[["mapblklot", "category", "geometry"]]
+    return polygons[["mapblklot", "category", "geometry"]].to_crs(epsg=ANALYSIS_CRS)
 
 
 def match_housing(housing, land, polygons, year):
@@ -271,8 +271,7 @@ def match_housing(housing, land, polygons, year):
             crs="EPSG:4326",
         )
         pts = pts.to_crs(epsg=ANALYSIS_CRS)
-        projected_polygons = polygons.to_crs(epsg=ANALYSIS_CRS)
-        hits = gpd.sjoin(pts, projected_polygons, how="inner", predicate="within")
+        hits = gpd.sjoin(pts, polygons, how="inner", predicate="within")
         if not hits.empty:
             stats = hits.groupby("housing_row_id")["category"].agg(["size", "nunique"])
             # 2004 has multiple polygons per parcel; accept only if categories agree.
@@ -333,7 +332,7 @@ def load_landuse_inputs(raw, housing_path):
 
 def prepare_family_zoning_plan(fzp):
     """Prepare parcel-level mapped height changes; keep split/complex codes separate."""
-    fzp = fzp.copy().to_crs(4326)
+    fzp = fzp.to_crs(epsg=ANALYSIS_CRS)
 
     # Old codes such as 40-X contain a single mapped height in feet.
     old = fzp["height_district_superseded"].str.extract(r"^(\d+)-[A-Z](?:-\d+)?$")[0]
@@ -379,9 +378,9 @@ def prepare_family_zoning_plan(fzp):
 
 def assign_fzp_tracts(fzp, tracts):
     # Create one inside point per parcel in California Albers before matching.
-    points = fzp[["mapblklot", "geometry"]].to_crs(epsg=ANALYSIS_CRS)
+    points = fzp[["mapblklot", "geometry"]].copy()
     points["geometry"] = points.geometry.representative_point()
-    boundaries = tracts[["GEOID", "geometry"]].to_crs(epsg=ANALYSIS_CRS)
+    boundaries = tracts[["GEOID", "geometry"]]
     joined = gpd.sjoin(points, boundaries, how="left", predicate="within")
     if joined["mapblklot"].duplicated().any():
         raise ValueError("A parcel point matched multiple tracts.")
@@ -399,7 +398,7 @@ def summarize_fzp_tracts(fzp, production_normalized):
         increased_parcels=("increased", "sum"),
         mean_height_change_ft=("height_change_ft", "mean"))
 
-    # Reuse the official area and normalized production from Step 5.
+    # Use official tract land area and historical production density for the FZP groups.
     columns = [
         "GEOID", "tract_name", "net_units_added_2005_2025", "geometry",
         "land_area_km2", "net_additions_per_km2",
@@ -418,14 +417,13 @@ def summarize_fzp_tracts(fzp, production_normalized):
 
 
 def intersect_fzp_parcels(fzp, tracts):
-    """Intersect parcels and 2020 tracts in California Albers and measure area."""
+    """Measure intersections of parcels and tracts prepared in California Albers."""
     parcels = fzp.copy()
     valid = parcels["height_change_ft"].notna()
     parcels["base_change_ft"] = (parcels["base_height_after_ft"] - parcels["height_before_ft"]).where(valid)
     parcels["local_change_ft"] = parcels["height_change_ft"]
     parcels = parcels[["mapblklot", "base_change_ft", "local_change_ft", "geometry"]]
-    parcels = parcels.to_crs(epsg=ANALYSIS_CRS)
-    boundaries = tracts[["GEOID", "geometry"]].to_crs(epsg=ANALYSIS_CRS)
+    boundaries = tracts[["GEOID", "geometry"]]
     parts = gpd.overlay(parcels, boundaries, how="intersection", keep_geom_type=True)
     # The projected area is in square meters.
     parts["area_km2"] = parts.geometry.area / 1000000

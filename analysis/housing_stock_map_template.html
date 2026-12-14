@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <style>
+    html, body {{ height: 100%; margin: 0; overflow: hidden; }}
+    body {{ background: #e7ebec; }}
+    #housing-map {{ position: absolute; inset: 0; }}
+    #housing-map .widget-subarea,
+    #housing-map .widget-tab,
+    #housing-map .widget-tab-contents,
+    #housing-map .widget-gridbox {{ height: 100%; width: 100%; box-sizing: border-box; }}
+    #housing-map .widget-tab {{ margin: 0; }}
+    #housing-map .widget-tab-contents {{ padding: 0; border: 0; overflow: hidden; }}
+    #housing-map .widget-gridbox {{ grid-template-rows: minmax(0, 1fr) !important; }}
+    /* Clear Lonboard's notebook offset in the standalone page. */
+    #housing-map .widget-gridbox > :first-child > div {{ margin: 0 !important; }}
+    #housing-map .lonboard {{ height: 100% !important; }}
+
+    #housing-map .widget-tab-bar {{
+      position: absolute; top: 10px; left: 10px; z-index: 3;
+    }}
+    #housing-map .lm-TabBar-content {{
+      gap: 2px; padding: 2px; background: #fff;
+      border: 1px solid #d1cdc9; border-radius: 7px; box-shadow: 0 1px 5px #0002;
+    }}
+    #housing-map .lm-TabBar-tab {{
+      flex: 0 0 auto; min-width: 0; height: auto; margin: 0; padding: 6px 12px;
+      border: 0; border-radius: 4px; background: #fff; color: #30343c;
+      font: 600 13px/1.25 Arial, sans-serif;
+    }}
+    #housing-map .lm-TabBar-tab[aria-selected="true"] {{ background: #323a49; color: #fff; }}
+    #housing-map .lm-TabBar-tab:focus-visible {{ outline: 2px solid #386baa; outline-offset: -2px; }}
+    #housing-map .widget-gridbox > .widget-html {{ margin-top: 59px !important; pointer-events: none; }}
+  </style>
+</head>
+<body>
+  <main id="housing-map" aria-label="{title}">
+    {snippet}
+  </main>
+</body>
+</html>
