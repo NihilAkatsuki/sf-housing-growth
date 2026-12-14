@@ -445,12 +445,11 @@
         </aside>
 
         <div class="subsection-heading" id="cleaning">
-          <p class="eyebrow">Cleaning procedures &amp; Dark Data</p>
-          <h3>Dataset-by-dataset cleaning rules and DD-Type assessments.</h3>
+          <p class="eyebrow">Cleaning procedures</p>
+          <h3>Dataset-by-dataset cleaning and preparation rules.</h3>
           <p>
-            Each dataset below documents what was filtered or standardized, how
-            many records were affected, and which Dark Data types (DD-Types)
-            apply.
+            Each dataset below documents what was filtered, standardized, or
+            projected and how many records were retained.
           </p>
         </div>
 
@@ -462,373 +461,316 @@
           </summary>
           <div class="detail-body">
             <p>
-              In the Housing Production dataset, we converted the first
-              completion date to datetime format and kept records from 2005–2025
-              to align with our research question. We removed records with
-              missing net changes because their contribution to housing growth
-              is unknown, and zero net changes because they represent no
-              additions or losses. We retained negative changes to account for
-              housing removals when calculating net growth. Finally, we renamed
-              six columns for readability and consistency (e.g.,
-              <code>"bpa"</code> to <code>"BPA"</code> and
-              <code>"blocklot"</code> to <code>"BlockLot"</code>) and saved the
-              cleaned dataset as <code>housing_production_filtered.csv</code>,
-              containing 5,981 records and 57,982 total net units completed.
+              We converted the first completion date to datetime format and
+              filtered records to 2005–2025 to match our research period. We
+              removed records with missing or zero Net Units Completed values
+              because they do not provide usable information about net housing
+              changes, while retaining negative values to account for housing
+              losses. We also standardized six column names for consistency. The
+              cleaned dataset contains 5,981 records and 57,982 net housing
+              units.
             </p>
-            <div class="dark-data-block">
-              <h4>Dark Data Assessment (DD-Types 1, 2, 3)</h4>
-              <p>
-                This dataset is subject to
-                <strong>DD-Type 1: Data We Know Are Missing</strong>, because
-                some records have missing net housing changes and cannot be
-                included in our calculations. These missing values may affect
-                our estimates if the excluded records represent particular types
-                of developments or neighborhoods. It also relates to
-                <strong>DD-Type 2: Data We Don't Know Are Missing</strong>,
-                since there may be housing developments or unit changes that
-                were never recorded in the source dataset. If reporting is
-                incomplete or inconsistent across years, our analysis may
-                underestimate housing production or misrepresent differences
-                between neighborhoods. Finally,
-                <strong>DD-Type 3: Choosing Just Some Cases</strong> applies
-                because we intentionally excluded records with missing or zero
-                net changes and restricted the dataset to 2005–2025. Removing
-                zero-change records is appropriate for measuring net additions,
-                but it means our analysis does not capture all housing-related
-                activity, such as redevelopment that results in no net change in
-                units.
-              </p>
-            </div>
           </div>
         </details>
 
-        <!-- 2. San Francisco Land Use Data -->
+        <!-- 2. San Francisco Land Use -->
         <details class="cleaning-item" open>
           <summary>
-            <span>San Francisco Land Use Data</span
+            <span>San Francisco Land Use</span
             ><span class="detail-label"
               >153,754 records retained (11 removed)</span
             >
           </summary>
           <div class="detail-body">
             <p>
-              We preserved <code>"mapblklot"</code> as text to retain leading
-              zeros and converted <code>residential_units</code> into numeric
-              values. We also reviewed missing parcel identifiers and resolved
-              duplicate parcel records using previously audited residential-unit
-              values. These steps reduced the dataset from 153,765 to 153,754
-              records, removing 11 conflicting or duplicate entries. For
-              geographic matching, we retained parcel identifiers, centroid
-              coordinates, residential-unit counts, and geography types. We used
-              Land Use centroids to locate housing permits rather than treating
-              current residential-unit counts as a 2005 housing-stock baseline
-              as originally planned.
+              We preserved <code>mapblklot</code> as text to retain leading
+              zeros and converted <code>residential_units</code> to numeric
+              values. We reviewed missing parcel identifiers and resolved
+              duplicate or conflicting records using previously audited
+              residential-unit values, reducing the dataset from 153,765 to
+              153,754 records. We retained parcel identifiers, centroid
+              coordinates, residential-unit counts, and geography types for
+              geographic matching. We used parcel centroids to locate housing
+              permits rather than treating the available residential-unit counts
+              as a 2005 housing-stock baseline.
             </p>
-            <div class="dark-data-block">
-              <h4>Dark Data Assessment (DD-Types 1, 2, 3)</h4>
-              <p>
-                This dataset relates to
-                <strong>DD-Type 1: Data We Know Are Missing</strong>, because
-                the exact 2005 and 2025 Land Use datasets were unavailable to
-                us. Using 2004 and 2023 introduces a slight mismatch between our
-                intended research period and the available data, meaning changes
-                occurring between 2004 and 2005 or between 2023 and 2025 may not
-                be captured. It also relates to
-                <strong>DD-Type 2: Data We Don't Know Are Missing</strong>,
-                since parcel information or residential-unit counts may be
-                incomplete or inaccurate without being explicitly flagged. These
-                issues could affect how accurately we identify housing locations
-                or compare land-use patterns across years. Additionally,
-                <strong>DD-Type 3: Choosing Just Some Cases</strong> applies
-                because we removed duplicate or conflicting parcel records.
-                Although this was necessary to avoid double-counting, resolving
-                conflicting records may affect results if the available
-                information does not fully represent the original parcel
-                conditions.
-              </p>
-            </div>
           </div>
         </details>
 
-        <!-- 3. DBI Locations -->
+        <!-- 3. DBI Permit Locations -->
         <details class="cleaning-item" open>
           <summary>
-            <span>DBI Locations</span
+            <span>DBI Permit Locations</span
             ><span class="detail-label"
-              >5,955 lookup records · 2,005 housing records recovered</span
+              >5,955 lookup records · 2,005 recovered</span
             >
           </summary>
           <div class="detail-body">
             <p>
-              Of 7,421 raw DBI records, we retain 5,955 (80.2%) with
-              <code>primary_address_flag = "Y"</code> and usable
-              longitude-latitude coordinates. The remaining 1,466 records
-              (19.8%) are excluded from the DBI lookup, not from Housing
-              Production. This ensures that only primary addresses with
-              available coordinates are used for geographic matching. We remove
-              identical permit-coordinate records and reject permits with
-              multiple distinct locations to prevent ambiguous matches and
-              duplicate housing counts. Neither check removes additional
-              candidates in this dataset. Using <code>BPA</code> to match DBI
-              with Housing Production, we recover 2,005 previously unmatched
-              records, leaving only 22 records (826 net housing units) without
-              coordinates.
+              Of 7,421 raw DBI records, we retained 5,955 (80.2%) with
+              <code>primary_address_flag = "Y"</code> and usable coordinates.
+              The remaining 1,466 records were excluded from the DBI lookup, not
+              from Housing Production. We checked for duplicate
+              permit-coordinate pairs and permits with multiple distinct
+              locations to avoid ambiguous matches; neither check removed
+              additional records. Matching Housing Production's
+              <code>BPA</code> with DBI's <code>permit_number</code> recovered
+              2,005 previously unmatched records, leaving 22 Housing Production
+              records (826 net units) without coordinates.
             </p>
-            <div class="dark-data-block">
-              <h4>Dark Data Assessment (DD-Types 1, 2, 3)</h4>
-              <p>
-                This dataset primarily relates to
-                <strong>DD-Type 1: Data We Know Are Missing</strong>, because
-                1,466 DBI records were excluded from the geographic lookup due
-                to missing primary-address flags or unusable coordinates.
-                Although these records were not removed from the Housing
-                Production dataset itself, they could not contribute to
-                geographic matching through DBI. This also relates to
-                <strong>DD-Type 3: Choosing Just Some Cases</strong>, since we
-                intentionally restricted the lookup to records with primary
-                addresses and unique geographic locations. This approach reduces
-                the risk of incorrectly assigning permits to Census tracts, but
-                may leave some developments geographically unrepresented.
-                <strong>DD-Type 2</strong> may also apply because coordinates or
-                permit identifiers could be inaccurate even when they are
-                present, potentially resulting in incorrect geographic matches
-                that are not immediately detectable.
-              </p>
-            </div>
           </div>
         </details>
 
-        <!-- 4. Median Household Income -->
+        <!-- 4. ACS Median Household Income -->
         <details class="cleaning-item" open>
           <summary>
-            <span>Median Household Income — B19013 (ACS 2020–2024)</span
+            <span>ACS Median Household Income (B19013, 2020–2024)</span
             ><span class="detail-label"
               >234 valid tracts · 10 unclassified</span
             >
           </summary>
           <div class="detail-body">
             <p>
-              We skip the descriptive second CSV row and filter
-              <code>GEO_ID</code> values beginning with
-              <code>"1400000US06075"</code> to retain only San Francisco Census
-              Tracts. We extract the last 11 characters as
-              <code>GEOID</code> and remove duplicate tract identifiers to
-              prevent repeated matches. We clean <code>B19013_001E</code> by
-              removing commas and plus signs before converting values to numeric
-              format. Invalid estimates become missing, while
-              <code>"250000+"</code> is retained as a lower bound for
-              classification rather than treated as an exact income. Of 244
-              Census Tracts, 234 have valid income estimates. The other 10
-              remain unclassified, preserving their 1,571 net housing additions
-              rather than excluding them from the overall housing analysis.
+              We filtered the dataset to San Francisco Census tracts using
+              <code>GEO_ID</code>, extracted the 11-digit <code>GEOID</code>,
+              and removed duplicate tract identifiers. We cleaned
+              <code>B19013_001E</code> by removing commas and plus signs before
+              converting estimates to numeric values. Invalid estimates were
+              treated as missing, while $250,000+ was retained as a lower bound
+              rather than an exact value. Of 244 tracts, 234 had valid income
+              estimates. The remaining 10 were left unclassified, preserving
+              their 1,571 net housing additions in the overall analysis.
             </p>
-            <div class="dark-data-block">
-              <h4>Dark Data Assessment (DD-Types 1, 5)</h4>
-              <p>
-                This dataset relates to
-                <strong>DD-Type 1: Data We Know Are Missing</strong>, because 10
-                tracts lacked valid income estimates and could not be included
-                in our income classifications. These tracts represent 1,571 net
-                housing additions, so excluding them from socioeconomic
-                comparisons means our findings do not fully represent all
-                housing growth across San Francisco.
-                <strong>DD-Type 5: Missing What Matters</strong> also applies
-                because the dataset provides income estimates for 2020–2024,
-                whereas our housing production analysis covers 2005–2025. We
-                therefore cannot determine whether the income characteristics of
-                neighborhoods were similar throughout the entire study period.
-                Using recent income classifications to describe two decades of
-                housing production may overlook changes in neighborhood
-                socioeconomic conditions over time. Additionally, treating
-                values of $250,000 or more as a lower bound limits our ability
-                to distinguish between the highest-income neighborhoods.
-              </p>
-            </div>
           </div>
         </details>
 
-        <!-- 5. Tenure -->
+        <!-- 5. ACS Tenure -->
         <details class="cleaning-item" open>
           <summary>
-            <span>Tenure — B25003 (ACS 2020–2024)</span
+            <span>ACS Tenure (B25003, 2020–2024)</span
             ><span class="detail-label"
               >240 valid tracts · 234 merged sample</span
             >
           </summary>
           <div class="detail-body">
             <p>
-              We skip the descriptive second CSV row, filter San Francisco
-              Census Tracts using <code>GEO_ID</code>, extract the 11-digit
-              <code>GEOID</code>, and remove duplicate tract identifiers. We use
-              <code>B25003_001E</code> for total occupied housing units and
-              <code>B25003_003E</code> for renter-occupied units (Renter Share =
-              Renter-Occupied Units / Total Occupied Units). We exclude tracts
-              with zero occupied units to avoid division by zero and require
-              renter counts to fall between zero and the total occupied units.
-              Four tracts are excluded from the renter-share calculation,
-              leaving 240 valid tracts. After merging B25003 with B19013, 234
-              tracts have both valid measures and are classified into three
-              equal-sized income and renter-share groups using
-              <code>pd.qcut()</code>. Temporal limitation: ACS classifications
-              reflect 2020–2024 neighborhood conditions, while housing
-              production covers 2005–2025. We therefore use these
-              classifications for descriptive comparisons, without assuming
-              neighborhood characteristics remained constant over time.
+              We applied the same geographic filtering and identifier cleaning
+              used for the income dataset. We calculated renter share by
+              dividing renter-occupied units (<code>B25003_003E</code>) by total
+              occupied units (<code>B25003_001E</code>). We excluded tracts with
+              zero occupied units or invalid renter counts outside the range of
+              zero to total occupied units. This left 240 valid tracts, of which
+              234 also had valid income estimates. We used
+              <code>pd.qcut()</code> to divide these 234 tracts into equal-sized
+              Low, Middle, and High groups for income and renter share.
             </p>
-            <div class="dark-data-block">
-              <h4>Dark Data Assessment (DD-Types 1, 3, 5)</h4>
-              <p>
-                This dataset relates to
-                <strong>DD-Type 1: Data We Know Are Missing</strong>, because
-                four tracts were excluded from renter-share calculations due to
-                invalid or unavailable values. As a result, their housing
-                additions are not represented in our renter-share comparisons.
-                <strong>DD-Type 3: Choosing Just Some Cases</strong> also
-                applies because we only classified tracts with valid
-                socioeconomic data. This creates a limitation because the
-                resulting groups represent 234 of the 244 Census tracts rather
-                than the entire city. Finally,
-                <strong>DD-Type 5: Missing What Matters</strong> applies because
-                renter share is measured using 2020–2024 conditions, not
-                historical renter shares throughout 2005–2025. Neighborhoods may
-                have experienced changes in their renter and owner populations
-                during this period, meaning current renter-share classifications
-                may not accurately reflect the conditions when housing was
-                developed.
-              </p>
-            </div>
           </div>
         </details>
 
-        <!-- Cross-dataset DD-Type 5 Synthesis -->
-        <aside class="callout callout-highlight">
-          <h3 class="callout-title">
-            Cross-Dataset Dark Data Synthesis: Why DD-Type 5 Matters Most
-          </h3>
-          <p>
-            Across our datasets,
-            <strong>DD-Type 5 is particularly important</strong> because our
-            available data primarily measures housing production, neighborhood
-            demographics, and zoning regulations rather than housing
-            affordability or suitability for families. We can identify where
-            housing was added and how zoning opportunities have changed, but we
-            cannot directly determine whether the resulting housing is
-            affordable to families or meets their needs. Additionally, missing
-            geographic information, incomplete socioeconomic data, and
-            differences in the years covered by our datasets may affect the
-            accuracy and representativeness of our comparisons. These
-            limitations mean our findings should be interpreted as descriptive
-            evidence of historical housing patterns and changes in zoning
-            opportunities, rather than definitive evidence of improved housing
-            access or affordability.
-          </p>
-        </aside>
-
-        <!-- 6. Housing Production and Land-Use Change (RQ4) -->
+        <!-- 6. 2004 San Francisco Land Use -->
         <details class="cleaning-item" open>
           <summary>
-            <span>Housing Production and Land-Use Change (RQ4)</span
+            <span>2004 San Francisco Land Use</span
             ><span class="detail-label"
-              >2004 (149,549 parcels) &amp; 2023 (154,475 parcels)</span
+              >149,549 unique parcels · 13 codes standardized</span
             >
           </summary>
           <div class="detail-body">
             <p>
-              For this subaspect, we combined two historical land-use
-              snapshots—San Francisco's 2004 Land Use dataset and the 2023 Map
-              of San Francisco Land Use dataset—with the Housing Production
-              records from 2005–2025. Rather than comparing housing production
-              across two separate periods, we classified the same set of housing
-              production records using both land-use snapshots to examine how
-              housing production is distributed across different property and
-              land-use types.
+              The original Shapefile contained 158,170 records with parcel
+              identifiers (<code>MAPBLKLOT</code>) and land-use classifications
+              (<code>LANDUSE</code>). We used parcel identifiers for matching
+              and checked duplicate records for conflicting classifications.
+              After removing duplicates, the dataset contained 149,549 unique
+              parcels. We standardized its 13 original land-use codes into
+              broader categories to support comparison with the 2023 dataset.
             </p>
-            <ol>
-              <li>
-                <strong>2004 San Francisco Land Use:</strong> The original 2004
-                land-use dataset was provided in Shapefile format, consisting of
-                four files: <code>planning_landuse.shp</code>,
-                <code>planning_landuse.dbf</code>,
-                <code>planning_landuse.shx</code>, and
-                <code>planning_landuse.prj</code>. These files represent
-                components of a single geographic dataset. The original dataset
-                contained 158,170 records, including parcel identifiers
-                (<code>MAPBLKLOT</code>) and land-use classifications
-                (<code>LANDUSE</code>). We used <code>MAPBLKLOT</code> as the
-                parcel-level matching key and checked duplicate parcel records
-                for conflicting classifications. After removing duplicate
-                records, the dataset contained 149,549 unique parcels.
-              </li>
-              <li>
-                <strong>2023 San Francisco Land Use:</strong> The 2023 dataset
-                was downloaded from DataSF's Map of San Francisco Land Use 2023.
-                It originally contained 154,476 records. We preserved parcel
-                identifiers as text for consistent matching and removed the one
-                record with a missing <code>MAPBLKLOT</code>, resulting in
-                154,475 unique parcels. Another 8,455 parcels had missing
-                <code>LANDUSE</code> classifications. We retained these as
-                <code>Unknown</code> rather than assigning unsupported
-                classifications.
-              </li>
-              <li>
-                <strong>Housing Production:</strong> We reused the cleaned
-                Housing Production data from Part A, covering 2005–2025, with
-                5,981 records and 57,982 total net units completed. For RQ4, we
-                used <code>housing_production_located_recovered.csv</code>,
-                generated in Part A after recovering geographic locations for
-                housing records. This file preserves the original parcel matches
-                and adds coordinates recovered through multi-parcel Land Use
-                centroids and DBI primary addresses with unique locations. We
-                used Net Units Completed as the measure of housing production
-                and retained both positive and negative values to account for
-                net additions and losses.
-              </li>
-              <li>
-                <strong>Land-Use Standardization:</strong> We standardized the
-                detailed classifications from both snapshots into common broad
-                categories: <em>Residential</em>, <em>Mixed Residential</em>,
-                <em>Nonresidential</em>, <em>Mixed Nonresidential</em>,
-                <em>Vacant</em>, <em>Open Space</em>, and <em>Right-of-Way</em>.
-                Missing 2023 classifications were retained as
-                <code>Unknown</code>. These standardized categories were then
-                used to compare parcel composition, land-use transitions, and
-                housing production across the two snapshots.
-              </li>
-            </ol>
-            <!-- TODO: Add RQ4-specific Dark Data discussion if needed. -->
           </div>
         </details>
 
-        <!-- Pending: Additional Spatial & Policy Datasets ("Need to add") -->
-        <div class="pending-panel" data-placeholder="supplemental-datasets">
-          <p class="pending-label">
-            To be added · Additional spatial &amp; Family Zoning inputs
-          </p>
-          <h3>
-            Supplemental Tract Geometries, Land-Use Files, and Family Zoning
-            Plan Data
-          </h3>
-          <p class="placeholder-caption">
-            Cleaning summaries and DD-Type documentation for the following
-            repository files will be added here:
-          </p>
-          <div class="file-chip-list" aria-label="Files to be documented">
-            <code>cartographic_tracts_2010.geojson</code>
-            <code>cartographic_tracts_2020.geojson</code>
-            <code>census_2010_tracts.geojson</code>
-            <code>census_2020_tracts.geojson</code>
-            <code>tract_relationship_2010_2020.txt</code>
-            <code>family_zoning_plan.geojson</code>
-            <code>planning_landuse.shp/.dbf/.shx/.prj</code>
-            <code>land_use_2023.csv</code>
+        <!-- 7. 2023 San Francisco Land Use -->
+        <details class="cleaning-item" open>
+          <summary>
+            <span>2023 San Francisco Land Use</span
+            ><span class="detail-label"
+              >154,475 unique parcels · 8,455 Unknown</span
+            >
+          </summary>
+          <div class="detail-body">
+            <p>
+              The original dataset contained 154,476 records. We preserved
+              parcel identifiers as text and removed the one record with a
+              missing <code>MAPBLKLOT</code>, leaving 154,475 parcels. We
+              retained the 8,455 parcels with missing
+              <code>LANDUSE</code> classifications as
+              <code>Unknown</code> rather than assigning unsupported categories.
+              For the comparison with 2004, we standardized the classifications
+              into the same broader categories used for the historical dataset.
+            </p>
           </div>
-          <div
-            class="blank-slot"
-            aria-label="Cleaning descriptions for supplemental spatial and zoning datasets have not yet been added"
-          >
-            <p></p>
+        </details>
+
+        <!-- 8. Decennial Census (2010 and 2020) -->
+        <details class="cleaning-item" open>
+          <summary>
+            <span>Decennial Census (2010 and 2020)</span
+            ><span class="detail-label"
+              >197 (2010) &amp; 244 (2020) tracts · 99% overlap</span
+            >
+          </summary>
+          <div class="detail-body">
+            <p>
+              We retained <code>GEOID</code> as a string for geographic matching
+              and converted population (<code>POP100</code>), housing stock
+              (<code>HU100</code>), and land area (<code>AREALAND</code>) to
+              numeric values. We checked for duplicate identifiers, missing
+              values, and negative counts; all 197 tracts in 2010 and 244 tracts
+              in 2020 passed these checks. We projected tract geometries into
+              <code>EPSG:3310</code> and converted land area to square
+              kilometers for density calculations. Tracts with zero land area or
+              population were retained, but their corresponding normalized
+              measurements were left undefined to avoid division by zero.
+            </p>
+            <p style="margin-top: 0.8em">
+              Because Census tract boundaries changed between 2010 and 2020, we
+              used the Census Tract Relationship File to identify geographically
+              comparable areas. Of 309 San Francisco tract relationships, we
+              applied a two-sided 99% land-overlap requirement, retaining 211
+              successor tracts across 168 historical areas. A stricter 100%
+              overlap threshold retained 155 successor tracts across 120
+              historical areas. The 99% threshold improved housing-stock
+              coverage while maintaining geographic comparability.
+            </p>
           </div>
+        </details>
+
+        <!-- 9. Cartographic Census Tracts -->
+        <details class="cleaning-item" open>
+          <summary>
+            <span>Cartographic Census Tracts</span
+            ><span class="detail-label"
+              >196 (2010) &amp; 242 (2020) polygons · EPSG:3310</span
+            >
+          </summary>
+          <div class="detail-body">
+            <p>
+              We projected the 2010 and 2020 shoreline-clipped cartographic
+              tract geometries into <code>EPSG:3310</code> and joined housing
+              and population counts using <code>GEOID</code>. These files
+              contain 196 polygons in 2010 and 242 in 2020, omitting one and two
+              water-only tracts, respectively. Because these tracts contain no
+              recorded population, housing units, or land area, their omission
+              does not affect our numerical results. We use these simplified
+              boundaries only for visualization, retaining the original Census
+              boundaries for spatial analysis and official land-area
+              measurements.
+            </p>
+          </div>
+        </details>
+
+        <!-- Unified Dark Data Considerations -->
+        <div class="subsection-heading" id="dark-data">
+          <p class="eyebrow">Dark Data Considerations</p>
+          <h3>Cross-dataset limitations grouped by DD-Type.</h3>
+          <p>
+            Several types of dark data described by David Hand's
+            <em>Dark Data</em> apply across our datasets. Rather than treating
+            each dataset's limitations separately, we group them by DD-Type
+            below.
+          </p>
         </div>
+
+        <aside
+          class="callout callout-highlight"
+          aria-labelledby="dark-data-summary-title"
+        >
+          <h4 class="callout-title" id="dark-data-summary-title">
+            Dark Data Assessment (DD-Types 1, 2, 3, 5, 7, 8, 9, 10)
+          </h4>
+          <ul
+            style="
+              margin: 0.75em 0 1em;
+              padding-left: 1.25rem;
+              line-height: 1.7;
+            "
+          >
+            <li style="margin-bottom: 0.65em">
+              <strong>DD-Type 1: Data We Know Are Missing.</strong> This applies
+              to Housing Production records with missing net changes, the 1,466
+              DBI records excluded from geographic lookup, the 10 tracts without
+              valid income estimates, and the four tracts excluded from
+              renter-share calculations. It also applies to missing parcel
+              identifiers, land-use classifications, and unavailable exact-year
+              land-use snapshots. These gaps may leave certain developments,
+              parcels, or neighborhoods underrepresented.
+            </li>
+            <li style="margin-bottom: 0.65em">
+              <strong>DD-Type 2: Data We Don't Know Are Missing.</strong> This
+              applies to Housing Production, land-use, DBI, and Census data
+              because records may be incomplete or inaccurate without being
+              explicitly flagged. For example, unrecorded housing changes,
+              incorrect parcel classifications, inaccurate coordinates, and
+              undercounted residents could affect geographic assignments and
+              estimates of housing growth.
+            </li>
+            <li style="margin-bottom: 0.65em">
+              <strong>DD-Type 3: Choosing Just Some Cases.</strong> This applies
+              to several intentional filters, including excluding records with
+              missing or zero net changes, restricting DBI matches to usable
+              primary addresses, and limiting socioeconomic comparisons to
+              tracts with valid estimates. It also applies to the land-use
+              transition sample of 5,326 housing production records, the Census
+              tract overlap requirements, and the omission of water-only
+              cartographic tracts. These choices improve consistency but may
+              underrepresent certain developments or geographic areas.
+            </li>
+            <li style="margin-bottom: 0.65em">
+              <strong>DD-Type 5: Missing What Matters.</strong> This is
+              particularly relevant to the ACS and land-use datasets. Recent
+              income and renter-share estimates do not capture how neighborhood
+              characteristics changed throughout 2005–2025. Similarly, broad
+              land-use classifications and single primary-use codes may obscure
+              mixed-use development and finer parcel-level differences.
+            </li>
+            <li style="margin-bottom: 0.65em">
+              <strong>DD-Type 7: Changes with Time.</strong> This applies to the
+              Census datasets because tract boundaries changed between 2010 and
+              2020. It also affects our use of 2020 population to normalize
+              housing production across 2005–2025, since population changed
+              during the study period. The different years available for
+              land-use data create an additional temporal mismatch.
+            </li>
+            <li style="margin-bottom: 0.65em">
+              <strong>DD-Type 8: Definitions of Data.</strong> This applies to
+              the Census and Housing Production datasets because they measure
+              different things. Census housing stock includes occupied and
+              vacant units, while Housing Production records documented net
+              additions and losses. These measures should not be treated as
+              interchangeable.
+            </li>
+            <li style="margin-bottom: 0.65em">
+              <strong>DD-Type 9: Summaries of Data.</strong> This applies to
+              Census tract-level and aggregated housing and land-use statistics.
+              Aggregation can conceal differences between households and
+              parcels, including affordability, overcrowding, housing quality,
+              and variation within individual tracts.
+            </li>
+            <li>
+              <strong>DD-Type 10: Measurement Error and Uncertainty.</strong>
+              This applies to geographic and historical comparisons. Simplified
+              cartographic boundaries reduce geographic detail, while the 99%
+              tract-overlap requirement does not guarantee that 99% of housing
+              units or population overlap. Spatial fallback matching may also
+              introduce errors when parcel identifiers do not align.
+            </li>
+          </ul>
+          <p>
+            Overall, these limitations mean that our findings describe recorded
+            housing production and broad geographic patterns, rather than
+            capturing every housing change or fully representing household-level
+            housing conditions.
+          </p>
+        </aside>
 
         <details class="source-details" id="source-register">
           <summary>Original dataset references &amp; source links</summary>
