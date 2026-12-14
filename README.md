@@ -1,4 +1,4 @@
-# Housing Growth, Neighborhood Inequality, and Zoning Capacity in San Francisco - Midterm
+# Housing Growth, Neighborhood Inequality, and Zoning Capacity in San Francisco
 
 **Team Members:** Tanushri Pinjala, Luoqi Wang, Colton Gao
 
