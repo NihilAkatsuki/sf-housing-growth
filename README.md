@@ -80,15 +80,11 @@ The processed datasets are available in `data/processed/`, and the generated fig
 
 ### Generated visualizations
 
-- `annual_normalized_net_units_by_income.png`
-- `annual_normalized_net_units_by_renter_share.png`
-- `area_normalized_housing_change.png`
-- `historical_net_additions_map.png`
+- `fzp_coverage_by_history.png`
+- `fzp_height_gain_by_history.png`
+- `fzp_parcel_3d_map.html`
 - `historical_normalized_net_additions_map.png`
-- `housing_additions_by_acs_groups.png`
-- `housing_density_2010_2020.png`
-- `net_housing_additions_distribution.png`
-- `normalized_housing_additions_by_acs_groups.png`
-- `population_normalized_housing_2010_2020.png`
+- `landuse_composition.png`
+- `net_housing_additions_by_acs_groups.png`
 - `population_normalized_housing_change.png`
-- `top_10_net_housing_additions_tracts.png`
+- `san_francisco_housing_2010_2020_lonboard.html`
