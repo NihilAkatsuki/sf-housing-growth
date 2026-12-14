@@ -38,7 +38,7 @@ pip install -r requirements.txt
 ### 3. Download the raw datasets
 Download the raw datasets using the link below. These datasets are in `data/raw/`.
 
-[Download Raw Data (ZIP)](https://pub-7accb6becb5d446e8d98976537649e3e.r2.dev/raw_data.zip)
+[Download Raw Data (ZIP)](https://pub-7accb6becb5d446e8d98976537649e3e.r2.dev/group_24_data.zip)
 
 ## Running the Analysis
 
