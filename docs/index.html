@@ -14,6 +14,54 @@
       Francisco | Group 24
     </title>
     <link rel="stylesheet" href="style.css" />
+    <style>
+      /* References section styling aligned with Lavender Slate theme */
+      .references-card {
+        padding: 26px 30px;
+        border: 1px solid var(--rule);
+        border-radius: 14px;
+        background: var(--surface);
+      }
+      .reference-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        color: #3f3b4b;
+        font-size: 0.9375rem;
+        line-height: 1.75;
+      }
+      .reference-list li {
+        margin: 0;
+        padding-left: 2em;
+        text-indent: -2em;
+      }
+      .reference-list li + li {
+        margin-top: 1em;
+        padding-top: 1em;
+        border-top: 1px solid #eeebf5;
+      }
+      .reference-list a {
+        overflow-wrap: anywhere;
+      }
+      @media (max-width: 520px) {
+        .references-card {
+          padding: 20px;
+        }
+        .reference-list li {
+          padding-left: 0;
+          text-indent: 0;
+        }
+      }
+      @media print {
+        .references-card {
+          padding: 0;
+          border: 0;
+        }
+        .reference-list {
+          font-size: 10pt;
+        }
+      }
+    </style>
   </head>
 
   <body>
@@ -47,6 +95,7 @@
             <li><a href="#limitations">Limitations</a></li>
             <li><a href="#reproducibility">Reproducibility</a></li>
             <li><a href="#ai-disclosure">AI Disclosure</a></li>
+            <li><a href="#references">References</a></li>
           </ul>
         </nav>
         <a
@@ -88,18 +137,19 @@
               <span>Our team</span>Tanushri Pinjala · Luoqi Wang · Colton Gao
             </p>
           </div>
-          
-        <aside class="hero-map">
-          <div class="hero-map-top">
-            <span>Housing across the city</span>
-            <span class="map-period">2005–2025</span>
-          </div>
-          <p>Net housing additions per 1,000 residents, mapped by Census tract.</p>
-          <a class="button button-secondary" href="#historical-production-map">
-            View the housing production map
-          </a>
-        </aside>
-          
+
+          <aside class="hero-map">
+            <div class="hero-map-top">
+              <span>Housing across the city</span>
+              <span class="map-period">2005–2025</span>
+            </div>
+            <p>
+              Net housing additions per 1,000 residents, mapped by Census tract.
+            </p>
+            <a class="button button-secondary" href="#historical-production-map">
+              View the housing production map
+            </a>
+          </aside>
         </div>
         <div class="study-summary" aria-label="Historical analysis at a glance">
           <dl class="stats-row">
@@ -830,7 +880,7 @@
                     <th scope="row">Housing Production</th>
                     <td>
                       <a
-                        href="https://data.sf.gov/Housing-and-Buildings/Housing-Production-2005-present/xdht-4php"
+                        href="https://data.sfgov.org/Housing-and-Buildings/Housing-Production-2005-present/xdht-4php"
                         target="_blank"
                         rel="noopener noreferrer"
                         >DataSF</a
@@ -845,7 +895,7 @@
                     </th>
                     <td>
                       <a
-                        href="https://data.sf.gov/Geographic-Locations-and-Boundaries/San-Francisco-Land-Use/c5ge-t6pj"
+                        href="https://data.sfgov.org/Geographic-Locations-and-Boundaries/San-Francisco-Land-Use/c5ge-t6pj"
                         target="_blank"
                         rel="noopener noreferrer"
                         >DataSF</a
@@ -857,7 +907,7 @@
                     <th scope="row">DBI Locations</th>
                     <td>
                       <a
-                        href="https://data.sf.gov/Housing-and-Buildings/Building-Permits/i98e-djp9"
+                        href="https://data.sfgov.org/Housing-and-Buildings/Building-Permits/i98e-djp9"
                         target="_blank"
                         rel="noopener noreferrer"
                         >DataSF</a
@@ -869,7 +919,7 @@
                     <th scope="row">2020 Census Tract Boundaries</th>
                     <td>
                       <a
-                        href="https://data.sf.gov/Geographic-Locations-and-Boundaries/Census-2020-Tracts-for-San-Francisco/tmph-tgz9"
+                        href="https://data.sfgov.org/Geographic-Locations-and-Boundaries/Census-2020-Tracts-for-San-Francisco/tmph-tgz9"
                         target="_blank"
                         rel="noopener noreferrer"
                         >DataSF</a
@@ -912,7 +962,7 @@
                       >
                       ·
                       <a
-                        href="https://data.sf.gov/Geographic-Locations-and-Boundaries/Family-Zoning-Plan/pv75-mtbm"
+                        href="https://data.sfgov.org/Geographic-Locations-and-Boundaries/Family-Zoning-Plan/pv75-mtbm"
                         target="_blank"
                         rel="noopener noreferrer"
                         >DataSF</a
@@ -1165,33 +1215,48 @@
           <h2 id="results-title">
             Housing additions are unevenly distributed.
           </h2>
-         <p class="section-intro">
-           We compare historical housing production, changes in Census housing stock
-           from 2010 to 2020, parcel land use in 2004 and 2023, and mapped height limits
-           under the Family Zoning Plan.
-         </p>
+          <p class="section-intro">
+            We compare historical housing production, changes in Census housing
+            stock from 2010 to 2020, parcel land use in 2004 and 2023, and
+            mapped height limits under the Family Zoning Plan.
+          </p>
         </div>
 
         <!-- Part A: Historical Housing Production -->
-      <article class="finding-block">
-        <div class="finding-heading">
-          <p class="eyebrow">Part A · Historical housing production</p>
-          <h3>Where were housing additions highest relative to population?</h3>
-        </div>
-        <figure class="figure figure-map" id="historical-production-map">
-          <a class="figure-link" href="assets/images/historical_normalized_net_additions_map.png"
-            target="_blank" rel="noopener">
-            <img src="assets/images/historical_normalized_net_additions_map.png"
-              width="1186" height="1655" loading="lazy" decoding="async"
-              alt="Map of net housing additions per 1,000 residents by San Francisco Census tract." />
-          </a>
-          <figcaption>
-            <span class="caption-label">Figure 1. Net housing additions per 1,000 residents, 2005–2025.</span>
-            Rates use Census tract boundaries and population from 2020. Blue indicates net housing loss.
-            <small>Source: DataSF Housing Production and the 2020 Census.</small>
-          </figcaption>
-        </figure>
-      </article>
+        <article class="finding-block">
+          <div class="finding-heading">
+            <p class="eyebrow">Part A · Historical housing production</p>
+            <h3>Where were housing additions highest relative to population?</h3>
+          </div>
+          <figure class="figure figure-map" id="historical-production-map">
+            <a
+              class="figure-link"
+              href="assets/images/historical_normalized_net_additions_map.png"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/images/historical_normalized_net_additions_map.png"
+                width="1186"
+                height="1655"
+                loading="lazy"
+                decoding="async"
+                alt="Map of net housing additions per 1,000 residents by San Francisco Census tract."
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Figure 1. Net housing additions per 1,000 residents,
+                2005–2025.</span
+              >
+              Rates use Census tract boundaries and population from 2020. Blue
+              indicates net housing loss.
+              <small
+                >Source: DataSF Housing Production and the 2020 Census.</small
+              >
+            </figcaption>
+          </figure>
+        </article>
 
         <article class="finding-block">
           <div class="finding-heading">
@@ -1204,19 +1269,34 @@
               7,669 net additions in low-renter-share tracts.
             </p>
           </div>
-         <figure class="figure">
-           <a class="figure-link" href="assets/images/net_housing_additions_by_acs_groups.png"
-             target="_blank" rel="noopener">
-             <img src="assets/images/net_housing_additions_by_acs_groups.png"
-               width="2141" height="896" loading="lazy"
-               alt="Net housing additions by neighborhood income and renter share." />
-           </a>
-           <figcaption>
-             <span class="caption-label">Figure 2. Net housing additions by 2020–2024 ACS neighborhood groups.</span>
-             Bars show total signed net additions for records assigned to a Census tract.
-             <small>Source: DataSF Housing Production and 2020–2024 ACS tables B19013 and B25003.</small>
-           </figcaption>
-         </figure>
+          <figure class="figure">
+            <a
+              class="figure-link"
+              href="assets/images/net_housing_additions_by_acs_groups.png"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/images/net_housing_additions_by_acs_groups.png"
+                width="2141"
+                height="896"
+                loading="lazy"
+                alt="Net housing additions by neighborhood income and renter share."
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Figure 2. Net housing additions by 2020–2024 ACS neighborhood
+                groups.</span
+              >
+              Bars show total signed net additions for records assigned to a
+              Census tract.
+              <small
+                >Source: DataSF Housing Production and 2020–2024 ACS tables
+                B19013 and B25003.</small
+              >
+            </figcaption>
+          </figure>
 
           <details class="detail-table">
             <summary>View the exact group totals and shares</summary>
@@ -1302,139 +1382,223 @@
         </article>
 
         <aside class="callout">
-  <h3 class="callout-title">Accounting for the full citywide total</h3>
-  <p>
-    A small number of tracts accounted for much larger absolute gains.
-    Census Tract <code>06075060701</code> led with 4,251 net additions.
-  </p>
-  <dl class="reconciliation">
-    <div><dt>In classified tracts</dt><dd>55,585</dd></div>
-    <div><dt>In unclassified tracts</dt><dd>1,571</dd></div>
-    <div><dt>Without a tract assignment</dt><dd>826</dd></div>
-    <div><dt>Total net housing additions</dt><dd>57,982</dd></div>
-  </dl>
-</aside>
+          <h3 class="callout-title">Accounting for the full citywide total</h3>
+          <p>
+            A small number of tracts accounted for much larger absolute gains.
+            Census Tract <code>06075060701</code> led with 4,251 net additions.
+          </p>
+          <dl class="reconciliation">
+            <div>
+              <dt>In classified tracts</dt>
+              <dd>55,585</dd>
+            </div>
+            <div>
+              <dt>In unclassified tracts</dt>
+              <dd>1,571</dd>
+            </div>
+            <div>
+              <dt>Without a tract assignment</dt>
+              <dd>826</dd>
+            </div>
+            <div>
+              <dt>Total net housing additions</dt>
+              <dd>57,982</dd>
+            </div>
+          </dl>
+        </aside>
 
-<article class="finding-block">
-  <div class="finding-heading">
-    <p class="eyebrow">Part B · Census housing stock change</p>
-    <h3>How did housing stock change from 2010 to 2020?</h3>
-  </div>
-  <figure class="figure figure-map">
-    <a class="figure-link" href="assets/images/population_normalized_housing_change.png"
-       target="_blank" rel="noopener">
-      <img src="assets/images/population_normalized_housing_change.png"
-           width="1444" height="1448" loading="lazy"
-           alt="Map of net housing stock change across comparable 2010 Census areas." />
-    </a>
-    <figcaption>
-      <span class="caption-label">Figure 3. Net change in housing stock per 1,000 initial residents, 2010–2020.</span>
-      Rates use the 2010 population. The comparison covers 168 comparable areas
-      and their 211 successor tracts in 2020.
-      <small>Source: 2010 and 2020 decennial Censuses and the Census tract relationship file.</small>
-    </figcaption>
-  </figure>
-  <figure class="figure" id="census-housing-stock-map">
-    <iframe class="interactive-map"
-            src="assets/san_francisco_housing_2010_2020_lonboard.html"
-            title="Interactive map of housing units per 1,000 residents in 2010 and 2020"
-            loading="lazy"
-            allowfullscreen></iframe>
-    <figcaption>
-      <div class="caption-label">
-        Map 1. Housing units per 1,000 residents in San Francisco, 2010 and 2020.
-      </div>
-      <div>
-        Use the year buttons to switch between 2010 and 2020.
-        Each view uses its own year's Census tract boundaries.
-      </div>
+        <article class="finding-block">
+          <div class="finding-heading">
+            <p class="eyebrow">Part B · Census housing stock change</p>
+            <h3>How did housing stock change from 2010 to 2020?</h3>
+          </div>
+          <figure class="figure figure-map">
+            <a
+              class="figure-link"
+              href="assets/images/population_normalized_housing_change.png"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/images/population_normalized_housing_change.png"
+                width="1444"
+                height="1448"
+                loading="lazy"
+                alt="Map of net housing stock change across comparable 2010 Census areas."
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Figure 3. Net change in housing stock per 1,000 initial
+                residents, 2010–2020.</span
+              >
+              Rates use the 2010 population. The comparison covers 168
+              comparable areas and their 211 successor tracts in 2020.
+              <small
+                >Source: 2010 and 2020 decennial Censuses and the Census tract
+                relationship file.</small
+              >
+            </figcaption>
+          </figure>
+          <figure class="figure" id="census-housing-stock-map">
+            <iframe
+              class="interactive-map"
+              src="assets/san_francisco_housing_2010_2020_lonboard.html"
+              title="Interactive map of housing units per 1,000 residents in 2010 and 2020"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+            <figcaption>
+              <div class="caption-label">
+                Map 1. Housing units per 1,000 residents in San Francisco, 2010
+                and 2020.
+              </div>
+              <div>
+                Use the year buttons to switch between 2010 and 2020. Each view
+                uses its own year's Census tract boundaries.
+              </div>
 
-      <div class="figure-justification">
-        <strong>Justification.</strong>
-        Showing housing units per 1,000 residents makes it easier to compare
-        tracts with different population sizes and see how housing stock
-        relative to population varied across the city over time.
-      </div>
+              <div class="figure-justification">
+                <strong>Justification.</strong>
+                Showing housing units per 1,000 residents makes it easier to
+                compare tracts with different population sizes and see how
+                housing stock relative to population varied across the city over
+                time.
+              </div>
 
-      <small>Data from the 2010 and 2020 U.S. Decennial Censuses.</small>
-      <a href="assets/san_francisco_housing_2010_2020_lonboard.html"
-         target="_blank" rel="noopener">Open full map</a>
-    </figcaption>
-  </figure>
-</article>
+              <small
+                >Data from the 2010 and 2020 U.S. Decennial Censuses.</small
+              >
+              <a
+                href="assets/san_francisco_housing_2010_2020_lonboard.html"
+                target="_blank"
+                rel="noopener"
+                >Open full map</a
+              >
+            </figcaption>
+          </figure>
+        </article>
 
-<article class="finding-block">
-  <div class="finding-heading">
-    <p class="eyebrow">Part C · Subaspect 4 · Land use</p>
-    <h3>How did parcel land use differ between 2004 and 2023?</h3>
-  </div>
-  <figure class="figure">
-    <a class="figure-link" href="assets/images/landuse_composition.png"
-       target="_blank" rel="noopener">
-      <img src="assets/images/landuse_composition.png"
-           width="2400" height="1000" loading="lazy"
-           alt="Bar chart comparing parcel land-use composition in 2004 and 2023." />
-    </a>
-    <figcaption>
-      <span class="caption-label">Figure 4. Parcel land-use composition, 2004 and 2023.</span>
-      Each bar shows the share of that year’s parcel IDs in a land-use category.
-      <small>Source: San Francisco parcel land-use datasets for 2004 and 2023.</small>
-    </figcaption>
-  </figure>
-</article>
+        <article class="finding-block">
+          <div class="finding-heading">
+            <p class="eyebrow">Part C · Subaspect 4 · Land use</p>
+            <h3>How did parcel land use differ between 2004 and 2023?</h3>
+          </div>
+          <figure class="figure">
+            <a
+              class="figure-link"
+              href="assets/images/landuse_composition.png"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/images/landuse_composition.png"
+                width="2400"
+                height="1000"
+                loading="lazy"
+                alt="Bar chart comparing parcel land-use composition in 2004 and 2023."
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Figure 4. Parcel land-use composition, 2004 and 2023.</span
+              >
+              Each bar shows the share of that year’s parcel IDs in a land-use
+              category.
+              <small
+                >Source: San Francisco parcel land-use datasets for 2004 and
+                2023.</small
+              >
+            </figcaption>
+          </figure>
+        </article>
 
-<article class="finding-block">
-  <div class="finding-heading">
-    <p class="eyebrow">Part D · Family Zoning Plan</p>
-    <h3>Where does the plan increase mapped height limits?</h3>
-  </div>
-  <figure class="figure">
-    <a class="figure-link" href="assets/images/fzp_coverage_by_history.png"
-       target="_blank" rel="noopener">
-      <img src="assets/images/fzp_coverage_by_history.png"
-           width="1511" height="850" loading="lazy"
-           alt="Family Zoning Plan coverage by historical housing production group." />
-    </a>
-    <figcaption>
-      <span class="caption-label">Figure 5. Family Zoning Plan coverage by historical housing production group.</span>
-      Bars show the share of each group’s land in the plan footprint and the share
-      with mapped height gains under the base and Local Program limits.
-      <small>Source: DataSF Family Zoning Plan and Housing Production datasets and the 2020 Census.</small>
-    </figcaption>
-  </figure>
+        <article class="finding-block">
+          <div class="finding-heading">
+            <p class="eyebrow">Part D · Family Zoning Plan</p>
+            <h3>Where does the plan increase mapped height limits?</h3>
+          </div>
+          <figure class="figure">
+            <a
+              class="figure-link"
+              href="assets/images/fzp_coverage_by_history.png"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/images/fzp_coverage_by_history.png"
+                width="1511"
+                height="850"
+                loading="lazy"
+                alt="Family Zoning Plan coverage by historical housing production group."
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Figure 5. Family Zoning Plan coverage by historical housing
+                production group.</span
+              >
+              Bars show the share of each group’s land in the plan footprint and
+              the share with mapped height gains under the base and Local
+              Program limits.
+              <small
+                >Source: DataSF Family Zoning Plan and Housing Production
+                datasets and the 2020 Census.</small
+              >
+            </figcaption>
+          </figure>
 
-  <figure class="figure">
-    <a class="figure-link" href="assets/images/fzp_height_gain_by_history.png"
-       target="_blank" rel="noopener">
-      <img src="assets/images/fzp_height_gain_by_history.png"
-           width="1512" height="850" loading="lazy"
-           alt="Area-weighted base and Local Program height gains by historical housing production group." />
-    </a>
-    <figcaption>
-      <span class="caption-label">Figure 6. Area-weighted mapped height gains by historical housing production group.</span>
-      Confirmed positive gains are weighted by parcel-fragment area and divided
-      by each group’s total land area. Values are in feet-equivalent.
-      <small>Source: DataSF Family Zoning Plan and Housing Production datasets and the 2020 Census.</small>
-    </figcaption>
-  </figure>
+          <figure class="figure">
+            <a
+              class="figure-link"
+              href="assets/images/fzp_height_gain_by_history.png"
+              target="_blank"
+              rel="noopener"
+            >
+              <img
+                src="assets/images/fzp_height_gain_by_history.png"
+                width="1512"
+                height="850"
+                loading="lazy"
+                alt="Area-weighted base and Local Program height gains by historical housing production group."
+              />
+            </a>
+            <figcaption>
+              <span class="caption-label"
+                >Figure 6. Area-weighted mapped height gains by historical
+                housing production group.</span
+              >
+              Confirmed positive gains are weighted by parcel-fragment area and
+              divided by each group’s total land area. Values are in
+              feet-equivalent.
+              <small
+                >Source: DataSF Family Zoning Plan and Housing Production
+                datasets and the 2020 Census.</small
+              >
+            </figcaption>
+          </figure>
 
-  <figure class="figure" id="interactive-maps">
-    <iframe class="interactive-map"
-            src="assets/fzp_parcel_3d_no_key.html"
-            title="3D interactive map of Family Zoning Plan height limits"
-            loading="lazy"></iframe>
-    <figcaption>
-      <strong>Map 1. Family Zoning Plan parcel height limits.</strong>
-      The 3D shapes show mapped zoning limits for future development.
-      Colors show the mapped change in each parcel’s height limit.
-      <a href="assets/fzp_parcel_3d_no_key.html">Open full map</a>
-    </figcaption>
-  </figure>
-</article>
+          <figure class="figure" id="interactive-maps">
+            <iframe
+              class="interactive-map"
+              src="assets/fzp_parcel_3d_no_key.html"
+              title="3D interactive map of Family Zoning Plan height limits"
+              loading="lazy"
+            ></iframe>
+            <figcaption>
+              <strong>Map 1. Family Zoning Plan parcel height limits.</strong>
+              The 3D shapes show mapped zoning limits for future development.
+              Colors show the mapped change in each parcel’s height limit.
+              <a href="assets/fzp_parcel_3d_no_key.html">Open full map</a>
+            </figcaption>
+          </figure>
+        </article>
         <!-- Synthesis & Key Takeaways (Reserved / Empty) -->
         <div class="pending-panel" data-placeholder="results-synthesis">
           <p class="pending-label">Reserved for final Results · Synthesis</p>
-          <h3>Bringing the historical, land-use, and zoning evidence together</h3>
+          <h3>
+            Bringing the historical, land-use, and zoning evidence together
+          </h3>
           <div
             class="blank-slot"
             aria-label="Final results synthesis has not yet been added"
@@ -1937,6 +2101,181 @@ jupyter notebook</code></pre>
           >
             <p></p>
           </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. REFERENCES
+           ========================================================= -->
+      <section
+        class="report-section"
+        id="references"
+        aria-labelledby="references-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">References</p>
+          <h2 id="references-title">
+            Data sources, spatial layers, and policy documentation.
+          </h2>
+          <p class="section-intro">
+            APA citations for all municipal, spatial, zoning, and Census
+            datasets used across our historical and policy analyses.
+          </p>
+        </div>
+
+        <div class="references-card">
+          <ul class="reference-list">
+            <li>
+              San Francisco Department of Building Inspection. (2026).
+              <em>Building permits</em> [Data set]. DataSF.
+              <a
+                href="https://data.sfgov.org/Housing-and-Buildings/Building-Permits/i98e-djp9"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.sfgov.org/Housing-and-Buildings/Building-Permits/i98e-djp9<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              Department of Planning. (2004).
+              <em>Land use – planning (planning_landuse.shp)</em> [Data set].
+              San Francisco Department of Telecommunications and Information
+              Services; University of California, Berkeley; University of Texas
+              Libraries GeoData.
+              <a
+                href="https://geodata-cdn.lib.utexas.edu/catalog/ark28722-s79308"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://geodata-cdn.lib.utexas.edu/catalog/ark28722-s79308<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              San Francisco Planning Department. (2023).
+              <em>Map of San Francisco land use – 2023</em> [Data set]. DataSF.
+              <a
+                href="https://data.sfgov.org/Geographic-Locations-and-Boundaries/Map-of-San-Francisco-Land-Use-2023/k8rg-ihdq"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.sfgov.org/Geographic-Locations-and-Boundaries/Map-of-San-Francisco-Land-Use-2023/k8rg-ihdq<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              San Francisco Planning Department. (2025).
+              <em>San Francisco Family Zoning Plan</em> [Policy maps and zoning
+              layers]. City and County of San Francisco.
+              <a
+                href="https://sfplanning.org/sf-family-zoning-plan"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://sfplanning.org/sf-family-zoning-plan<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              San Francisco Planning Department. (2026a).
+              <em>Housing production – 2005–present</em> [Data set]. DataSF.
+              <a
+                href="https://data.sfgov.org/Housing-and-Buildings/Housing-Production-2005-present/xdht-4php"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.sfgov.org/Housing-and-Buildings/Housing-Production-2005-present/xdht-4php<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              San Francisco Planning Department. (2026b).
+              <em>San Francisco land use</em> [Data set]. DataSF.
+              <a
+                href="https://data.sfgov.org/Geographic-Locations-and-Boundaries/San-Francisco-Land-Use/c5ge-t6pj"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.sfgov.org/Geographic-Locations-and-Boundaries/San-Francisco-Land-Use/c5ge-t6pj<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              San Francisco Planning Department. (2026c).
+              <em>Zoning map – Height and bulk districts</em> [Data set].
+              DataSF.
+              <a
+                href="https://data.sfgov.org/Geographic-Locations-and-Boundaries/Zoning-Map-Height-and-Bulk-Districts/h9wh-cg3m"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.sfgov.org/Geographic-Locations-and-Boundaries/Zoning-Map-Height-and-Bulk-Districts/h9wh-cg3m<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              U.S. Census Bureau. (2020).
+              <em>Census 2020: Tracts for San Francisco</em> [Data set]. DataSF.
+              <a
+                href="https://data.sfgov.org/Geographic-Locations-and-Boundaries/Census-2020-Tracts-for-San-Francisco/tmph-tgz9"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.sfgov.org/Geographic-Locations-and-Boundaries/Census-2020-Tracts-for-San-Francisco/tmph-tgz9<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              U.S. Census Bureau. (2025a).
+              <em
+                >Median household income in the past 12 months (in 2024
+                inflation-adjusted dollars), Table B19013</em
+              >
+              [2020–2024 American Community Survey 5-year estimates] [Data set].
+              <a
+                href="https://data.census.gov/table/ACSDT5Y2020.B19013?q=B19013&amp;g=040XX00US06_050XX00US06075,06075$1400000"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.census.gov/table/ACSDT5Y2020.B19013?q=B19013&amp;g=040XX00US06_050XX00US06075,06075$1400000<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              U.S. Census Bureau. (2025b).
+              <em>Tenure, Table B25003</em> [2020–2024 American Community Survey
+              5-year estimates] [Data set].
+              <a
+                href="https://data.census.gov/table?q=B25003+&amp;g=040XX00US06,06$1400000_050XX00US06075,06075$1400000"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.census.gov/table?q=B25003+&amp;g=040XX00US06,06$1400000_050XX00US06075,06075$1400000<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+          </ul>
         </div>
       </section>
     </main>
