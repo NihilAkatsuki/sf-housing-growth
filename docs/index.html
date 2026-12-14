@@ -68,7 +68,6 @@
     <!--
     EDITING GUIDE
     Content: index.html | Colors, spacing, typography: style.css
-    Existing figures: assets/images/ | Future interactive maps: assets/maps/
     Search for "TODO:" to find pending sections and empty slots reserved for final content.
     Theme: Lavender Slate (Track B GitHub Pages Report).
   -->
@@ -178,13 +177,6 @@
     </section>
 
     <main id="main-content" class="container" tabindex="-1">
-      <p class="status-note">
-        <strong>Report status.</strong> Data Sources &amp; Cleaning and Methods
-        reflect our updated final workflow. Reserved slots in Introduction,
-        Results, Limitations &amp; Future Work, and AI Disclosure will be
-        populated as final outputs are confirmed.
-      </p>
-
       <!-- =========================================================
            1. INTRODUCTION
            ========================================================= -->
@@ -205,12 +197,25 @@
         </div>
         <div class="prose">
           <p>
-            We study signed net housing additions across census tracts from 2005
-            to 2025 and compare those additions across groups defined by recent
-            median household income and renter share. Subsequent analyses
-            examine housing production across 2004 and 2023 land-use snapshots
-            and how the Family Zoning Plan distributes zoning changes and
-            development opportunities.
+            Housing affordability and limited supply remain major challenges in
+            San Francisco, raising concerns about whether families and working
+            residents can continue to afford to live in the city. As housing
+            costs rise, many households face pressure to move farther from their
+            workplaces, schools, and communities, making it increasingly
+            important to understand where new housing is being built and who
+            benefits from that growth.
+          </p>
+          <p>
+            In this project, we examine San Francisco's housing production from
+            2005 to 2025 (57,982 net units) alongside neighborhood income,
+            renter share, housing stock, and land-use patterns. We also evaluate
+            how the Family Zoning Plan (effective January 12, 2026) addresses
+            historical gaps in housing development and expands future housing
+            capacity. Our goal is to provide urban planners, policymakers,
+            housing advocates, and residents with evidence about the uneven
+            distribution of housing growth and highlight why increasing housing
+            capacity alone may not be enough to ensure affordable, accessible,
+            and family-oriented housing across San Francisco.
           </p>
         </div>
         <blockquote class="research-question">
@@ -252,37 +257,6 @@
             consistent unit for neighborhood-scale comparison.
           </p>
         </aside>
-
-        <!-- TODO: Add final Introduction narrative covering why it matters, who is affected,
-             policy debate, intended audience, main takeaway, and MAUP scale/boundary acknowledgment. -->
-        <div class="pending-panel" data-placeholder="introduction-context">
-          <p class="pending-label">
-            To be added · Policy context &amp; audience
-          </p>
-          <h3>
-            Why this matters, affected communities, intended audience, and main
-            takeaway
-          </h3>
-          <div
-            class="blank-slot"
-            aria-label="Policy context, audience, and takeaway have not yet been added"
-          >
-            <p></p>
-          </div>
-        </div>
-
-        <div class="pending-panel" data-placeholder="introduction-maup">
-          <p class="pending-label">
-            To be added · Spatial scale &amp; boundaries
-          </p>
-          <h3>Study scope and the Modifiable Areal Unit Problem (MAUP)</h3>
-          <div
-            class="blank-slot"
-            aria-label="MAUP discussion has not yet been added"
-          >
-            <p></p>
-          </div>
-        </div>
       </section>
 
       <!-- =========================================================
@@ -1910,7 +1884,7 @@
         <div class="section-heading">
           <p class="eyebrow">Limitations and Future Work</p>
           <h2 id="limitations-title">
-            What the historical results can tell us.
+            What the results can and cannot tell us.
           </h2>
           <p class="section-intro">
             Our findings establish where net additions concentrated and how
@@ -1919,76 +1893,62 @@
           </p>
         </div>
 
-        <div class="limitations">
-          <article>
-            <h3>Absolute totals and the missing baseline</h3>
-            <p>
-              Without a reliable 2005 housing-stock denominator, the comparisons
-              cannot establish percentage growth rates. Tract size and existing
-              development patterns may help explain differences in absolute
-              additions.
-            </p>
-          </article>
-          <article>
-            <h3>Recent characteristics, a longer study period</h3>
-            <p>
-              ACS 2020–2024 income and tenure estimates describe recent
-              neighborhood conditions, while the housing records span 2005–2025.
-              The comparisons do not assume these characteristics remained
-              constant or establish that they caused housing production.
-            </p>
-          </article>
-          <article>
-            <h3>Geographic coverage and classification</h3>
-            <p>
-              22 housing records, representing 826 net units, remain unlocated.
-              Another 1,571 net units fall in tracts without a complete ACS
-              classification. These observations remain in the citywide
-              denominator.
-            </p>
-          </article>
-          <article>
-            <h3>Geographic units and record units</h3>
-            <p>
-              Census tracts are the units of analysis, rather than named
-              neighborhood boundaries. Production records, housing units, and
-              development projects are different quantities and should not be
-              interpreted interchangeably.
-            </p>
-          </article>
-          <article>
-            <h3>Zoning controls and realized housing</h3>
-            <p>
-              Changes in height, use, or density rules describe development
-              opportunities. Estimating additional unit capacity requires
-              explicit assumptions; attributing completed construction to a
-              policy requires a separate analysis.
-            </p>
-          </article>
-          <article>
-            <h3>Incomplete zoning coverage</h3>
-            <p>
-              Some zoning layers may not cover every parcel. The final analysis
-              reports unmatched parcels and avoids treating missing observations
-              as unchanged zoning.
-            </p>
-          </article>
+        <div class="prose">
+          <p>
+            Our analysis provides a geographic overview of San Francisco housing
+            production from 2005 to 2025, but we had several data limitations
+            that affect how our results can be interpreted. First, we could not
+            obtain reliable estimates of total housing stock in 2005, so we
+            measured absolute net additions rather than percentage growth
+            relative to each neighborhood's initial housing stock. So, higher
+            additions do not necessarily indicate faster growth, since they may
+            reflect differences in neighborhood size and existing housing stock.
+            Additionally, 22 of the 5,981 housing production records
+            (representing 826 net units) could not be assigned to a census tract
+            and are excluded from our geographic analysis.
+          </p>
+          <p>
+            Our socioeconomic comparisons also involve a time mismatch due to
+            the lack of data. Housing production covers 2005–2025, while income
+            and renter-share classifications use ACS 2020–2024 estimates. These
+            classifications may not reflect neighborhood conditions throughout
+            the whole study period. As a result, our findings identify
+            associations between recent neighborhood characteristics and
+            historical housing production, but cannot establish causal
+            relationships. Comparing absolute additions across groups also does
+            not account for differences in neighborhood size or initial housing
+            stock.
+          </p>
+          <p>
+            Furthermore, total net housing additions do not indicate whether the
+            new units are affordable, occupied, or suitable for families. Our
+            land-use comparisons are also limited by differences in the years
+            and classification systems of the available datasets, making it
+            difficult to isolate specific land-use changes. Similarly, our
+            evaluation of the Family Zoning Plan is limited because it took
+            effect on January 12, 2026, which is very recent. We can examine
+            changes in allowable height and development potential, but cannot
+            determine whether these changes will result in additional
+            construction, affordable housing, or more family-oriented units. The
+            incomplete zoning coverage and the lack of direct estimates of
+            additional family housing capacity further limit our findings.
+          </p>
         </div>
 
-        <!-- TODO: Replace placeholder with final Limitations & Future Work text from team doc. -->
-        <div class="pending-panel" data-placeholder="limitations-future-work">
-          <p class="pending-label">
-            To be added · Final synthesis of limitations &amp; future research
-            directions
+        <aside class="callout callout-highlight">
+          <h3 class="callout-title">Future Work</h3>
+          <p>
+            Future research could address these gaps by obtaining consistent
+            2005 and 2025 housing stock estimates to calculate
+            neighborhood-level growth rates, incorporating historical
+            demographic and socioeconomic data, and examining unit-level
+            characteristics such as bedroom count, rent, sale price, and
+            affordability. Tracking housing construction and affordability after
+            the Family Zoning Plan implementation would also help determine
+            whether expanded zoning capacity actually translates into more
+            housing that meets the needs of families and lower-income residents.
           </p>
-          <h3>Additional project limitations and Future Work</h3>
-          <div
-            class="blank-slot"
-            aria-label="Final limitations and future work narrative has not yet been added"
-          >
-            <p></p>
-          </div>
-        </div>
+        </aside>
       </section>
 
       <!-- =========================================================
@@ -2378,23 +2338,24 @@ jupyter notebook</code></pre>
             Use of generative AI and code verification.
           </h2>
           <p class="section-intro">
-            Statement describing whether and how generative AI tools were used
-            during research, coding, or website preparation, along with our
-            verification process.
+            How generative AI supported our workflow, debugging, visualization,
+            and code cleanup.
           </p>
         </div>
 
-        <!-- TODO: Fill in the group's AI Disclosure statement before final submission. -->
-        <div class="pending-panel" data-placeholder="ai-disclosure-statement">
-          <p class="pending-label">To be added · Group 24 AI Disclosure</p>
-          <h3>Generative AI usage &amp; verification statement</h3>
-          <div
-            class="blank-slot"
-            aria-label="AI disclosure statement has not yet been added"
-          >
-            <p></p>
-          </div>
-        </div>
+        <aside class="callout callout-highlight">
+          <h3 class="callout-title">Generative AI usage statement</h3>
+          <p>
+            In our project, we used AI to help us plan our methodology and
+            workflow for each of our subaspect questions. Additionally,
+            generative AI was used to help with debugging and fixing errors, and
+            for writing the code for some of the more challenging formatting and
+            visualization elements of our interactive maps. Lastly, generative
+            AI was used to help clean up repetitive or unnecessary logic in our
+            codebase and make all our functions and notebook code
+            well-formatted, commented, and easy to follow.
+          </p>
+        </aside>
       </section>
 
       <!-- =========================================================
@@ -2419,20 +2380,6 @@ jupyter notebook</code></pre>
         <div class="references-card">
           <ul class="reference-list">
             <li>
-              San Francisco Department of Building Inspection. (2026).
-              <em>Building permits</em> [Data set]. DataSF.
-              <a
-                href="https://data.sfgov.org/Housing-and-Buildings/Building-Permits/i98e-djp9"
-                target="_blank"
-                rel="noopener noreferrer"
-                >https://data.sfgov.org/Housing-and-Buildings/Building-Permits/i98e-djp9<span
-                  class="visually-hidden"
-                >
-                  (opens in a new tab)</span
-                ></a
-              >
-            </li>
-            <li>
               Department of Planning. (2004).
               <em>Land use – planning (planning_landuse.shp)</em> [Data set].
               San Francisco Department of Telecommunications and Information
@@ -2443,6 +2390,35 @@ jupyter notebook</code></pre>
                 target="_blank"
                 rel="noopener noreferrer"
                 >https://geodata-cdn.lib.utexas.edu/catalog/ark28722-s79308<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              FoglineSF. (2026).
+              <em>SF Family Zoning Plan visualized</em> [Interactive 3D map].
+              FoglineSF Data Projects.
+              <a
+                href="https://foglinesf.github.io/sf-family-zoning-plan/maps/3d_map.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://foglinesf.github.io/sf-family-zoning-plan/maps/3d_map.html<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
+              San Francisco Department of Building Inspection. (2026).
+              <em>Building permits</em> [Data set]. DataSF.
+              <a
+                href="https://data.sfgov.org/Housing-and-Buildings/Building-Permits/i98e-djp9"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://data.sfgov.org/Housing-and-Buildings/Building-Permits/i98e-djp9<span
                   class="visually-hidden"
                 >
                   (opens in a new tab)</span
@@ -2536,6 +2512,24 @@ jupyter notebook</code></pre>
               >
             </li>
             <li>
+              U.S. Census Bureau. (2022).
+              <em
+                >2020 Census tract to 2010 Census tract relationship file:
+                California (tab20_tract20_tract10_st06.txt)</em
+              >
+              [Data set].
+              <a
+                href="https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st06.txt"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://www2.census.gov/geo/docs/maps-data/data/rel2020/tract/tab20_tract20_tract10_st06.txt<span
+                  class="visually-hidden"
+                >
+                  (opens in a new tab)</span
+                ></a
+              >
+            </li>
+            <li>
               U.S. Census Bureau. (2025a).
               <em
                 >Median household income in the past 12 months (in 2024
@@ -2543,10 +2537,10 @@ jupyter notebook</code></pre>
               >
               [2020–2024 American Community Survey 5-year estimates] [Data set].
               <a
-                href="https://data.census.gov/table/ACSDT5Y2020.B19013?q=B19013&amp;g=040XX00US06_050XX00US06075,06075$1400000"
+                href="https://data.census.gov/table/ACSDT5Y2024.B19013?q=B19013&amp;g=040XX00US06_050XX00US06075,06075$1400000"
                 target="_blank"
                 rel="noopener noreferrer"
-                >https://data.census.gov/table/ACSDT5Y2020.B19013?q=B19013&amp;g=040XX00US06_050XX00US06075,06075$1400000<span
+                >https://data.census.gov/table/ACSDT5Y2024.B19013?q=B19013&amp;g=040XX00US06_050XX00US06075,06075$1400000<span
                   class="visually-hidden"
                 >
                   (opens in a new tab)</span
