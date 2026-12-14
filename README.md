@@ -63,17 +63,32 @@ The processed datasets are available in `data/processed/`, and the generated fig
 
 ### Processed datasets
 
+- `acs_income_clean.csv`
+- `acs_tenure_clean.csv`
+- `cartographic_tracts_2010_clean.gpkg`
+- `cartographic_tracts_2020_clean.gpkg`
+- `dbi_coordinates_clean.csv`
+- `family_zoning_plan_parcels_clean.gpkg`
 - `housing_production_filtered.csv`
-- `sf_land_use_clean.csv`
 - `housing_production_located_recovered.csv`
-- `housing_production_with_tract.csv`
-- `tract_housing_production.csv`
-- `tract_acs_groups.csv`
-- `group_housing_comparisons.csv`
+- `landuse_2004_clean.csv`
+- `landuse_2023_clean.csv`
+- `sf_land_use_clean.csv`
+- `tract_relationships_sf_clean.csv`
+- `tracts_2010.csv`
+- `tracts_2020.csv`
 
 ### Generated visualizations
 
+- `annual_normalized_net_units_by_income.png`
+- `annual_normalized_net_units_by_renter_share.png`
+- `area_normalized_housing_change.png`
 - `historical_net_additions_map.png`
+- `historical_normalized_net_additions_map.png`
 - `housing_additions_by_acs_groups.png`
+- `housing_density_2010_2020.png`
 - `net_housing_additions_distribution.png`
+- `normalized_housing_additions_by_acs_groups.png`
+- `population_normalized_housing_2010_2020.png`
+- `population_normalized_housing_change.png`
 - `top_10_net_housing_additions_tracts.png`
