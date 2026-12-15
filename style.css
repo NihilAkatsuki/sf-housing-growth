@@ -682,7 +682,6 @@ details[open] > summary {
   font-size: 1.0625rem;
 }
 .pipeline p {
-  max-width: 82ch;
   margin: 0;
   color: #544f61;
   font-size: 0.9375rem;
@@ -694,7 +693,6 @@ details[open] > summary {
 .pipeline ul {
   margin: 0.85em 0 1em;
   padding-left: 1.4em;
-  max-width: 80ch;
   color: #544f61;
   font-size: 0.9375rem;
   line-height: 1.72;
