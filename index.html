@@ -352,13 +352,12 @@
             <div class="detail-body">
               <p>
                 We converted the first completion date to datetime format and
-                filtered records to 2005–2025 to match our research period. We
-                removed records with missing or zero Net Units Completed values
-                because they do not provide usable information about net housing
-                changes, while retaining negative values to account for housing
-                losses. We also standardized six column names for consistency.
-                The cleaned dataset contains 5,981 records and 57,982 net
-                housing units.
+                excluded 183 of the 6,164 original records because their
+                completion dates fell in 2026, outside our study period of
+                2005–2025. We checked for missing and zero net unit values and
+                found none. We retained negative values to account for housing
+                losses. The final dataset contains 5,981 records representing
+                57,982 net housing additions.
               </p>
             </div>
           </details>
@@ -584,14 +583,14 @@
           </h4>
           <ul class="dark-data-list">
             <li>
-              <strong>DD-Type 1: Data We Know Are Missing.</strong> This applies
-              to Housing Production records with missing net changes, the 1,466
-              DBI records excluded from geographic lookup, the 10 tracts without
-              valid income estimates, and the four tracts excluded from
-              renter-share calculations. It also applies to missing parcel
-              identifiers, land-use classifications, and unavailable exact-year
-              land-use snapshots. These gaps may leave certain developments,
-              parcels, or neighborhoods underrepresented.
+              <strong>DD-Type 1: Data We Know Are Missing.</strong> We could not
+              determine the locations of 22 Housing Production records
+              representing 826 net housing additions. Ten census tracts lacked
+              valid income estimates, and four lacked usable renter-share data.
+              Missing parcel identifiers and land-use classifications also
+              limited our comparisons. If the unmapped housing additions were
+              concentrated in western San Francisco, our analysis could overstate
+              the east–west disparity in housing growth.
             </li>
             <li>
               <strong>DD-Type 2: Data We Don't Know Are Missing.</strong> This
@@ -603,15 +602,15 @@
               estimates of housing growth.
             </li>
             <li>
-              <strong>DD-Type 3: Choosing Just Some Cases.</strong> This applies
-              to several intentional filters, including excluding records with
-              missing or zero net changes, restricting DBI matches to usable
-              primary addresses, and limiting socioeconomic comparisons to
-              tracts with valid estimates. It also applies to the land-use
-              transition sample of 5,326 housing production records, the Census
-              tract overlap requirements, and the omission of water-only
-              cartographic tracts. These choices improve consistency but may
-              underrepresent certain developments or geographic areas.
+              <strong>DD-Type 3: Choosing Just Some Cases.</strong> We restricted
+              DBI matches to primary addresses with usable coordinates and
+              limited socioeconomic comparisons to tracts with valid ACS
+              estimates. We also restricted the housing production comparison to
+              5,326 records with known land-use classifications in both years and
+              applied a 99% land-overlap requirement to compare Census tracts
+              over time. These filters may underrepresent developments with
+              complex addresses and neighborhoods with substantial boundary
+              changes.
             </li>
             <li>
               <strong>DD-Type 5: Missing What Matters.</strong> This is
@@ -869,12 +868,12 @@
             </p>
             <p>
               First, we compare the number and proportion of parcels in each
-              category across the two years. We then perform a left join between
-              the 2004 and 2023 datasets using <code>MAPBLKLOT</code> and
-              <code>mapblklot</code> to identify parcels with consistent or
-              changing classifications. A cross-tabulation of parcels with known
-              classifications in both years produces a land-use transition
-              matrix.
+              category across the two years. We then perform an inner join
+              between the 2004 and 2023 datasets using their standardized
+              parcel identifiers (<code>mapblklot</code>). This ensures that we
+              compare only parcels present in both years. We use the 136,121
+              matched parcels with known land-use classifications in both years
+              to construct a land-use transition matrix.
             </p>
             <p>
               Next, we examine how the same 2005–2025 housing production records
@@ -1013,6 +1012,8 @@
           <p>
             San Francisco recorded a net gain of 57,982 homes over two decades.
             We could trace 57,156 of them to a census tract.
+            <strong>Figure 1</strong> shows how these additions were distributed
+            across the city relative to each tract's 2020 population.
           </p>
 
           <section
@@ -1149,6 +1150,11 @@
                   2005 to 2025 across low, middle and high divisions of tract
                   income and renter share, with unclassified tracts shown
                   separately.
+                </p>
+                <p>
+                  <strong>Legend</strong> — Blue highlights the High group,
+                  gray represents the Low and Middle groups, and light gray
+                  represents unclassified tracts.
                 </p>
                 <p class="figure-why">
                   <strong>Justification:</strong> Both panels start at zero and
@@ -1290,6 +1296,12 @@
             </aside>
           </section>
 
+          <p>
+            To examine whether housing supply kept pace with population growth,
+            <strong>Map 1</strong> compares the number of housing units per
+            1,000 residents in 2010 and 2020.
+          </p>
+
           <section
             class="result-visual"
             id="census-housing-stock-map"
@@ -1412,23 +1424,24 @@
               >
                 <img
                   src="visualizations/landuse_composition.png"
-                  width="2400"
-                  height="1000"
+                  width="1600"
+                  height="1600"
                   loading="lazy"
                   decoding="async"
-                  alt="Vertical grouped bar chart comparing parcel land-use composition in 2004 and 2023."
+                  alt="Horizontal grouped bar chart comparing parcel land-use composition in 2004 and 2023."
                 />
               </a>
               <figcaption>
                 <p class="figure-caption">
-                  The paired vertical bars show the percentage of San Francisco
-                  parcel IDs in each land-use category in 2004 and 2023.
+                  The paired horizontal bars show the percentage of San
+                  Francisco parcel IDs in each land-use category in 2004 and
+                  2023.
                 </p>
                 <p class="figure-why">
-                  <strong>Justification:</strong> Percentages account for the
-                  different inventory sizes. Paired vertical bars place 2004 and
-                  2023 side by side on a shared percentage scale, making shifts
-                  across categories—including the share with unknown uses—easy
+                  <strong>Justification:</strong> Percentages account for
+                  differences in the total number of parcels between the two
+                  years. Horizontal bars keep long category names readable,
+                  while paired bars make changes in each land-use category easy
                   to compare.
                 </p>
                 <p class="figure-source">
@@ -1653,6 +1666,13 @@
               </p>
             </aside>
           </section>
+
+          <p>
+            How much additional building height does the plan allow across these
+            areas? <strong>Figure 6</strong> compares area-weighted increases in
+            permitted height across the three historical housing production
+            groups.
+          </p>
 
           <section
             class="result-visual"
@@ -2149,9 +2169,9 @@
                 </ul>
               </li>
               <li>
-                <code>notebooks/</code> — Contains
-                <code>main.ipynb</code>, the main notebook
-                that runs the analysis.
+                <code>main.ipynb</code> — The main notebook in the project root
+                that runs the complete analysis from data cleaning to
+                visualization.
               </li>
               <li>
                 <code>visualizations/</code> — Generated figures and interactive
@@ -2179,23 +2199,17 @@ cd sf-housing-growth</code></pre>
             <h3>Running the Analysis</h3>
 
             <h4>1. Run the analysis notebook</h4>
+            <p>From the project root directory, launch Jupyter Notebook:</p>
+            <pre><code>jupyter notebook main.ipynb</code></pre>
             <p>
-              Open Jupyter Notebook from the project's
-              <code>notebooks/</code> directory:
-            </p>
-            <pre><code>cd notebooks
-jupyter notebook</code></pre>
-            <p>
-              Open <code>main.ipynb</code> and select
-              <strong>Kernel → Restart &amp; Run All</strong>.
+              Select <strong>Kernel → Restart &amp; Run All</strong> to execute
+              the entire analysis.
             </p>
             <p>
-              The first notebook cell uses <code>%cd ..</code> to switch to the
-              repository root, allowing all relative paths to
-              <code>data/</code> and imports from <code>analysis/</code> to work
-              correctly. The notebook imports and calls functions from the
-              Python modules in <code>analysis/</code> to perform the full
-              analysis.
+              The notebook uses relative file paths to access <code>data/</code>
+              and imports reusable functions from <code>analysis/</code>. It
+              performs data cleaning, spatial joins, statistical comparisons,
+              and visualization generation.
             </p>
 
             <h4>2. View the outputs</h4>

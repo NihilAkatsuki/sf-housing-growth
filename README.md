@@ -4,6 +4,8 @@
 
 **Group Number:** 24
 
+**Track:** B — GitHub Pages Website
+
 **Project Website:** [Housing Growth, Neighborhood Inequality, and Zoning Capacity in San Francisco](https://nihilakatsuki.github.io/sf-housing-growth/)
 
 ## Project Structure
@@ -14,9 +16,10 @@
   - `data_processing.py` — Data cleaning and processing functions.
   - `visualize.py` — Functions for generating maps, charts, and other visualizations.
   - `comparisons.py` — Functions for summarizing and comparing housing production across income and renter-share groups.
-- `notebooks/` — Contains `main.ipynb`, the main notebook that runs the analysis.
-- `visualizations/` — Generated figures and maps referenced in the Midterm PDF.
-- `Group_24_midterm.pdf` — Written report for the midterm.
+- `main.ipynb` — The main notebook in the project root that runs the complete analysis from data cleaning to visualization.
+- `visualizations/` — Generated figures and interactive HTML maps embedded in the final project website.
+- `index.html` — The main GitHub Pages report containing our research questions, methods, results, and conclusions.
+- `style.css` — Styling and layout for the project website.
 
 ## Setup
 
@@ -46,16 +49,15 @@ Download the raw datasets using the link below. These datasets are in `data/raw/
 
 ### 1. Run the analysis notebook
 
-Open Jupyter Notebook from the project's  `notebooks/` directory:
+From the project root directory, launch Jupyter Notebook:
 
 ```bash
-cd notebooks
-jupyter notebook
+jupyter notebook main.ipynb
 ```
-Open `main.ipynb` and select Kernel → Restart & Run All.
 
-The first notebook cell uses `%cd ..` to switch to the repository root, allowing all relative paths to `data/` and imports from `analysis/` to work correctly.
-The notebook imports and calls functions from the Python modules in `analysis/` to perform the full analysis.
+Select Kernel → Restart & Run All to execute the entire analysis.
+
+The notebook uses relative file paths to access `data/` and imports reusable functions from `analysis/`. It performs data cleaning, spatial joins, statistical comparisons, and visualization generation.
 
 ### 2. View the outputs
 
