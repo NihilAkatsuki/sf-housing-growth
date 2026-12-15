@@ -14,7 +14,7 @@
   - `data_processing.py` — Data cleaning and processing functions.
   - `visualize.py` — Functions for generating maps, charts, and other visualizations.
   - `comparisons.py` — Functions for summarizing and comparing housing production across income and renter-share groups.
-- `notebooks/` — Contains `SF_Housing_Analysis_TrackB.ipynb`, the main notebook that runs the analysis.
+- `notebooks/` — Contains `main.ipynb`, the main notebook that runs the analysis.
 - `visualizations/` — Generated figures and maps referenced in the Midterm PDF.
 - `Group_24_midterm.pdf` — Written report for the midterm.
 
@@ -52,7 +52,7 @@ Open Jupyter Notebook from the project's  `notebooks/` directory:
 cd notebooks
 jupyter notebook
 ```
-Open `SF_Housing_Analysis_TrackB.ipynb` and select Kernel → Restart & Run All.
+Open `main.ipynb` and select Kernel → Restart & Run All.
 
 The first notebook cell uses `%cd ..` to switch to the repository root, allowing all relative paths to `data/` and imports from `analysis/` to work correctly.
 The notebook imports and calls functions from the Python modules in `analysis/` to perform the full analysis.
