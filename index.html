@@ -300,9 +300,9 @@
           </li>
           <li>
             How did the availability and composition of family-oriented housing
-            change from 2005–2025, and what gaps do these trends reveal? To
-            what extent do the goals and proposed changes of the Family Zoning
-            Plan address these historical challenges?
+            change from 2005–2025, and what gaps do these trends reveal? To what
+            extent do the goals and proposed changes of the Family Zoning Plan
+            address these historical challenges?
           </li>
         </ol>
       </section>
@@ -721,12 +721,12 @@
             <p>
               For the remaining unmatched records, we perform a left join
               between Housing Production's <code>BPA</code> and DBI's
-              <code>permit_number</code>. We retain only primary-address
-              records (<code>primary_address_flag = 'Y'</code>) with unique
-              coordinate pairs, recovering 2,005 more records. In total, we
-              geocode 5,959 of 5,981 records (99.63%). The remaining 22 records,
-              representing 826 net units, are retained in citywide totals but
-              excluded from analyses requiring coordinates.
+              <code>permit_number</code>. We retain only primary-address records
+              (<code>primary_address_flag = 'Y'</code>) with unique coordinate
+              pairs, recovering 2,005 more records. In total, we geocode 5,959
+              of 5,981 records (99.63%). The remaining 22 records, representing
+              826 net units, are retained in citywide totals but excluded from
+              analyses requiring coordinates.
             </p>
           </li>
 
@@ -790,7 +790,13 @@
               net housing additions within each group, calculate each group's
               share of citywide production, and aggregate annual net additions
               by completion year. Annual totals are also normalized by each
-              group's combined 2020 population.
+              group's combined 2020 population. We chose to normalize housing
+              data by population because housing needs are closely related to
+              the number of people living in an area. Census tracts with similar
+              land areas can have substantially different population sizes.
+              Normalizing by population allows us to compare housing supply and
+              growth relative to the size of each community, while normalizing
+              by land area would primarily measure development density.
             </p>
             <p>
               These classifications describe recent neighborhood conditions, not
@@ -853,9 +859,7 @@
           </li>
 
           <li>
-            <h3>
-              Step 6. Examine land-use transitions and housing production
-            </h3>
+            <h3>Step 6. Examine land-use transitions and housing production</h3>
             <p>
               We compare San Francisco parcel-level land-use datasets from 2004
               and 2023. We standardize the original <code>LANDUSE</code> and
@@ -904,9 +908,9 @@
             </h3>
             <p>
               We examine whether the Family Zoning Plan (FZP) expands mapped
-              development opportunities in neighborhoods with different levels of
-              historical housing production. We extract previous height limits
-              from <code>height_district_superseded</code> and approved
+              development opportunities in neighborhoods with different levels
+              of historical housing production. We extract previous height
+              limits from <code>height_district_superseded</code> and approved
               base-height and Housing Choice SF program-height limits from
               <code>height_district_approved</code>. For example,
               <code>50//85-R-4</code> represents a 50-foot base height and an
@@ -993,7 +997,6 @@
           <a href="#results-b"><b>B</b> Population</a>
           <a href="#results-c"><b>C</b> Land use</a>
           <a href="#results-d"><b>D</b> Zoning</a>
-          <a href="#results-synthesis">Synthesis</a>
         </nav>
 
         <article
@@ -1169,8 +1172,7 @@
                 The third of tracts with the highest renter shares gained 27,660
                 homes, almost as many as the other two thirds combined. The gap
                 between the highest and lowest thirds was
-                <strong
-                  >19,991 homes by renter share and 6,933 by income</strong
+                <strong>19,991 homes by renter share and 6,933 by income</strong
                 >.
               </p>
               <p>
@@ -1476,7 +1478,9 @@
           <header class="part-heading">
             <h3 id="results-d-title">
               <span class="part-tag">Part D</span>
-              <span>Where the Family Zoning Plan makes room to build higher</span>
+              <span
+                >Where the Family Zoning Plan makes room to build higher</span
+              >
             </h3>
           </header>
           <p>
@@ -1896,146 +1900,64 @@
           aria-labelledby="synthesis-title"
         >
           <header class="part-heading">
-            <h3 id="synthesis-title">
-              <span class="part-tag">Synthesis</span>
-              <span>Did San Francisco make more room for families?</span>
-            </h3>
+            <h3 id="synthesis-title">Conclusion</h3>
           </header>
-          <p class="synthesis-answer">
-            San Francisco added a net 57,982 homes from 2005 to 2025. We can
-            trace where most of those homes were built, but we cannot tell how
-            many had enough bedrooms at a price families could afford.
-            <strong
-              >The Family Zoning Plan addresses the geographic gap only in
-              part.</strong
-            >
-            It covers many areas that added few homes, yet its largest average
-            height increases go to areas where construction was already
-            concentrated.
-          </p>
-
-          <div class="synthesis-row">
-            <h4>How fast did the housing supply grow?</h4>
-            <div>
-              <p>
-                We expected that adding homes in four out of five comparable
-                areas would leave San Francisco with more housing per resident.
-                The citywide ratio actually fell from
-                <strong>468.1 to 465.3 homes per 1,000 residents</strong>.
-                Between 2010 and 2020, the population grew 8.5% while the
-                housing stock grew 7.9%. Even a gain of nearly 30,000 homes left
-                housing growth slightly behind population growth.
-              </p>
-              <p>
-                We lack a reliable 2005 housing count for each neighborhood, so
-                we cannot rank twenty-year growth rates relative to starting
-                stock. The shorter Census comparison shows how much local paths
-                differed. From 2010 to 2020, housing stock grew 318% in Bayview
-                Hunters Point tract 9806 and fell 11.7% in Tenderloin tract
-                123.01.
-              </p>
-              <p class="evidence">
-                <a href="#results-figure-3">Figure 3</a>
-                <a href="#census-housing-stock-map">Map 1</a>
-              </p>
-            </div>
-          </div>
-
-          <div class="synthesis-row">
-            <h4>Where was development most concentrated?</h4>
-            <div>
-              <p>
-                Mission Bay tract 607.01 added the most homes, with a net gain
-                of 4,251. Tract 615.05 in the Financial District/South Beach
-                area added 651 on just 0.021 km², giving it the highest gain per
-                square kilometer. Using fixed 2020 tract boundaries, the 78
-                tracts with the most additions per square kilometer accounted
-                for
-                <strong>87.4% of mapped gains on 20.3% of city land</strong>.
-                This tells us where construction was concentrated. Measuring
-                overcrowding inside homes would require data on residents and
-                rooms.
-              </p>
-              <p class="evidence">
-                <a href="#historical-production-map">Figure 1</a>
-                <a href="#results-d">Land area by group</a>
-              </p>
-            </div>
-          </div>
-
-          <div class="synthesis-row">
-            <h4>How did growth vary with income and renting?</h4>
-            <div>
-              <p>
-                The gap in net additions between the highest and lowest thirds
-                was 19,991 homes when we grouped tracts by renter share and
-                6,933 when we grouped them by income. One possible explanation
-                for the wider gap by renter share is that large apartment
-                projects added many homes at once. Those projects may also have
-                raised the renter shares we measured in 2020–2024. We cannot
-                tell whether earlier renters stayed or benefited from the new
-                housing.
-              </p>
-              <p class="evidence"><a href="#results-figure-2">Figure 2</a></p>
-            </div>
-          </div>
-
-          <div class="synthesis-row">
-            <h4>What kinds of sites accommodated new homes?</h4>
-            <div>
-              <p>
-                We were surprised that the share of parcels classified as
-                Residential fell as the city added homes. A single parcel can
-                contain many apartments, and Mixed Residential sites also
-                include housing. Following the same 47,262 matched net additions
-                helps explain the difference. Sites classified as nonresidential
-                or vacant in 2004 accounted for 77.5% of those gains. Under the
-                2023 labels, Residential and Mixed Residential sites accounted
-                for 64.4%. The two inventories cannot tell us which buildings
-                were converted, replaced or simply reclassified.
-              </p>
-              <p class="evidence"><a href="#results-figure-4">Figure 4</a></p>
-            </div>
-          </div>
-
-          <div class="synthesis-row">
-            <h4>How far does the plan address the gaps families face?</h4>
-            <div>
-              <p>
-                We expected a larger shift toward areas that had added the
-                fewest homes per square kilometer. The plan covers 30.88% of
-                land in the Low group and 10.37% in the High group. Yet higher
-                base limits apply to almost identical shares of their total
-                land, <strong>2.23% and 2.20%</strong>. That difference of just
-                0.03 percentage points surprised us. Many parcels fall within
-                the plan while keeping their existing height limits. Under the
-                optional Local Program, the High group still receives the
-                largest average increase in permitted height across all its
-                land.
-              </p>
-              <p>
-                The plan took effect after our study period, so it cannot
-                explain where housing was built from 2005 to 2025. Its height
-                provisions offer some new opportunities in historically
-                low-growth areas, but we cannot yet tell where construction will
-                follow. Changes to the number of homes allowed per lot could
-                also matter where height limits stayed the same.
-              </p>
-              <p>
-                For a family looking for a home, the crucial question is whether
-                a suitable apartment is available at a price it can pay. A
-                studio and a three-bedroom apartment each count as one home in
-                our data. To measure progress, we would compare the number and
-                share of completed two- and three-bedroom homes across
-                neighborhoods before and after the plan, then compare their
-                rents and sale prices with local family incomes.
-              </p>
-              <p class="evidence">
-                <a href="#results-figure-5">Figure 5</a>
-                <a href="#results-figure-6">Figure 6</a>
-                <a href="#interactive-maps">Map 2</a>
-              </p>
-            </div>
+          <div class="prose">
+            <p>
+              Over the past two decades, San Francisco has experienced
+              substantial housing growth, but this growth has been unevenly
+              distributed across the city. From 2005 to 2025, housing production
+              was heavily concentrated in the eastern area, while much of the
+              western area experienced relatively limited development. This
+              spatial disparity remained apparent even after normalizing the
+              population.
+            </p>
+            <p>
+              The uneven distribution of housing growth also coincided with
+              differences in neighborhood socioeconomic characteristics.
+              Higher-income and higher-renter-share census tracts have greater
+              net housing additions. Meanwhile, between 2010 and 2020, San
+              Francisco's population grew by 8.54%, exceeding housing stock
+              growth of 7.88%. Together, these findings suggest that the city
+              faced two interconnected challenges: keeping housing supply
+              aligned with population growth and distributing new development
+              more evenly across neighborhoods.
+            </p>
+            <p>
+              Changes in land-use composition provide additional insight into
+              how San Francisco's urban landscape evolved during this period.
+              Between 2004 and 2023, the share of residential parcels declined
+              from 84.46% to 69.74%, while mixed residential parcels increased
+              from 5.45% to 14.53%. The shift from residential to mixed
+              residential use was about four times as common as the reverse.
+              This indicates an increasing integration of housing with other
+              urban functions.
+            </p>
+            <p>
+              Overall, these findings show that San Francisco's housing
+              challenges extend beyond the overall quantity of housing to its
+              geographic distribution, neighborhood socioeconomic
+              characteristics, and the evolving use of urban land. The recently
+              implemented Family Zoning Plan raises further questions about how
+              these historical patterns might change. Although the plan covers
+              nearly a third of the land in historically low-production areas,
+              these areas receive the smallest area-weighted increase in
+              permitted height under both the base rules and the Local Program.
+              However, areas that historically added the most housing per square
+              kilometer receive the largest increase.
+            </p>
+            <p>
+              Above all, higher zoning limits do not guarantee that more housing
+              will be built. Developers' decisions may depend on construction
+              costs, financing, and program eligibility. Even if new housing is
+              built, the same amount of floor space could accommodate several
+              studios or fewer family-sized apartments. This leaves an important
+              question: Will these zoning changes make it easier for families to
+              find suitable and affordable homes in San Francisco? Answering
+              this question will require future research on completed housing
+              projects, bedroom counts, rents, sale prices, and household
+              incomes.
+            </p>
           </div>
         </article>
       </section>
@@ -2085,6 +2007,19 @@
             relationships. Comparing absolute additions across groups also does
             not account for differences in neighborhood size or initial housing
             stock.
+          </p>
+          <p>
+            Our analysis is subject to the Modifiable Areal Unit Problem (MAUP),
+            as the observed spatial patterns may vary depending on the size and
+            boundaries of the geographic units used. Aggregating housing data at
+            the census tract level may hide differences within each tract.
+            Housing development concentrated along a single street could make an
+            entire tract appear to have substantial housing growth. Using
+            smaller geographic units or different neighborhood boundaries might
+            reveal different patterns. Although we normalized housing data by
+            population and applied a 99% land-overlap rule to improve geographic
+            comparability between 2010 and 2020, these methods cannot fully
+            eliminate the effects of spatial aggregation.
           </p>
           <p>
             Furthermore, total net housing additions do not indicate whether the
@@ -2215,8 +2150,8 @@
               </li>
               <li>
                 <code>notebooks/</code> — Contains
-                <code>SF_Housing_Analysis_TrackB.ipynb</code>, the main
-                notebook that runs the analysis.
+                <code>SF_Housing_Analysis_TrackB.ipynb</code>, the main notebook
+                that runs the analysis.
               </li>
               <li>
                 <code>visualizations/</code> — Generated figures and interactive
@@ -2308,8 +2243,6 @@ jupyter notebook</code></pre>
             </ul>
           </div>
         </details>
-
-
       </section>
 
       <!-- =========================================================
